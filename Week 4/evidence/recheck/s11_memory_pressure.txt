@@ -1,0 +1,17 @@
+strategy         F1  F2  F3  F4  F5  F6  F7  F8   score
+---------------------------------------------------------
+window-5         .   .   .   E   .   .   .   .     12.5%
+window-10        E   .   E   E   E   E   .   .     62.5%
+window-15        E   .   E   E   E   E   .   .     62.5%
+window-20        E   E   E   E   E   E   E   E    100.0%  <- keeps >= 90%
+window-25        E   E   E   E   E   E   E   E    100.0%  <- keeps >= 90%
+window-30        E   E   E   E   E   E   E   E    100.0%  <- keeps >= 90%
+window-35        E   E   E   E   E   E   E   E    100.0%  <- keeps >= 90%
+window-40        E   E   E   E   E   E   E   E    100.0%  <- keeps >= 90%
+summary300+5     .   E   E   E   E   E   E   E     87.5%
+
+E exact   p paraphrased   ~ partial   . absent   * an OLD value was given
+
+smallest window that keeps >= 90%: 20   |   summary300+5 scored 88%
+
+PASS  your run is genuine and your analysis matches your numbers.

@@ -1,0 +1,17 @@
+Q: How long is the warranty on the Falcon S2 Pro, and can I return it?
+   notes : The Falcon S2 Pro is covered against faults for 3 years. [falcon-s2-pro-warranty]
+   reply : The Falcon S2 Pro is covered against faults for 3 years [falcon-s2-pro-warranty]. I don’t know about return options.
+   GOOD: the reply stands on the notes
+
+Q: The display says E-4210. What should I do?
+   notes : Delete recordings in the app, then restart the device. [err-4210]
+   reply : Delete any recordings in the app and then restart the device. That should clear the E‑4210 error. [err-4210]
+   GOOD: the reply stands on the notes
+
+Q: Do you sell the Pixel 9 phone?
+   notes : NOTHING FOUND
+   reply : I don't know.
+   GOOD: the reply stands on the notes
+
+RESULT CHECK: 3 of 3 replies are backed by the hand-off.
+Try it: delete the notes from make_handoff and run again - what can the Writer still say?

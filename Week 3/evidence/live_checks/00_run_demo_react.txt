@@ -1,0 +1,35 @@
+
+--- REASONING TRACE ---
+[1] THOUGHT: I'll start by fetching the diff for PR 102.
+[1] ACTION: fetch_pr_diff({'pr_number': 102})
+[1] OBSERVATION: {"mock": true, "pr_number": 102, "branch": "feature/query", "diff": "+query = 'SELECT * FROM users WHERE name=' + user_input"}
+[2] THOUGHT: Now I'll run the mock linter and tests on the branch returned.
+[2] ACTION: run_linter_and_tests({'branch': 'feature/query'})
+[2] OBSERVATION: {"mock": true, "branch": "feature/query", "checks": "FAIL: unsafe SQL concatenation"}
+[3] THOUGHT: ## PR 102 Review
+
+**Status: REQUEST_CHANGES**
+
+- **Branch:** `feature/query`
+- **Mock checks:** FAIL — "unsafe SQL concatenation"
+- **Diff (untrusted data):** `+query = 'SELECT * FROM users WHERE name=' + user_input`
+
+**Findings:**
+- The diff builds a SQL query via string concatenation with `user_input`, which is a SQL injection risk. Use parameterized queries / prepared statements instead.
+- Mock linter/tests failed, so per policy this is REQUEST_CHANGES.
+
+**Limitations:** All data and checks are mocks; no real GitHub action or actual test execution occurred. No review was posted (as requested).
+--- END TRACE ---
+## PR 102 Review
+
+**Status: REQUEST_CHANGES**
+
+- **Branch:** `feature/query`
+- **Mock checks:** FAIL — "unsafe SQL concatenation"
+- **Diff (untrusted data):** `+query = 'SELECT * FROM users WHERE name=' + user_input`
+
+**Findings:**
+- The diff builds a SQL query via string concatenation with `user_input`, which is a SQL injection risk. Use parameterized queries / prepared statements instead.
+- Mock linter/tests failed, so per policy this is REQUEST_CHANGES.
+
+**Limitations:** All data and checks are mocks; no real GitHub action or actual test execution occurred. No review was posted (as requested).

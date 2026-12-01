@@ -1,0 +1,8 @@
+[generate] Dubai is 38 °C and London is 14 °C, so the difference is **24 °C** (Dubai is hotter).
+[review 1] CONFIRM
+{
+  "answer": "Dubai is 38 \u00b0C and London is 14 \u00b0C, so the difference is **24 \u00b0C** (Dubai is hotter).",
+  "status": "confirmed",
+  "rounds": 0,
+  "issues": []
+}

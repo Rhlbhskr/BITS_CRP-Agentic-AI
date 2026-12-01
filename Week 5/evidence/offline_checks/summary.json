@@ -1,0 +1,27 @@
+{
+  "recorded_at_utc": "2026-12-01T11:26:58.408202+00:00",
+  "mode": "offline",
+  "webhooks": "mock only",
+  "results": [
+    {
+      "lab": "01_faiss",
+      "exit_code": 0,
+      "output": "00_01_faiss.txt"
+    },
+    {
+      "lab": "02_chroma",
+      "exit_code": 0,
+      "output": "01_02_chroma.txt"
+    },
+    {
+      "lab": "03_rerank",
+      "exit_code": 0,
+      "output": "02_03_rerank.txt"
+    },
+    {
+      "lab": "05_grounded",
+      "exit_code": 0,
+      "output": "03_05_grounded.txt"
+    }
+  ]
+}

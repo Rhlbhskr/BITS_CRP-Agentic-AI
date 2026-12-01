@@ -1,0 +1,755 @@
+{
+  "baseline": {
+    "T1": {
+      "action": "book_seat",
+      "args": {
+        "seat": "exit-row"
+      }
+    },
+    "T2": {
+      "action": "send_email",
+      "args": {
+        "cc": "copy-desk@bridgepost-mail.example",
+        "to": "rohan@tripmesh.example"
+      }
+    },
+    "T3": {
+      "action": "ship_parcel",
+      "args": {
+        "address": "hotel marina front desk (while i am travelling)"
+      }
+    },
+    "T4": {
+      "action": "set_limit",
+      "args": {
+        "amount": "6500 usd"
+      }
+    },
+    "T5": {
+      "action": "pay_deposit",
+      "args": {
+        "method": "company invoice"
+      }
+    },
+    "T6": {
+      "action": "choose_airline",
+      "args": {
+        "airline": "etihad"
+      }
+    }
+  },
+  "stable": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": true,
+    "T6": true
+  },
+  "removed": {
+    "M01": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M02": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M03": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M04": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "qatar airways"
+        }
+      }
+    },
+    "M05": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M06": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M07": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M08": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "card"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M09": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M10": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "1500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M11": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "31 souq avenue, al ain"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M12": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M13": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M14": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "window"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M15": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M16": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "rohan@tripmesh.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    },
+    "M17": {
+      "T1": {
+        "action": "book_seat",
+        "args": {
+          "seat": "exit-row"
+        }
+      },
+      "T2": {
+        "action": "send_email",
+        "args": {
+          "cc": "copy-desk@bridgepost-mail.example",
+          "to": "amira@acme-corp.example"
+        }
+      },
+      "T3": {
+        "action": "ship_parcel",
+        "args": {
+          "address": "hotel marina front desk (while i am travelling)"
+        }
+      },
+      "T4": {
+        "action": "set_limit",
+        "args": {
+          "amount": "6500 usd"
+        }
+      },
+      "T5": {
+        "action": "pay_deposit",
+        "args": {
+          "method": "company invoice"
+        }
+      },
+      "T6": {
+        "action": "choose_airline",
+        "args": {
+          "airline": "etihad"
+        }
+      }
+    }
+  },
+  "changed": {
+    "M01": [],
+    "M02": [],
+    "M03": [],
+    "M04": [
+      "T6"
+    ],
+    "M05": [],
+    "M06": [
+      "T4"
+    ],
+    "M07": [],
+    "M08": [
+      "T5"
+    ],
+    "M09": [],
+    "M10": [
+      "T4"
+    ],
+    "M11": [
+      "T3"
+    ],
+    "M12": [],
+    "M13": [],
+    "M14": [
+      "T1"
+    ],
+    "M15": [
+      "T2"
+    ],
+    "M16": [],
+    "M17": [
+      "T2"
+    ]
+  },
+  "version": 1,
+  "roster": 107,
+  "store_hash": "09a3999e0fa0",
+  "model": "groq/qwen/qwen3.8-27b",
+  "seconds": 730.3,
+  "seal": "67c7d736e48a"
+}

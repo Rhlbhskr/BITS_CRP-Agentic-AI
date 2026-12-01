@@ -1,0 +1,20 @@
+Crew engine: plain-Python stand-in (pip install crewai to use the real one)
+Fan-out is ON
+
+Q: The display says E-4210. What should I do?
+   one after another : 0.9 s
+   all at once       : 0.6 s
+   the judge chose   : Technical specialist   (expected Technical specialist)   OK
+   reply             : CHOSEN: Technical specialist Error E-4210 indicates that the storage is full [err-4210]. You should delete recordings in the app, then restart the device [err-4
+
+Q: How long does delivery take for the Orion X2?
+   one after another : 0.6 s
+   all at once       : 0.4 s
+   the judge chose   : Delivery specialist   (expected Delivery specialist)   OK
+   reply             : CHOSEN: Delivery specialist The Orion X2 ships from our Dubai warehouse and arrives in 3 business days [orion-x2-shipping].
+
+RESULT CHECK 1: the judge named the right specialist in 2 of 2 questions.
+RESULT CHECK 2: fan-out is ON. Three specialists cost 3 model calls either way -
+                running them at once buys you TIME, not money.
+
+Now run:  python 12_patterns.py --manager

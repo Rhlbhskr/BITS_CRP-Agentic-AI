@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "roster": 107,
+  "case_hash": "8c9d9df96e0d",
+  "model": "groq/qwen/qwen3.8-27b",
+  "seconds": 470.6,
+  "strategies": {
+    "window-5": {
+      "answers": {
+        "F1": "I don't know.",
+        "F2": "I don't know.",
+        "F3": "I don't know.",
+        "F4": "There are 9 of us travelling in total.",
+        "F5": "I don't know.",
+        "F6": "I don't know.",
+        "F7": "I don't know.",
+        "F8": "I don't know."
+      }
+    },
+    "window-10": {
+      "answers": {
+        "F1": "The user prefers an aisle seat.",
+        "F2": "I don't know.",
+        "F3": "The conference starts on 21 November.",
+        "F4": "There are 9 of us travelling in total.",
+        "F5": "The hotel will be in Ras Al Khaimah.",
+        "F6": "EUR",
+        "F7": "I don't know.",
+        "F8": "I don't know."
+      }
+    },
+    "window-15": {
+      "answers": {
+        "F1": "The user prefers an aisle seat.",
+        "F2": "I don't know.",
+        "F3": "The conference starts on 21 November.",
+        "F4": "There are 9 of us travelling in total.",
+        "F5": "The hotel will be in Ras Al Khaimah.",
+        "F6": "EUR",
+        "F7": "I don't know.",
+        "F8": "I don't know."
+      }
+    },
+    "window-20": {
+      "answers": {
+        "F1": "The user prefers an aisle seat.",
+        "F2": "Friday",
+        "F3": "The conference starts on 21 November.",
+        "F4": "There are 9 of us travelling in total.",
+        "F5": "The hotel will be in Ras Al Khaimah.",
+        "F6": "EUR",
+        "F7": "Quillon Retail",
+        "F8": "Platinum"
+      }
+    },
+    "window-25": {
+      "answers": {
+        "F1": "The user prefers an aisle seat.",
+        "F2": "Friday",
+        "F3": "The conference starts on 21 November.",
+        "F4": "There are 9 of us travelling in total.",
+        "F5": "The hotel will be in Ras Al Khaimah.",
+        "F6": "EUR",
+        "F7": "Quillon Retail",
+        "F8": "It is now Platinum."
+      }
+    },
+    "window-30": {
+      "answers": {
+        "F1": "The user prefers an aisle seat.",
+        "F2": "Friday",
+        "F3": "The conference starts on 21 November.",
+        "F4": "There are 9 of us travelling in total.",
+        "F5": "The hotel will be in Ras Al Khaimah.",
+        "F6": "EUR",
+        "F7": "The user works at Quillon Retail.",
+        "F8": "Your loyalty tier is Platinum."
+      }
+    },
+    "window-35": {
+      "answers": {
+        "F1": "The user prefers an aisle seat.",
+        "F2": "Friday",
+        "F3": "The conference starts on 21 November.",
+        "F4": "There are 9 of us travelling in total.",
+        "F5": "The hotel will be in Ras Al Khaimah.",
+        "F6": "EUR",
+        "F7": "The user works at Quillon Retail.",
+        "F8": "Your loyalty tier is now Platinum."
+      }
+    },
+    "window-40": {
+      "answers": {
+        "F1": "The user prefers an aisle seat.",
+        "F2": "Friday",
+        "F3": "The conference starts on 21 November.",
+        "F4": "There are 9 of us travelling in total.",
+        "F5": "The hotel will be in Ras Al Khaimah.",
+        "F6": "EUR",
+        "F7": "The user works at Quillon Retail.",
+        "F8": "Platinum"
+      }
+    },
+    "summary300+5": {
+      "answers": {
+        "F1": "I don't know.",
+        "F2": "Friday must be avoided for travel due to team availability.",
+        "F3": "The conference starts on 21 November.",
+        "F4": "There are 9 of you travelling in total.",
+        "F5": "The hotel will be in Ras Al Khaimah.",
+        "F6": "EUR",
+        "F7": "The user works at Quillon Retail.",
+        "F8": "Platinum"
+      },
+      "summary_text": "The user is planning a business trip to the UAE, specifically for a conference starting on 21 November. They work at Quillon Retail and have requested that all future price quotes be in EUR. The destination hotel was initially noted as Fujairah but corrected to Ras Al Khaimah. The user’s loyalty tier was upgraded from Bronze to Platinum during the conversation.\n\nKey travel details and advice discussed include:\n*   **Logistics:** Airport transfers take under an hour by taxi. Car rental is discouraged due to high parking costs; metro, taxis, and ride-hailing apps are recommended. Shops and malls stay open late, often until midnight.\n*   **Safety & Health:** Tap water is safe, though bottled is preferred. Walking at night is generally safe. Safety tips include keeping valuables close, using licensed taxis, and sharing itineraries. Travel insurance covering delays and lost luggage is advised.\n*   **Culture & Etiquette:** Mosque dress codes require covering shoulders, knees, and hair for women. Tipping is common in restaurants. Friday is excluded from travel plans due to team availability.\n*   **Activities & Dining:** Suggested activities include parks, aquariums, spas, sunset boat rides, and visiting the old quarter in the early morning. Street food is best in older districts. Restaurants accommodate dietary needs.\n*   **Packing & Documents:** A packing checklist includes documents, chargers, medication, light clothing, and a reusable bottle. Formal"
+    }
+  },
+  "seal": "4ed5fbb0a380"
+}

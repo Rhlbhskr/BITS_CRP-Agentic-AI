@@ -1,0 +1,18 @@
+Embeddings: local:BAAI/bge-small-en-v1.5
+Step 1: vector search alone finds 9 of 10
+   MISS (rank 6): The display says E-4210
+
+Step 2: keyword_score('falcon s2 warranty', ...)
+   Falcon S2 warranty chunk: 0.67
+   Orion X3 battery chunk:   0.0
+
+Step 3: re-ranked (weight 0.25) finds 9 of 10
+   MISS -> hit    The display says E-4210
+   hit  -> MISS   Does my microphone work with a laptop?
+
+Step 4: weight on keywords | hits in top 3
+   0.00  |  9 of 10
+   0.25  |  9 of 10
+   0.50  |  8 of 10
+   0.75  |  8 of 10
+   1.00  |  8 of 10

@@ -1,0 +1,10 @@
+Saved facts deleted.
+
+CHECK 1  remembers the name after 5 more turns                          PASS
+CHECK 2  uses the LATEST contact preference (phone, not email)          PASS
+CHECK 3  after a restart: still knows the name                          PASS
+CHECK 4  after a restart: still knows the contact preference            PASS
+CHECK 5  after 'forget my name': no longer knows it                     PASS
+CHECK 6  after 'forget my name' and a restart: still doesn't know it    PASS
+
+ALL CHECKS PASSED

@@ -1,0 +1,10 @@
+{
+  "bug": "Malformed critic JSON silently confirms an unsupported answer",
+  "critic_output": "{}",
+  "before_verdict": "CONFIRM",
+  "before_issues": [],
+  "after_verdict": "REVISE",
+  "after_issues": [
+    "Critic returned an invalid or empty review; answer remains unverified."
+  ]
+}

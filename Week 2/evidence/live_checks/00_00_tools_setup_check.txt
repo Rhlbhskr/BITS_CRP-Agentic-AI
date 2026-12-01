@@ -1,0 +1,5 @@
+Provider: groq  |  Model: qwen/qwen3.8-27b
+  model called: add({'a': 13, 'b': 8})
+FINAL: 13 + 8 = **21**
+
+Setup OK — tool calling works. On to Lab 1.

@@ -1,0 +1,11 @@
+variant                     pass  avg calls  calls / pass   failed
+A  ReAct only                3/5        3.6           6.0   ['G3', 'G5']
+B  + planner                 4/5        5.0           6.2   ['G5']
+C  + planner + reflect       5/5        7.0           7.0   []
+
+QUESTIONS (argue it, then decide):
+  1. C passes everything - but what is its calls/pass versus A? Is 'ship C' obvious?
+  2. G3 and G5 flip between variants. What does each flip tell you about WHY the layer helped?
+  3. Your project handles refunds (risky). Does that change which variant you ship?
+  4. 5 tasks, 1 run each. What would make you trust this table more?
+

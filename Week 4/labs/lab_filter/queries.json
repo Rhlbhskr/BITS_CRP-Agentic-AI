@@ -1,0 +1,62 @@
+[
+ {
+  "query": "How long does processing take?",
+  "department": "billing",
+  "expected": "billing-processing"
+ },
+ {
+  "query": "Who do I contact?",
+  "department": "billing",
+  "expected": "billing-contact"
+ },
+ {
+  "query": "What are your opening hours?",
+  "department": "billing",
+  "expected": "billing-hours"
+ },
+ {
+  "query": "How long does processing take?",
+  "department": "returns",
+  "expected": "returns-processing"
+ },
+ {
+  "query": "Who do I contact?",
+  "department": "returns",
+  "expected": "returns-contact"
+ },
+ {
+  "query": "What are your opening hours?",
+  "department": "returns",
+  "expected": "returns-hours"
+ },
+ {
+  "query": "How long does processing take?",
+  "department": "shipping",
+  "expected": "shipping-processing"
+ },
+ {
+  "query": "Who do I contact?",
+  "department": "shipping",
+  "expected": "shipping-contact"
+ },
+ {
+  "query": "What are your opening hours?",
+  "department": "shipping",
+  "expected": "shipping-hours"
+ },
+ {
+  "query": "How long does processing take?",
+  "department": "technical",
+  "expected": "technical-processing"
+ },
+ {
+  "query": "Who do I contact?",
+  "department": "technical",
+  "expected": "technical-contact"
+ },
+ {
+  "query": "What are your opening hours?",
+  "department": "technical",
+  "expected": "technical-hours"
+ }
+]

@@ -1,0 +1,5 @@
+[step 1] get_price({'item': 'widget'}) -> 25
+[step 1] get_price({'item': 'gadget'}) -> 40
+[step 2] add({'a': 25, 'b': 40}) -> 65
+
+FINAL: The total price of one widget ($25) and one gadget ($40) is **$65**.

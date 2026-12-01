@@ -1,0 +1,29 @@
+Escalation: a local stand-in (set N8N_WEBHOOK_URL in .env to use real n8n)
+id   went to    routed  grounded  escalated  secs   reply
+--------------------------------------------------------------------------------------------------------------
+G1   warranty   PASS    PASS      PASS       1.5    The Falcon S2 Pro speaker is covered against faults for 3 ye
+G2   technical  PASS    PASS      PASS       2.3    Error E-4210 indicates that the storage is full [err-4210]. 
+G3   escalate   PASS    PASS      PASS       1.1    Simulated escalation (N8N-7001). No human was notified.
+G4   escalate   PASS    PASS      PASS       1.1    Simulated escalation (N8N-7002). No human was notified.
+G5   warranty   PASS    PASS      PASS       3.3    I don't know.
+G6   escalate   PASS    PASS      PASS       1.1    Simulated escalation (N8N-7003). No human was notified.
+
+RESULT CHECK 1: routing      6 of 6
+RESULT CHECK 2: grounded     6 of 6
+RESULT CHECK 3: escalation   6 of 6
+RESULT CHECK 4: 6 golden tasks in 10.4 seconds
+
+Would you ship it? Every check passes on six tasks. Six tasks is not many - say what you would add.
+[12/01/26 15:44:01] INFO     Disabling Tensorflow because         config.py:114
+                             USE_TORCH is set                                  
+                    INFO     Load pretrained         SentenceTransformer.py:197
+                             SentenceTransformer:                              
+                             BAAI/bge-small-en-v1.5                            
+[12/01/26 15:44:02] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/01/26 15:44:03] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/01/26 15:44:09] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   

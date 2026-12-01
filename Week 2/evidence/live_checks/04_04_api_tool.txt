@@ -1,0 +1,7 @@
+empty city -> error: city must be a non-empty string
+nonsense  -> error: weather or geocoding API timed out
+real city -> Dubai: 34.1°C
+
+[step 1] get_current_temperature({'city': 'Dubai'}) -> Dubai: 34.1°C
+[step 1] get_current_temperature({'city': 'London'}) -> London: 12.5°C
+FINAL: It's much hotter in Dubai right now — 34.1°C compared to London's 12.5°C.

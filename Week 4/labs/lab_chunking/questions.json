@@ -1,0 +1,162 @@
+[
+ {
+  "id": "A1",
+  "type": "split-fact",
+  "question": "How long is the battery warranty on the Falcon X2?",
+  "doc": "Falcon X2 laptop",
+  "answer": "13 months",
+  "file": "01_falcon_x2_laptop.md"
+ },
+ {
+  "id": "A2",
+  "type": "split-fact",
+  "question": "How long is the battery warranty on the Orion 5?",
+  "doc": "Orion 5 phone",
+  "answer": "14 months",
+  "file": "02_orion_5_phone.md"
+ },
+ {
+  "id": "A3",
+  "type": "split-fact",
+  "question": "How long is the battery warranty on the Nimbus 9?",
+  "doc": "Nimbus 9 router",
+  "answer": "15 months",
+  "file": "03_nimbus_9_router.md"
+ },
+ {
+  "id": "A4",
+  "type": "split-fact",
+  "question": "How long is the battery warranty on the Atlas Pro?",
+  "doc": "Atlas Pro tablet",
+  "answer": "16 months",
+  "file": "04_atlas_pro_tablet.md"
+ },
+ {
+  "id": "A5",
+  "type": "split-fact",
+  "question": "How long is the battery warranty on the Vega S?",
+  "doc": "Vega S headset",
+  "answer": "17 months",
+  "file": "05_vega_s_headset.md"
+ },
+ {
+  "id": "A6",
+  "type": "split-fact",
+  "question": "How long is the battery warranty on the Lumen 4?",
+  "doc": "Lumen 4 monitor",
+  "answer": "18 months",
+  "file": "06_lumen_4_monitor.md"
+ },
+ {
+  "id": "A7",
+  "type": "split-fact",
+  "question": "How long is the battery warranty on the Cedar M1?",
+  "doc": "Cedar M1 speaker",
+  "answer": "19 months",
+  "file": "07_cedar_m1_speaker.md"
+ },
+ {
+  "id": "C1",
+  "type": "buried-note",
+  "question": "What is the recall batch code for the Pulse W3?",
+  "doc": "Pulse W3 watch",
+  "answer": "RB-77",
+  "file": "08_pulse_w3_watch.md"
+ },
+ {
+  "id": "C2",
+  "type": "buried-note",
+  "question": "What is the recall batch code for the Quark K7?",
+  "doc": "Quark K7 keyboard",
+  "answer": "RB-78",
+  "file": "09_quark_k7_keyboard.md"
+ },
+ {
+  "id": "C3",
+  "type": "buried-note",
+  "question": "What is the recall batch code for the Zephyr C2?",
+  "doc": "Zephyr C2 camera",
+  "answer": "RB-79",
+  "file": "10_zephyr_c2_camera.md"
+ },
+ {
+  "id": "C4",
+  "type": "buried-note",
+  "question": "What is the recall batch code for the Borealis P4?",
+  "doc": "Borealis P4 printer",
+  "answer": "RB-80",
+  "file": "11_borealis_p4_printer.md"
+ },
+ {
+  "id": "C5",
+  "type": "buried-note",
+  "question": "What is the recall batch code for the Helix D8?",
+  "doc": "Helix D8 drone",
+  "answer": "RB-81",
+  "file": "12_helix_d8_drone.md"
+ },
+ {
+  "id": "C6",
+  "type": "buried-note",
+  "question": "What is the recall batch code for the Juno T6?",
+  "doc": "Juno T6 projector",
+  "answer": "RB-82",
+  "file": "13_juno_t6_projector.md"
+ },
+ {
+  "id": "B1",
+  "type": "which-section",
+  "question": "How fast does Premium support reply for the Kestrel L5?",
+  "doc": "Kestrel L5 lamp",
+  "answer": "within 5 hours",
+  "file": "14_kestrel_l5_lamp.md"
+ },
+ {
+  "id": "B2",
+  "type": "which-section",
+  "question": "How fast does Premium support reply for the Mistral H2?",
+  "doc": "Mistral H2 heater",
+  "answer": "within 6 hours",
+  "file": "15_mistral_h2_heater.md"
+ },
+ {
+  "id": "B3",
+  "type": "which-section",
+  "question": "How fast does Premium support reply for the Onyx R9?",
+  "doc": "Onyx R9 console",
+  "answer": "within 2 hours",
+  "file": "16_onyx_r9_console.md"
+ },
+ {
+  "id": "B4",
+  "type": "which-section",
+  "question": "How fast does Premium support reply for the Sierra V3?",
+  "doc": "Sierra V3 vacuum",
+  "answer": "within 3 hours",
+  "file": "17_sierra_v3_vacuum.md"
+ },
+ {
+  "id": "B5",
+  "type": "which-section",
+  "question": "How fast does Premium support reply for the Tundra F4?",
+  "doc": "Tundra F4 fridge",
+  "answer": "within 4 hours",
+  "file": "18_tundra_f4_fridge.md"
+ },
+ {
+  "id": "B6",
+  "type": "which-section",
+  "question": "How fast does Premium support reply for the Umbra E7?",
+  "doc": "Umbra E7 earbuds",
+  "answer": "within 5 hours",
+  "file": "19_umbra_e7_earbuds.md"
+ },
+ {
+  "id": "B7",
+  "type": "which-section",
+  "question": "How fast does Premium support reply for the Wren Q1?",
+  "doc": "Wren Q1 thermostat",
+  "answer": "within 6 hours",
+  "file": "20_wren_q1_thermostat.md"
+ }
+]

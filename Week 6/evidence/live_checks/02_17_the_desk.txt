@@ -1,0 +1,33 @@
+Graph engine : langgraph
+Escalation   : a local stand-in (set N8N_WEBHOOK_URL in .env to use real n8n)
+Search       : lumo-knowledge (a separate process)
+
+Q: How long is the warranty on the Falcon S2 Pro?
+   path     : supervise -> warranty
+   expected : warranty   OK
+   reply    : The Falcon S2 Pro comes with a 3-year warranty against faults [falcon-s2-pro-warranty]. Please note that cracked screens and water damage are not cove
+
+Q: The display says E-4210. What should I do?
+   path     : supervise -> technical
+   expected : technical   OK
+   reply    : Error E-4210 indicates that your device's storage is full [err-4210]. Please delete some recordings in the app and then restart the device to resolve 
+
+Q: My Orion X2 from order LM-1003 arrived with a cracked case.
+   path     : supervise -> escalate
+   expected : escalate   OK
+   reply    : Simulated escalation (N8N-7001). No human was notified.
+
+RESULT CHECK 1: 3 of 3 questions reached the right destination.
+RESULT CHECK 2: the desk used 3 destinations - a 1 here means TODO 1 is not done.
+RESULT CHECK 3: all three took 6.0 seconds in total.
+[12/01/26 15:43:44] INFO     Disabling Tensorflow because         config.py:114
+                             USE_TORCH is set                                  
+[12/01/26 15:43:45] INFO     Load pretrained         SentenceTransformer.py:197
+                             SentenceTransformer:                              
+                             BAAI/bge-small-en-v1.5                            
+                    INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/01/26 15:43:46] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/01/26 15:43:48] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   

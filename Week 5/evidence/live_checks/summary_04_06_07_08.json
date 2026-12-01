@@ -1,0 +1,27 @@
+{
+  "recorded_at_utc": "2026-12-01T11:33:56.293714+00:00",
+  "mode": "live",
+  "webhooks": "mock only",
+  "results": [
+    {
+      "lab": "04_search_agent",
+      "exit_code": 0,
+      "output": "00_04_search_agent.txt"
+    },
+    {
+      "lab": "06_two_agents",
+      "exit_code": 0,
+      "output": "01_06_two_agents.txt"
+    },
+    {
+      "lab": "07_graph",
+      "exit_code": 0,
+      "output": "02_07_graph.txt"
+    },
+    {
+      "lab": "08_review_loop",
+      "exit_code": 0,
+      "output": "03_08_review_loop.txt"
+    }
+  ]
+}

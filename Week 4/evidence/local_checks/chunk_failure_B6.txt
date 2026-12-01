@@ -1,0 +1,19 @@
+Question B6 (which-section): How fast does Premium support reply for the Umbra E7?
+Right page: 19_umbra_e7_earbuds.md     Answer: within 5 hours
+
+--- small: top 3 chunks
+     28_flint_o7_grill.md       weekly crates with near every near with depot bins. The lab team packs clear stacks quick palle
+     20_wren_q1_thermostat.md   team plans regular panels then near then with after small then then with near boxes. The store 
+     16_onyx_r9_console.md      routine notes near near quick and every every warehouse lab near bins. The warehouse team logs 
+
+--- medium: top 3 chunks
+     28_flint_o7_grill.md       The studio team sorts clear cables every plain with near routine with panels. ## Premium suppor
+     16_onyx_r9_console.md      lab near bins. The warehouse team logs clear cables racks. Replies to Standard support requests
+     30_harbor_z5_dock.md       guides quick folders near after trays workshop then and near lab office racks. ## Premium suppo
+
+--- structure: top 3 chunks
+     30_harbor_z5_dock.md       Harbor Z5 dock > Premium support: Replies to Premium support requests arrive within 6 hours on 
+     10_zephyr_c2_camera.md     Zephyr C2 camera > Premium support: Replies to Premium support requests arrive within 6 hours o
+     03_nimbus_9_router.md      Nimbus 9 router > Premium support: Replies to Premium support requests arrive within 4 hours on
+
+(* = the chunk that holds the answer)

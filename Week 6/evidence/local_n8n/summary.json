@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "n8n_version": "2.49.9",
+  "mode": "localhost demo, acknowledgement only",
+  "workflow": "Week 6/n8n/escalation.workflow.json",
+  "valid_input": {
+    "ok": true,
+    "order_id": "LM-1003",
+    "ticket": "N8N-5",
+    "queue": "human-support",
+    "message": "Demo acknowledgement. No human was notified.",
+    "error": ""
+  },
+  "missing_order_id": {
+    "ok": false,
+    "order_id": "",
+    "ticket": "",
+    "queue": "human-support",
+    "message": "Demo acknowledgement. No human was notified.",
+    "error": "order_id is required"
+  },
+  "blank_and_numeric_ids_rejected": true,
+  "lab_exit_code": 0
+}

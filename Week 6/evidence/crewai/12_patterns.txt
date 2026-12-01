@@ -1,0 +1,49 @@
+Crew engine: crewai
+Fan-out is ON
+
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6885, Requested 286. Please try again in 1.465714285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6885, Requested 286. Please try again in 1.465714285s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6776, Requested 286. Please try again in 531.428571ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6776, Requested 286. Please try again in 531.428571ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'agent_execution_started' (expected 'llm_call_started')
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6868, Requested 355. Please try again in 1.911428571s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6868, Requested 355. Please try again in 1.911428571s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6922, Requested 355. Please try again in 2.374285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6922, Requested 355. Please try again in 2.374285714s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'agent_execution_started' (expected 'llm_call_started')
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6730, Requested 355. Please try again in 728.571428ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6730, Requested 355. Please try again in 728.571428ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'task_started' (expected 'llm_call_started')
+ERROR:crewai.flow.runtime:Error executing listener call_llm_and_parse: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6730, Requested 355. Please try again in 728.571428ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': "Request too large for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1003. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': "Request too large for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1003. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing", 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+Q: The display says E-4210. What should I do?
+   one after another : 15.7 s
+   all at once       : 23.4 s
+   the judge chose   : Technical specialist   (expected Technical specialist)   OK
+   reply             : CHOSEN: Technical specialist Error E-4210 means the storage is full [err-4210]. You should delete recordings in the app, then restart the device [err-4210].
+
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6970, Requested 358. Please try again in 2.811428571s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m32gb5qserh8jx059tnx8ghc` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6970, Requested 358. Please try again in 2.811428571s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+Q: How long does delivery take for the Orion X2?
+   one after another : 12.4 s
+   all at once       : 10.9 s
+   the judge chose   : Delivery specialist   (expected Delivery specialist)   OK
+   reply             : CHOSEN: Delivery specialist The Orion X2 ships from our Dubai warehouse and arrives in 3 business days [orion-x2-shipping].
+
+RESULT CHECK 1: the judge named the right specialist in 2 of 2 questions.
+RESULT CHECK 2: fan-out is ON. Three specialists cost 3 model calls either way -
+                running them at once buys you TIME, not money.
+
+Now run:  python 12_patterns.py --manager

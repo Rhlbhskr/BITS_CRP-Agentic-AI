@@ -1,0 +1,29 @@
+[
+  {
+    "variant": "normal",
+    "answer": "Dubai is 38 \u00b0C and London is 14 \u00b0C, so the difference is **24 \u00b0C** (Dubai is hotter).",
+    "report": {
+      "steps": 2,
+      "tool_calls": 2,
+      "seconds": 0.55,
+      "stop_reason": "goal_reached",
+      "tools_used": [
+        "get_temperature",
+        "get_temperature"
+      ]
+    }
+  },
+  {
+    "variant": "one_tool_only",
+    "answer": "Stopped: tool-call budget used up.",
+    "report": {
+      "steps": 1,
+      "tool_calls": 1,
+      "seconds": 0.27,
+      "stop_reason": "tool_budget",
+      "tools_used": [
+        "get_temperature"
+      ]
+    }
+  }
+]

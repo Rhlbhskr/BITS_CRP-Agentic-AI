@@ -1,0 +1,42 @@
+[
+ {
+  "query": "How many days do I have to return an item?",
+  "expected": "R1"
+ },
+ {
+  "query": "How can I trace my parcel?",
+  "expected": "S2"
+ },
+ {
+  "query": "What is not eligible for return?",
+  "expected": "R2"
+ },
+ {
+  "query": "Is delivery free?",
+  "expected": "S4"
+ },
+ {
+  "query": "How do I get my money back?",
+  "expected": "R4"
+ },
+ {
+  "query": "How long does the headset take to charge?",
+  "expected": "T1"
+ },
+ {
+  "query": "I forgot my password",
+  "expected": "T2"
+ },
+ {
+  "query": "Does the laptop warranty cover accidental damage?",
+  "expected": "T3"
+ },
+ {
+  "query": "Can I cancel my order?",
+  "expected": "B4"
+ },
+ {
+  "query": "What is the capital of France?",
+  "expected": null
+ }
+]

@@ -1,0 +1,24 @@
+[LLMClient] Rate limited; retrying in 4.0s (1/5).
+test_expiry_scope_poison_sensitive_and_confirmed_fact_guards (test_memory_state.MemoryStateTests.test_expiry_scope_poison_sensitive_and_confirmed_fact_guards) ... ok
+test_facts_survive_restart_replace_and_forget_both_places (test_memory_state.MemoryStateTests.test_facts_survive_restart_replace_and_forget_both_places) ... ok
+test_failed_calls_are_not_journalled (test_memory_state.MemoryStateTests.test_failed_calls_are_not_journalled) ... ok
+test_forget_acknowledgement_cannot_reintroduce_the_old_value (test_memory_state.MemoryStateTests.test_forget_acknowledgement_cannot_reintroduce_the_old_value) ... ok
+test_journal_resumes_without_repeating_then_new_job_runs (test_memory_state.MemoryStateTests.test_journal_resumes_without_repeating_then_new_job_runs) ... ok
+test_approval_denial_prevents_side_effect (test_project.ProjectTests.test_approval_denial_prevents_side_effect) ... ok
+test_approved_mock_and_unknown_tool (test_project.ProjectTests.test_approved_mock_and_unknown_tool) ... ok
+test_chain_and_trace (test_project.ProjectTests.test_chain_and_trace) ... ok
+test_critic_fails_closed (test_project.ProjectTests.test_critic_fails_closed) ... ok
+test_planner_enforces_the_shared_tool_budget (test_project.ProjectTests.test_planner_enforces_the_shared_tool_budget) ... ok
+test_planner_keeps_trace_and_rejects_unknown_plan_tools (test_project.ProjectTests.test_planner_keeps_trace_and_rejects_unknown_plan_tools) ... ok
+test_reflection_confirms_evidence_and_handles_question (test_project.ProjectTests.test_reflection_confirms_evidence_and_handles_question) ... ok
+test_repeat_and_tool_guards (test_project.ProjectTests.test_repeat_and_tool_guards) ... ok
+test_tools_validate_inputs (test_project.ProjectTests.test_tools_validate_inputs) ... ok
+test_verifier_accepts_truthful_non_posting (test_project.ProjectTests.test_verifier_accepts_truthful_non_posting) ... ok
+test_verifier_rejects_invented_success (test_project.ProjectTests.test_verifier_rejects_invented_success) ... ok
+test_daily_or_minutes_long_limits_do_not_busy_retry (test_provider_retry.RetryTests.test_daily_or_minutes_long_limits_do_not_busy_retry) ... ok
+test_short_server_backoff_is_respected (test_provider_retry.RetryTests.test_short_server_backoff_is_respected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.222s
+
+OK

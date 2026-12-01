@@ -1,0 +1,5 @@
+Paying 5 suppliers...
+  paid Acme    100 AED
+  network error before paying Beta - the program stopped
+Bank: 100 AED has left the account (the invoices add up to 790 AED).
+Run it again.

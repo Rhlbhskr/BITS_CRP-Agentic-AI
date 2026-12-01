@@ -1,0 +1,19 @@
+Question A1 (split-fact): How long is the battery warranty on the Falcon X2?
+Right page: 01_falcon_x2_laptop.md     Answer: 13 months
+
+--- small: top 3 chunks
+     04_atlas_pro_tablet.md     bay team plans careful pallets yard with store then then every counter and panels with and ever
+   * 01_falcon_x2_laptop.md     boxes steady every near warehouse trays then clear every with crates. The depot team packs simp
+     06_lumen_4_monitor.md      bins then and careful and sheets. The office team cleans routine labels after racks and and and
+
+--- medium: top 3 chunks
+     04_atlas_pro_tablet.md     labels small cables and with near stacks. The bay team tests plain boxes then and with sheets n
+     02_orion_5_phone.md        counter team labels plain crates then with and and with every after near racks. The store team 
+     05_vega_s_headset.md       trays with and trays. The warehouse team handles quiet racks office every and then then after t
+
+--- structure: top 3 chunks
+   * 01_falcon_x2_laptop.md     Falcon X2 laptop > Overview: Check the battery warranty that covers the Falcon X2. It lasts 13 
+     04_atlas_pro_tablet.md     Atlas Pro tablet > Overview: Check the battery warranty that covers the Atlas Pro. It lasts 16 
+     03_nimbus_9_router.md      Nimbus 9 router > Overview: Check the battery warranty that covers the Nimbus 9. It lasts 15 mo
+
+(* = the chunk that holds the answer)

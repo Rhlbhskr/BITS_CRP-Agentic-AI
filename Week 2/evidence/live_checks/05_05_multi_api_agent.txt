@@ -1,0 +1,18 @@
+[step 1] get_current_temperature({'city': 'Dubai'}) -> Dubai: 34.1°C
+[step 1] get_current_temperature({'city': 'London'}) -> London: 12.5°C
+[step 1] get_elevation({'city': 'Dubai'}) -> Dubai: 27.0 m above sea level
+[step 1] get_elevation({'city': 'London'}) -> London: 23.0 m above sea level
+
+FINAL: Yes — Dubai is hotter right now:
+
+- **Dubai:** 34.1°C
+- **London:** 12.5°C
+
+So Dubai is about **21.6°C warmer** than London at the moment.
+
+As for elevation, **Dubai sits higher**:
+
+- **Dubai:** 27.0 m above sea level
+- **London:** 23.0 m above sea level
+
+That's a difference of just **4 metres**, with Dubai being the higher of the two.

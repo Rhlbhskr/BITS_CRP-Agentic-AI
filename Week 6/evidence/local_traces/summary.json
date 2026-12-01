@@ -1,0 +1,8 @@
+{
+  "mode": "local LangSmith SDK traces",
+  "passed": true,
+  "checks": {
+    "10_tracing": true,
+    "15_two_servers": true
+  }
+}

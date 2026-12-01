@@ -1,0 +1,539 @@
+Crew engine: crewai
+Fan-out is ON
+
+THIRD SHAPE: nobody is told who does what - the manager decides at run time.
+┌───────────────────────── 🚀 Crew Execution Started ─────────────────────────┐
+│                                                                             │
+│  Crew Execution Started                                                     │
+│  Name: crew                                                                 │
+│  ID: da6e6051-4c72-4b9c-8893-de0213028a29                                   │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────── 📋 Task Started ──────────────────────────────┐
+│                                                                             │
+│  Task Started                                                               │
+│  Name: A customer asked: The display says E-4210. What should I do?         │
+│                                                                             │
+│  Search results:                                                            │
+│  [err-4210] Error E-4210: the storage is full. Delete recordings in the     │
+│  app, then restart the device.                                              │
+│  [err-4120] Error E-4120: the left channel is silent. Check that the cable  │
+│  is fully inserted and update the firmware.                                 │
+│  [err-6101] Error E-6101: the tablet screen is locked by a parental         │
+│  profile. Enter the profile PIN to continue.                                │
+│  [err-5300] Error E-5300: the power adapter is too weak. Use an adapter     │
+│  that gives at least 2 amps.                                                │
+│  [err-5003] Error E-5003: the charger is not recognised. Use the original   │
+│  cable and a 5 volt adapter.                                                │
+│  ID: 250140f2-376f-4b4a-b7d3-00c6b7137a36                                   │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────── 🤖 Agent Started ──────────────────────────────┐
+│                                                                             │
+│  Agent: Desk manager                                                        │
+│                                                                             │
+│  Task: A customer asked: The display says E-4210. What should I do?         │
+│                                                                             │
+│  Search results:                                                            │
+│  [err-4210] Error E-4210: the storage is full. Delete recordings in the     │
+│  app, then restart the device.                                              │
+│  [err-4120] Error E-4120: the left channel is silent. Check that the cable  │
+│  is fully inserted and update the firmware.                                 │
+│  [err-6101] Error E-6101: the tablet screen is locked by a parental         │
+│  profile. Enter the profile PIN to continue.                                │
+│  [err-5300] Error E-5300: the power adapter is too weak. Use an adapter     │
+│  that gives at least 2 amps.                                                │
+│  [err-5003] Error E-5003: the charger is not recognised. Use the original   │
+│  cable and a 5 volt adapter.                                                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 995, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 83, in _worker
+    work_item.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\flow\flow_wrappers.py", line 101, in __call__
+    return self._meth(self._instance, *args, **kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\agents\agent_executor.py", line 1756, in call_llm_native_tools
+    answer = get_llm_response(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 753, in get_llm_response
+    _proactively_summarize_context(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 693, in _proactively_summarize_context
+    if llm.is_context_window_overflowing_threshold(messages, tools, response_model):
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 526, in is_context_window_overflowing_threshold
+    input_tokens = self.get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\providers\openai\completion.py", line 608, in get_input_tokens_count
+    return super().get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 468, in get_input_tokens_count
+    logger.warning(
+Message: 'Using an approximate input token count for model %r: assuming one token per four characters because a native token count is unavailable.'
+Arguments: ('qwen/qwen3.8-27b',)
+┌────────────────────── 🔧 Tool Execution Started (#1) ───────────────────────┐
+│                                                                             │
+│  Tool: ask_question_to_coworker                                             │
+│  Args: {'context': 'Search results for error codes:\n[err-4210] Error       │
+│  E-4210: the storage is full. Delete recordings in the app, then restart    │
+│  the device.\n[err-4120] Error E-4120: the left channel is silent....       │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────── 🤖 Agent Started ──────────────────────────────┐
+│                                                                             │
+│  Agent: Technical specialist                                                │
+│                                                                             │
+│  Task: A customer's device display shows error code E-4210. What should     │
+│  the customer do to resolve it?                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 995, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 83, in _worker
+    work_item.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\flow\flow_wrappers.py", line 101, in __call__
+    return self._meth(self._instance, *args, **kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\agents\agent_executor.py", line 1658, in call_llm_and_parse
+    answer = get_llm_response(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 753, in get_llm_response
+    _proactively_summarize_context(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 693, in _proactively_summarize_context
+    if llm.is_context_window_overflowing_threshold(messages, tools, response_model):
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 526, in is_context_window_overflowing_threshold
+    input_tokens = self.get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\providers\openai\completion.py", line 608, in get_input_tokens_count
+    return super().get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 468, in get_input_tokens_count
+    logger.warning(
+Message: 'Using an approximate input token count for model %r: assuming one token per four characters because a native token count is unavailable.'
+Arguments: ('qwen/qwen3.8-27b',)
+┌─────────────────────────── ✅ Agent Final Answer ───────────────────────────┐
+│                                                                             │
+│  Agent: Technical specialist                                                │
+│                                                                             │
+│  Final Answer:                                                              │
+│  Error E-4210: the storage is full. Delete recordings in the app, then      │
+│  restart the device. [err-4210]                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 995, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 83, in _worker
+    work_item.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\flow\flow_wrappers.py", line 101, in __call__
+    return self._meth(self._instance, *args, **kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\agents\agent_executor.py", line 2118, in execute_native_tool
+    result = self._prepare_tool_result_for_context(execution_result)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\agents\agent_executor.py", line 331, in _prepare_tool_result_for_context
+    should_defer, token_count = self.llm.is_tool_result_overflowing_threshold(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 499, in is_tool_result_overflowing_threshold
+    tool_result_tokens = self.get_input_tokens_count(tool_result)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\providers\openai\completion.py", line 608, in get_input_tokens_count
+    return super().get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 468, in get_input_tokens_count
+    logger.warning(
+Message: 'Using an approximate input token count for model %r: assuming one token per four characters because a native token count is unavailable.'
+Arguments: ('qwen/qwen3.8-27b',)
+┌───────────────────── ✅ Tool Execution Completed (#1) ──────────────────────┐
+│                                                                             │
+│  Tool Completed                                                             │
+│  Tool: ask_question_to_coworker                                             │
+│  Output: Error E-4210: the storage is full. Delete recordings in the app,   │
+│  then restart the device. [err-4210]                                        │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 995, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 83, in _worker
+    work_item.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\flow\flow_wrappers.py", line 101, in __call__
+    return self._meth(self._instance, *args, **kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\agents\agent_executor.py", line 1756, in call_llm_native_tools
+    answer = get_llm_response(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 753, in get_llm_response
+    _proactively_summarize_context(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 693, in _proactively_summarize_context
+    if llm.is_context_window_overflowing_threshold(messages, tools, response_model):
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 526, in is_context_window_overflowing_threshold
+    input_tokens = self.get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\providers\openai\completion.py", line 608, in get_input_tokens_count
+    return super().get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 468, in get_input_tokens_count
+    logger.warning(
+Message: 'Using an approximate input token count for model %r: assuming one token per four characters because a native token count is unavailable.'
+Arguments: ('qwen/qwen3.8-27b',)
+┌─────────────────────────── ✅ Agent Final Answer ───────────────────────────┐
+│                                                                             │
+│  Agent: Desk manager                                                        │
+│                                                                             │
+│  Final Answer:                                                              │
+│  The display error E-4210 means the storage is full. Delete recordings in   │
+│  the app, then restart the device. [err-4210]                               │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────── 📋 Task Completion ─────────────────────────────┐
+│                                                                             │
+│  Task Completed                                                             │
+│  Name: A customer asked: The display says E-4210. What should I do?         │
+│                                                                             │
+│  Search results:                                                            │
+│  [err-4210] Error E-4210: the storage is full. Delete recordings in the     │
+│  app, then restart the device.                                              │
+│  [err-4120] Error E-4120: the left channel is silent. Check that the cable  │
+│  is fully inserted and update the firmware.                                 │
+│  [err-6101] Error E-6101: the tablet screen is locked by a parental         │
+│  profile. Enter the profile PIN to continue.                                │
+│  [err-5300] Error E-5300: the power adapter is too weak. Use an adapter     │
+│  that gives at least 2 amps.                                                │
+│  [err-5003] Error E-5003: the charger is not recognised. Use the original   │
+│  cable and a 5 volt adapter.                                                │
+│  Agent: Desk manager                                                        │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────── Crew Completion ──────────────────────────────┐
+│                                                                             │
+│  Crew Execution Completed                                                   │
+│  Name: crew                                                                 │
+│  ID: da6e6051-4c72-4b9c-8893-de0213028a29                                   │
+│  Final Output: The display error E-4210 means the storage is full. Delete   │
+│  recordings in the app, then restart the device. [err-4210]                 │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Q: The display says E-4210. What should I do?
+   answer  : The display error E-4210 means the storage is full. Delete recordings in the app, then restart the device. [err-4210]
+   seconds : 3.7
+
+┌────────────────────────────── Tracing Status ───────────────────────────────┐
+│                                                                             │
+│  Info: Tracing is disabled.                                                 │
+│                                                                             │
+│  To enable tracing, do any one of these:                                    │
+│  • Set tracing=True in your Crew/Flow code                                  │
+│  • Set CREWAI_TRACING_ENABLED=true in your project's .env file              │
+│  • Run: crewai traces enable                                                │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────── 🚀 Crew Execution Started ─────────────────────────┐
+│                                                                             │
+│  Crew Execution Started                                                     │
+│  Name: crew                                                                 │
+│  ID: a77fd670-1ef9-4168-aa03-36a1363c14c9                                   │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────── 📋 Task Started ──────────────────────────────┐
+│                                                                             │
+│  Task Started                                                               │
+│  Name: A customer asked: How long does delivery take for the Orion X2?      │
+│                                                                             │
+│  Search results:                                                            │
+│  [orion-x2-shipping] Orion X2 delivery: the Orion X2 ships from our Dubai   │
+│  warehouse and arrives in 3 business days.                                  │
+│  [orion-x2-returns] Orion X2 sealed box: it may be brought to a Lumo store  │
+│  within 14 days, if the box is sealed.                                      │
+│  [orion-x2-battery] Orion X2 top-up: after 4 hours of charging it is full,  │
+│  and it then plays for 30 hours.                                            │
+│  [orion-x2-warranty] Orion X2 warranty: the Orion X2 headset is covered     │
+│  against faults for 2 years. Cracked screens and water damage are not       │
+│  covered.                                                                   │
+│  [part-30417] Part PN-30417: spare ear cushions for the Orion X2 headset.   │
+│  In stock in Dubai.                                                         │
+│  ID: 944acd6d-29ab-4273-a454-f37da0becc4d                                   │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────── 🤖 Agent Started ──────────────────────────────┐
+│                                                                             │
+│  Agent: Desk manager                                                        │
+│                                                                             │
+│  Task: A customer asked: How long does delivery take for the Orion X2?      │
+│                                                                             │
+│  Search results:                                                            │
+│  [orion-x2-shipping] Orion X2 delivery: the Orion X2 ships from our Dubai   │
+│  warehouse and arrives in 3 business days.                                  │
+│  [orion-x2-returns] Orion X2 sealed box: it may be brought to a Lumo store  │
+│  within 14 days, if the box is sealed.                                      │
+│  [orion-x2-battery] Orion X2 top-up: after 4 hours of charging it is full,  │
+│  and it then plays for 30 hours.                                            │
+│  [orion-x2-warranty] Orion X2 warranty: the Orion X2 headset is covered     │
+│  against faults for 2 years. Cracked screens and water damage are not       │
+│  covered.                                                                   │
+│  [part-30417] Part PN-30417: spare ear cushions for the Orion X2 headset.   │
+│  In stock in Dubai.                                                         │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 995, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 83, in _worker
+    work_item.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\flow\flow_wrappers.py", line 101, in __call__
+    return self._meth(self._instance, *args, **kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\agents\agent_executor.py", line 1756, in call_llm_native_tools
+    answer = get_llm_response(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 753, in get_llm_response
+    _proactively_summarize_context(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 693, in _proactively_summarize_context
+    if llm.is_context_window_overflowing_threshold(messages, tools, response_model):
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 526, in is_context_window_overflowing_threshold
+    input_tokens = self.get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\providers\openai\completion.py", line 608, in get_input_tokens_count
+    return super().get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 468, in get_input_tokens_count
+    logger.warning(
+Message: 'Using an approximate input token count for model %r: assuming one token per four characters because a native token count is unavailable.'
+Arguments: ('qwen/qwen3.8-27b',)
+┌────────────────────── 🔧 Tool Execution Started (#2) ───────────────────────┐
+│                                                                             │
+│  Tool: ask_question_to_coworker                                             │
+│  Args: {'context': 'Customer question about Orion X2 delivery time. Search  │
+│  result [orion-x2-shipping] states: "Orion X2 delivery: the Orion X2 ships  │
+│  from our Dubai warehouse and arrives in 3 business days."'...              │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌───────────────────────────── 🤖 Agent Started ──────────────────────────────┐
+│                                                                             │
+│  Agent: Delivery specialist                                                 │
+│                                                                             │
+│  Task: How long does delivery take for the Orion X2?                        │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 995, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 83, in _worker
+    work_item.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\flow\flow_wrappers.py", line 101, in __call__
+    return self._meth(self._instance, *args, **kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\agents\agent_executor.py", line 1658, in call_llm_and_parse
+    answer = get_llm_response(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 753, in get_llm_response
+    _proactively_summarize_context(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 693, in _proactively_summarize_context
+    if llm.is_context_window_overflowing_threshold(messages, tools, response_model):
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 526, in is_context_window_overflowing_threshold
+    input_tokens = self.get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\providers\openai\completion.py", line 608, in get_input_tokens_count
+    return super().get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 468, in get_input_tokens_count
+    logger.warning(
+Message: 'Using an approximate input token count for model %r: assuming one token per four characters because a native token count is unavailable.'
+Arguments: ('qwen/qwen3.8-27b',)
+┌─────────────────────────── ✅ Agent Final Answer ───────────────────────────┐
+│                                                                             │
+│  Agent: Delivery specialist                                                 │
+│                                                                             │
+│  Final Answer:                                                              │
+│  Orion X2 delivery: the Orion X2 ships from our Dubai warehouse and         │
+│  arrives in 3 business days [orion-x2-shipping].                            │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+--- Logging error ---
+┌───────────────────── ✅ Tool Execution Completed (#2) ──────────────────────┐
+│                                                                             │
+│  Tool Completed                                                             │
+│  Tool: ask_question_to_coworker                                             │
+│  Output: Orion X2 delivery: the Orion X2 ships from our Dubai warehouse     │
+│  and arrives in 3 business days [orion-x2-shipping].                        │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+Traceback (most recent call last):
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 995, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 83, in _worker
+    work_item.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\flow\flow_wrappers.py", line 101, in __call__
+    return self._meth(self._instance, *args, **kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\agents\agent_executor.py", line 2118, in execute_native_tool
+    result = self._prepare_tool_result_for_context(execution_result)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\agents\agent_executor.py", line 331, in _prepare_tool_result_for_context
+    should_defer, token_count = self.llm.is_tool_result_overflowing_threshold(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 499, in is_tool_result_overflowing_threshold
+    tool_result_tokens = self.get_input_tokens_count(tool_result)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\providers\openai\completion.py", line 608, in get_input_tokens_count
+    return super().get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 468, in get_input_tokens_count
+    logger.warning(
+Message: 'Using an approximate input token count for model %r: assuming one token per four characters because a native token count is unavailable.'
+Arguments: ('qwen/qwen3.8-27b',)
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\logging\__init__.py", line 1113, in emit
+    stream.write(msg + self.terminator)
+ValueError: I/O operation on closed file.
+Call stack:
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 995, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1038, in _bootstrap_inner
+    self.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 975, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 83, in _worker
+    work_item.run()
+  File "C:\Users\asus\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\flow\flow_wrappers.py", line 101, in __call__
+    return self._meth(self._instance, *args, **kwargs)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\agents\agent_executor.py", line 1756, in call_llm_native_tools
+    answer = get_llm_response(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 753, in get_llm_response
+    _proactively_summarize_context(
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\utilities\agent_utils.py", line 693, in _proactively_summarize_context
+    if llm.is_context_window_overflowing_threshold(messages, tools, response_model):
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 526, in is_context_window_overflowing_threshold
+    input_tokens = self.get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\providers\openai\completion.py", line 608, in get_input_tokens_count
+    return super().get_input_tokens_count(messages, tools, response_model)
+  File "C:\Users\asus\Documents\Projects\BITS Agentic AI\agentic-ai-crp2026\.cache\course-crewai-py311\crewai\llms\base_llm.py", line 468, in get_input_tokens_count
+    logger.warning(
+Message: 'Using an approximate input token count for model %r: assuming one token per four characters because a native token count is unavailable.'
+Arguments: ('qwen/qwen3.8-27b',)
+┌─────────────────────────── ✅ Agent Final Answer ───────────────────────────┐
+│                                                                             │
+│  Agent: Desk manager                                                        │
+│                                                                             │
+│  Final Answer:                                                              │
+│  Orion X2 delivery: the Orion X2 ships from our Dubai warehouse and         │
+│  arrives in 3 business days [orion-x2-shipping].                            │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────── 📋 Task Completion ─────────────────────────────┐
+│                                                                             │
+│  Task Completed                                                             │
+│  Name: A customer asked: How long does delivery take for the Orion X2?      │
+│                                                                             │
+│  Search results:                                                            │
+│  [orion-x2-shipping] Orion X2 delivery: the Orion X2 ships from our Dubai   │
+│  warehouse and arrives in 3 business days.                                  │
+│  [orion-x2-returns] Orion X2 sealed box: it may be brought to a Lumo store  │
+│  within 14 days, if the box is sealed.                                      │
+│  [orion-x2-battery] Orion X2 top-up: after 4 hours of charging it is full,  │
+│  and it then plays for 30 hours.                                            │
+│  [orion-x2-warranty] Orion X2 warranty: the Orion X2 headset is covered     │
+│  against faults for 2 years. Cracked screens and water damage are not       │
+│  covered.                                                                   │
+│  [part-30417] Part PN-30417: spare ear cushions for the Orion X2 headset.   │
+│  In stock in Dubai.                                                         │
+│  Agent: Desk manager                                                        │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────── Crew Completion ──────────────────────────────┐
+│                                                                             │
+│  Crew Execution Completed                                                   │
+│  Name: crew                                                                 │
+│  ID: a77fd670-1ef9-4168-aa03-36a1363c14c9                                   │
+│  Final Output: Orion X2 delivery: the Orion X2 ships from our Dubai         │
+│  warehouse and arrives in 3 business days [orion-x2-shipping].              │
+│                                                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Q: How long does delivery take for the Orion X2?
+   answer  : Orion X2 delivery: the Orion X2 ships from our Dubai warehouse and arrives in 3 business days [orion-x2-shipping].
+   seconds : 15.6
+
+RESULT CHECK: who decided which specialist answered - you, or the manager?

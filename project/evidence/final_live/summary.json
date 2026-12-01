@@ -1,0 +1,19 @@
+{
+  "model": "groq/openai/gpt-oss-20b",
+  "reason": "Configured Qwen model reached its daily token allowance; .env preserved.",
+  "recorded_at_utc": "2026-10-31T12:54:03.510448+00:00",
+  "results": [
+    {
+      "check": "controlled_planner",
+      "exit_code": 0
+    },
+    {
+      "check": "prompt_comparison",
+      "exit_code": 0
+    },
+    {
+      "check": "knowledge_agent",
+      "exit_code": 0
+    }
+  ]
+}

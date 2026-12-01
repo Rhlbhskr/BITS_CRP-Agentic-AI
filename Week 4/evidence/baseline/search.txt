@@ -1,0 +1,6 @@
+
+CHECK 1  similarity() is cosine (a vs 2a = 1, unrelated = 0, zeros = 0) FAIL
+CHECK 2  a question the KB cannot answer returns NOTHING            FAIL
+CHECK 3  is_hit() works and recall@3 is at least 6 of 10            FAIL
+
+Not yet - read the FAIL lines, fix, and run  python search.py --check  again.

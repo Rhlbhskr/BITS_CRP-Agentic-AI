@@ -1,0 +1,30 @@
+--- failure suite (no tool may crash) ---
+temp blank city   -> error: 'city' must be a non-empty string
+temp non-string   -> error: 'city' must be a non-empty string
+temp nonsense     -> error: could not find a city named 'zzzxqwmadeupcity'
+elev nonsense     -> error: could not find a city named 'zzzxqwmadeupcity'
+workflow blank    -> error: 'event' must be a non-empty string
+--- end suite ---
+
+[step 1] get_current_temperature({'city': 'Dubai'}) -> Dubai: 34.1°C
+[step 1] get_current_temperature({'city': 'London'}) -> London: 12.5°C
+[step 1] get_elevation({'city': 'Dubai'}) -> Dubai: 27.0 m above sea level
+[step 1] get_elevation({'city': 'London'}) -> error: geocoding timed out
+[step 2] get_elevation({'city': 'London'}) -> London: 23.0 m above sea level
+Q1: Yes — Dubai is much hotter right now:
+
+- **Dubai:** 34.1°C
+- **London:** 12.5°C
+
+And on elevation, **Dubai sits higher**:
+
+- **Dubai:** 27 m above sea level
+- **London:** 23 m above sea level
+
+So Dubai wins on both counts — it's about 22°C warmer and roughly 4 m higher than London.
+
+[step 1] get_current_temperature({'city': 'Dubai'}) -> Dubai: 34.1°C
+[step 1] get_current_temperature({'city': 'London'}) -> London: 12.5°C
+   [mock n8n] trigger received: event='email_summary' payload={'body': 'Heads up: Dubai is currently 34.1°C, which is hotter than London at 12.5°C.', 'subject': 'Dubai is hotter than London', 'to': 'team'}
+[step 2] trigger_workflow({'event': 'email_summary', 'payload': {'body': 'Heads up: Dubai is currently 34.1°C, which is hotter than London at 12.5°C.', 'subject': 'Dubai is hotter than London', 'to': 'team'}}) -> workflow triggered (mock): email_summary
+Q2: Done. Dubai is 34.1°C vs London's 12.5°C, so I emailed the team to let them know.

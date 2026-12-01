@@ -1,0 +1,8 @@
+A  same call forever, only max_steps=8                  -> stops at step 8  (step_budget)
+B  same call forever, repeat guard on                   -> stops at step 3  (repeat_guard)
+C  same call forever, max_tool_calls=2                  -> stops at step 3  (tool_budget)
+D  K10/M20 alternating, repeat guard on                 -> stops at step 5  (repeat_guard)
+E  K10/M20 alternating, guard on + max_tool_calls=4     -> stops at step 5  (repeat_guard)
+
+QUESTIONS: (1) why does D stop at step 5, not 3?   (2) in E two guards trip on the same step - which wins, and what decides that?
+

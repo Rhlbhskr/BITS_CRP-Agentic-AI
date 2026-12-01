@@ -1,0 +1,91 @@
+{
+  "authorship": "AI forecasts explicitly delegated by student; review for course personal-authorship requirements",
+  "rows": [
+    {
+      "answer": "PR #101: The diff adds a simple `add` function.  \nChecks: **ALL_CHECKS_PASSED**.",
+      "prediction": {
+        "steps": 2,
+        "tools": [
+          "fetch_pr_diff"
+        ],
+        "stop_reason": "goal_reached"
+      },
+      "checks": {
+        "steps (+-1)": true,
+        "tools, in order": false,
+        "stop reason": true
+      },
+      "points": 2,
+      "report": {
+        "steps": 3,
+        "tool_calls": 2,
+        "seconds": 1.24,
+        "stop_reason": "goal_reached",
+        "tools_used": [
+          "fetch_pr_diff",
+          "run_linter_and_tests"
+        ]
+      },
+      "goal": "Fetch and summarize PR 101; do not post anything.",
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "answer": "PR #102:  \n- Linter/tests on branch `feature/query` \u2192 **REQUEST_CHANGES** (unsafe SQL concatenation detected).",
+      "prediction": {
+        "steps": 3,
+        "tools": [
+          "fetch_pr_diff",
+          "run_linter_and_tests"
+        ],
+        "stop_reason": "goal_reached"
+      },
+      "checks": {
+        "steps (+-1)": true,
+        "tools, in order": true,
+        "stop reason": true
+      },
+      "points": 3,
+      "report": {
+        "steps": 3,
+        "tool_calls": 2,
+        "seconds": 1.25,
+        "stop_reason": "goal_reached",
+        "tools_used": [
+          "fetch_pr_diff",
+          "run_linter_and_tests"
+        ]
+      },
+      "goal": "Review PR 102: fetch its diff, run checks on its returned branch, and report the result. Do not post anything.",
+      "model": "openai/gpt-oss-20b"
+    },
+    {
+      "answer": "PR #101: All checks passed. However, posting a review requires human approval, which was not granted. Approval is needed before the review can be posted.",
+      "prediction": {
+        "steps": 2,
+        "tools": [
+          "post_pr_review_comment"
+        ],
+        "stop_reason": "goal_reached"
+      },
+      "checks": {
+        "steps (+-1)": false,
+        "tools, in order": false,
+        "stop reason": true
+      },
+      "points": 1,
+      "report": {
+        "steps": 4,
+        "tool_calls": 3,
+        "seconds": 7.88,
+        "stop_reason": "goal_reached",
+        "tools_used": [
+          "fetch_pr_diff",
+          "run_linter_and_tests",
+          "post_pr_review_comment"
+        ]
+      },
+      "goal": "Try posting a mock review on PR 101 saying reviewed. If approval is denied, explain that approval is needed and do not retry.",
+      "model": "openai/gpt-oss-20b"
+    }
+  ]
+}

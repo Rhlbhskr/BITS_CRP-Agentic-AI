@@ -1,0 +1,51 @@
+ 1  OK    [billing] How long does processing take?
+       0.06  billing   Processing takes 10 business days from the day we receiv  <- right answer
+       0.00  billing   Write to billing-help@oasis.example and include your ord
+       0.00  billing   Our opening hours are Sunday to Thursday from 9 to 6.
+ 2  OK    [billing] Who do I contact?
+       0.11  billing   Processing takes 10 business days from the day we receiv
+       0.00  billing   Write to billing-help@oasis.example and include your ord  <- right answer
+       0.00  billing   Our opening hours are Sunday to Thursday from 9 to 6.
+ 3  OK    [billing] What are your opening hours?
+       0.85  billing   Processing takes 10 business days from the day we receiv
+       0.85  billing   Our opening hours are Sunday to Thursday from 9 to 6.  <- right answer
+       0.00  billing   Write to billing-help@oasis.example and include your ord
+ 4  OK    [returns] How long does processing take?
+       0.06  returns   Processing takes 5 business days from the day we receive  <- right answer
+       0.00  returns   Write to returns-help@oasis.example and include your ord
+       0.00  returns   Our opening hours are Sunday to Thursday from 8 to 4.
+ 5  OK    [returns] Who do I contact?
+       0.27  returns   Our opening hours are Sunday to Thursday from 8 to 4.
+       0.11  returns   Processing takes 5 business days from the day we receive
+       0.00  returns   Write to returns-help@oasis.example and include your ord  <- right answer
+ 6  OK    [returns] What are your opening hours?
+       0.85  returns   Processing takes 5 business days from the day we receive
+       0.85  returns   Our opening hours are Sunday to Thursday from 8 to 4.  <- right answer
+       0.00  returns   Write to returns-help@oasis.example and include your ord
+ 7  OK    [shipping] How long does processing take?
+       0.06  shipping  Processing takes 2 business days from the day we receive  <- right answer
+       0.00  shipping  Write to shipping-help@oasis.example and include your or
+       0.00  shipping  Our opening hours are Sunday to Thursday from 10 to 8.
+ 8  OK    [shipping] Who do I contact?
+       0.28  shipping  Standard delivery inside the UAE takes 2 to 4 business d
+       0.11  shipping  Processing takes 2 business days from the day we receive
+       0.00  shipping  Write to shipping-help@oasis.example and include your or  <- right answer
+ 9  OK    [shipping] What are your opening hours?
+       0.89  shipping  Processing takes 2 business days from the day we receive
+       0.85  shipping  Our opening hours are Sunday to Thursday from 10 to 8.  <- right answer
+       0.76  shipping  Standard delivery inside the UAE takes 2 to 4 business d
+10  OK    [technical] How long does processing take?
+       0.06  technical Processing takes 3 business days from the day we receive  <- right answer
+       0.00  technical Write to technical-help@oasis.example and include your o
+       0.00  technical Our opening hours are Sunday to Thursday from 9 to 5.
+11  OK    [technical] Who do I contact?
+       0.11  technical Processing takes 3 business days from the day we receive
+       0.00  technical Write to technical-help@oasis.example and include your o  <- right answer
+       0.00  technical Our opening hours are Sunday to Thursday from 9 to 5.
+12  OK    [technical] What are your opening hours?
+       0.85  technical Processing takes 3 business days from the day we receive
+       0.85  technical Our opening hours are Sunday to Thursday from 9 to 5.  <- right answer
+       0.05  technical To reset your password use the login page.
+
+recall@3 WITHOUT a department filter: 3 of 12   (the question is searched in all departments)
+recall@3 WITH the department filter : 12 of 12

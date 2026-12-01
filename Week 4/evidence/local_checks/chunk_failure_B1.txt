@@ -1,0 +1,19 @@
+Question B1 (which-section): How fast does Premium support reply for the Kestrel L5?
+Right page: 14_kestrel_l5_lamp.md     Answer: within 5 hours
+
+--- small: top 3 chunks
+     38_pine_h7_hub.md          careful near panels. The lab team guides simple stacks near small with store lab every forms. #
+     13_juno_t6_projector.md    workshop notes boxes. The bay team packs quick shelves pallets near with panels. The workshop t
+     25_coral_j3_kettle.md      then and near after and then and weekly and pallets. The store team tests clear panels near bin
+
+--- medium: top 3 chunks
+     28_flint_o7_grill.md       The studio team sorts clear cables every plain with near routine with panels. ## Premium suppor
+     20_wren_q1_thermostat.md   after panels. The warehouse team tunes quick trays steady and after and bins. ## Premium suppor
+     38_pine_h7_hub.md          The lab team guides simple stacks near small with store lab every forms. ## Premium support The
+
+--- structure: top 3 chunks
+   * 14_kestrel_l5_lamp.md      Kestrel L5 lamp > Premium support: Replies to Premium support requests arrive within 5 hours on
+     03_nimbus_9_router.md      Nimbus 9 router > Premium support: Replies to Premium support requests arrive within 4 hours on
+     13_juno_t6_projector.md    Juno T6 projector > Premium support: Replies to Premium support requests arrive within 4 hours 
+
+(* = the chunk that holds the answer)

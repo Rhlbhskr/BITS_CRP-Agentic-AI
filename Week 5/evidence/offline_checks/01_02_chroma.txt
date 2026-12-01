@@ -1,0 +1,16 @@
+Embeddings: local:BAAI/bge-small-en-v1.5
+Step 1: the collection holds 84 chunks
+
+Step 2: search
+  Can I get my money back?
+     0.73  general-returns
+     0.70  general-refund
+     0.68  vega-m6-returns
+  How do I reset my password?
+     0.80  general-account
+     0.63  err-6101
+     0.59  err-4012
+  What is the warranty on the Falcon S2 Pro?
+     0.88  falcon-s2-pro-warranty
+     0.86  falcon-s2-warranty
+     0.79  falcon-s20-warranty

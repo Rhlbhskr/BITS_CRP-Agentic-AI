@@ -1,0 +1,10 @@
+{
+  "framework": "CrewAI",
+  "version": "1.15.47",
+  "checks": {
+    "11_crew": true,
+    "12_patterns": true,
+    "12_patterns_manager": true
+  },
+  "passed": true
+}

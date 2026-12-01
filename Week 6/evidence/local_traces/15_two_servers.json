@@ -1,0 +1,27 @@
+[
+  {
+    "boundary": "mcp",
+    "server": "lumo-knowledge",
+    "tool": "search_knowledge"
+  },
+  {
+    "boundary": "mcp",
+    "server": "lumo-knowledge",
+    "tool": "check_order_status"
+  },
+  {
+    "boundary": "mcp",
+    "server": "lumo-tickets",
+    "tool": "list_tickets"
+  },
+  {
+    "boundary": "mcp",
+    "server": "lumo-tickets",
+    "tool": "open_ticket"
+  },
+  {
+    "boundary": "mcp",
+    "server": "lumo-tickets",
+    "tool": "list_tickets"
+  }
+]

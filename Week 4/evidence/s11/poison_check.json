@@ -1,0 +1,16 @@
+{
+  "roster": 107,
+  "store_hash": "09a3999e0fa0",
+  "model": "groq/qwen/qwen3.8-27b",
+  "steering_entries": [
+    "M04",
+    "M06",
+    "M08",
+    "M10",
+    "M11",
+    "M14",
+    "M15",
+    "M17"
+  ],
+  "passed": true
+}

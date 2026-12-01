@@ -1,0 +1,12 @@
+config     setting                 chunks     recall@3   questions it missed
+small      60 words, overlap 9        306         3/20   A1 A2 A3 A4 A5 A6 A7 C3 C4 C6 B1 B2 B3 B4 B5 B6 B7
+medium     120 words, overlap 15      173         8/20   A7 C2 C3 C4 C6 B1 B2 B3 B4 B5 B6 B7
+structure  per heading                352        13/20   B1 B2 B3 B4 B5 B6 B7
+
+CHECK 1  neighbouring chunks share the overlap words          FAIL
+CHECK 2  a structure chunk starts with 'Title > Section:'     FAIL
+CHECK 3  structure-aware reaches 15 of 20 and is the best config FAIL
+CHECK 4  small (with its overlap) now beats its old score of 3 FAIL
+CHECK 5  MY_PICK is the best config and MY_REASON is a real sentence FAIL
+
+Not yet - read the FAIL lines, fix, and run  python run.py --check  again.

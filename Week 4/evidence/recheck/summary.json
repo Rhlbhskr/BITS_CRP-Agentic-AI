@@ -1,0 +1,23 @@
+{
+  "recorded_at_utc": "2026-12-01T11:31:25.229368+00:00",
+  "s11_case": "Existing sealed evidence checked against its recorded provisional roster.",
+  "passed": true,
+  "checks": {
+    "state_normal_1": true,
+    "state_normal_2": true,
+    "state_normal_3": true,
+    "state_normal_4": true,
+    "state_hard_1": true,
+    "state_hard_2": true,
+    "state_hard_3": true,
+    "state_hard_4": true,
+    "memory": true,
+    "chunking": true,
+    "search": true,
+    "filter": true,
+    "gradio": true,
+    "s11_memory_pressure": true,
+    "s11_poisoned_store": true,
+    "project_search": true
+  }
+}

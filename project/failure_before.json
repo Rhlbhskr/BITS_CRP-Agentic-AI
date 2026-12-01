@@ -1,0 +1,6 @@
+{
+  "bug": "Malformed critic JSON silently confirms an unsupported answer",
+  "critic_output": "{}",
+  "before_verdict": "CONFIRM",
+  "before_issues": []
+}

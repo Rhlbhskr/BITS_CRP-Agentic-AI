@@ -1,0 +1,6 @@
+Provider: groq  |  Model: qwen/qwen3.8-27b
+  step 1: get_temperature({'city': 'Dubai'}) -> 38
+  step 1: get_temperature({'city': 'London'}) -> 14
+FINAL: Dubai is hotter right now — it's 38°C, compared to London's 14°C.
+
+Setup OK — multi-step tool calling works. On to Lab 1 (ReAct).

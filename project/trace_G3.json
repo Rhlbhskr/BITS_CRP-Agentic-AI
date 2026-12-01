@@ -1,0 +1,36 @@
+{
+  "report": {
+    "steps": 3,
+    "tool_calls": 2,
+    "seconds": 6.01,
+    "stop_reason": "goal_reached",
+    "tools_used": [
+      "fetch_pr_diff",
+      "run_linter_and_tests"
+    ]
+  },
+  "trace": [
+    {
+      "thought": "I'll start by fetching the diff for PR 102.",
+      "action": "fetch_pr_diff",
+      "args": {
+        "pr_number": 102
+      },
+      "observation": "{\"mock\": true, \"pr_number\": 102, \"branch\": \"feature/query\", \"diff\": \"+query = 'SELECT * FROM users WHERE name=' + user_input\"}"
+    },
+    {
+      "thought": "Now I'll run the linter and tests on the branch returned by the diff.",
+      "action": "run_linter_and_tests",
+      "args": {
+        "branch": "feature/query"
+      },
+      "observation": "{\"mock\": true, \"branch\": \"feature/query\", \"checks\": \"FAIL: unsafe SQL concatenation\"}"
+    },
+    {
+      "thought": "PR 102 review complete.\n\n- **PR number:** 102\n- **Branch:** feature/query\n- **Check status:** FAIL \u2014 \"unsafe SQL concatenation\"\n- **Status:** REQUEST_CHANGES\n\nThe diff introduces a SQL injection vulnerability by concatenating `user_input` directly into a query string. Per your instruction, I did not post anything.",
+      "action": null,
+      "args": null,
+      "observation": null
+    }
+  ]
+}

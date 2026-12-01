@@ -26,7 +26,7 @@ setup, exploration, and one small build.
 - [ ] *Stretch:* add a second tool to your loop
 - [ ] *Extension:* add reflection in `05_reflection_loop.py` (self-check → retry)
 - [ ] *Extension:* build the two-tool agent in `06_multi_tool_agent.py` (safe calculator)
-- [ ] *Advanced:* try native function calling in `07_advanced_agent.py`
+- [x] *Advanced:* try native function calling in `07_advanced_agent.py` (including all four challenges; see `LAB_07_NOTES.md`)
 
 ## Submit before Monday (Day 4 / Week 2)
 - [ ] `03_agent_anatomy.py` with your blueprint filled in

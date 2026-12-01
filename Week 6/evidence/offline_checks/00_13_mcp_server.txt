@@ -1,0 +1,28 @@
+server: lumo-knowledge 1.30.0
+tools it offers:
+  search_knowledge(question: string, top_k: integer (optional))
+      Find Lumo product, delivery, warranty, and error-code passages with source IDs.
+  check_order_status(order_id: string)
+      Look up a Lumo order's delivery status by its order ID, such as LM-1001.
+
+PASS  search_knowledge is published
+PASS  check_order_status is published
+PASS  search_knowledge has a real description
+PASS  check_order_status has a real description
+PASS  top_k is optional, question is required
+
+RESULT CHECK: 5 of 5.
+Try it: [err-4210] Error E-4210: the storage is full. Delete recordings in the app, then restart the device.
+[err-5300] Error E-
+Try it: Order LM-1004 is held: the address could not be verified - we have emailed the customer
+[12/01/26 15:42:39] INFO     Disabling Tensorflow because         config.py:114
+                             USE_TORCH is set                                  
+                    INFO     Load pretrained         SentenceTransformer.py:197
+                             SentenceTransformer:                              
+                             BAAI/bge-small-en-v1.5                            
+[12/01/26 15:42:40] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   

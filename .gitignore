@@ -3,3 +3,17 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.cache/
+project/memory.json
+project/journal.json
+
+# Local course identity records, receipts, and exercise state
+.student_id
+/Week 3/receipt.txt
+/Week 3/predictions.jsonl
+/Week 4/evidence/s11/identity_note.json
+/Week 4/labs/lab_memory/facts.json
+/Week 4/labs/lab_state/.finished
+/Week 4/labs/lab_state/.runs
+/Week 4/labs/lab_state/bank.txt
+/Week 4/labs/lab_state/done.txt

@@ -1,0 +1,42 @@
+server: lumo-knowledge 1.30.0
+tools it offers:
+  search_knowledge(question: string, top_k: integer (optional))
+      Search the Lumo product knowledge base. Returns the best matching passages, each tagged with its
+  check_order_status(order_id: string)
+      Look up the delivery status of one Lumo order by its order id, for example LM-1001.
+
+Q: The display says E-4210. What should I do?
+   tools used : ['search_knowledge']
+   expected   : search_knowledge   OK
+   answer     : Error E-4210 means the storage is full [err-4210]. Delete recordings in the app, then restart the device [err-4210].
+
+Q: Where is my order LM-1004?
+   tools used : ['check_order_status']
+   expected   : check_order_status   OK
+   answer     : Your order LM-1004 is currently held because the delivery address could not be verified. We've emailed you to confirm the address so we can proceed.
+
+Q: How long is the warranty on the Falcon S2 Pro?
+   tools used : ['search_knowledge']
+   expected   : search_knowledge   OK
+   answer     : The Falcon S2 Pro is covered against faults for 3 years [falcon-s2-pro-warranty]. Cracked screens and water damage are not covered [falcon-s2-pro-warr
+
+Q: Hello!
+   tools used : none
+   expected   : none   OK
+   answer     : Hello! How can I help you with your Lumo product or order today?
+
+RESULT CHECK 1: the agent chose the right tool in 4 of 4 questions.
+RESULT CHECK 2: the agent was given 2 tool(s) it discovered at run time, not ones you typed.
+[12/01/26 15:42:45] INFO     Disabling Tensorflow because         config.py:114
+                             USE_TORCH is set                                  
+                    INFO     Load pretrained         SentenceTransformer.py:197
+                             SentenceTransformer:                              
+                             BAAI/bge-small-en-v1.5                            
+[12/01/26 15:42:46] INFO     Processing request of type           server.py:733
+                             ListToolsRequest                                  
+[12/01/26 15:42:47] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+                    INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   
+[12/01/26 15:42:48] INFO     Processing request of type           server.py:733
+                             CallToolRequest                                   

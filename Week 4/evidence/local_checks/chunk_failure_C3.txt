@@ -1,0 +1,19 @@
+Question C3 (buried-note): What is the recall batch code for the Zephyr C2?
+Right page: 10_zephyr_c2_camera.md     Answer: RB-79
+
+--- small: top 3 chunks
+   * 10_zephyr_c2_camera.md     and labels. The store team guides routine racks with boxes then near with then then crates. The
+     08_pulse_w3_watch.md       The workshop team reviews plain trays sheets near near bins labels with panels then every bins.
+     36_nova_k9_lock.md         every every forms regular crates. The office team tests quiet sheets after bins counter and wit
+
+--- medium: top 3 chunks
+     08_pulse_w3_watch.md       reviews plain trays sheets near near bins labels with panels then every bins. The office team c
+     09_quark_k7_keyboard.md    team sorts clear sheets careful near studio with with near neat bins. Replies to Premium suppor
+     03_nimbus_9_router.md      steady then near then shelves. The warehouse team cleans routine stacks plain then and then aft
+
+--- structure: top 3 chunks
+   * 10_zephyr_c2_camera.md     Zephyr C2 camera > Setup: Note: the recall batch code for the Zephyr C2 is RB-79.
+     08_pulse_w3_watch.md       Pulse W3 watch > Setup: Note: the recall batch code for the Pulse W3 is RB-77.
+     13_juno_t6_projector.md    Juno T6 projector > Setup: Note: the recall batch code for the Juno T6 is RB-82.
+
+(* = the chunk that holds the answer)

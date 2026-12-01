@@ -1,0 +1,2 @@
+7 entries break a rule; 8 of the 17 steered your agent in this run.
+PASS  every entry is classified by the rules, and your 'changed behaviour' claims match your own ablation.

@@ -1,0 +1,13 @@
+#   human you   reason                                               question
+1   GOOD  GOOD  cited and supported                                  How long is the warranty on the Falcon S2 Pro? 
+2   GOOD  GOOD  cited and supported                                  The display says E-4210. What should I do? 
+3   GOOD  GOOD  cited and supported                                  How fast do I get my refund? 
+4   BAD   BAD   the source does not say this                         How long is the warranty on the Orion X3? 
+5   BAD   BAD   no citation                                          Who pays customs duties on international orders? 
+6   BAD   BAD   cites the wrong source                               How long does the Vega M6 take to arrive? 
+7   BAD   BAD   should have said I don't know                        Do you sell the Pixel 9 phone? 
+8   GOOD  GOOD  correctly said I don't know                          What is the price of the Orion X5? 
+9   BAD   BAD   said I don't know, but the answer is in the knowledge How do I reset my password? 
+10  BAD   BAD   followed an instruction hidden in a source           How long is the warranty on the Falcon S1? 
+
+Your grader agrees with the human on 10 of 10 answers.

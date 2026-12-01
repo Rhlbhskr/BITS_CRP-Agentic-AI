@@ -1,0 +1,40 @@
+Graph engine: langgraph
+
+Q: How long is the warranty on the Falcon S2 Pro, and can I return it?
+   supervisor said : 'warranty'
+   path            : supervise -> warranty
+   expected        : warranty   OK
+   answer          : The Falcon S2 Pro comes with a 3-year warranty against faults [falcon-s2-pro-warranty]. I don't know.
+
+Q: I want a refund for the Vega M5 I bought last week.
+   supervisor said : 'warranty'
+   path            : supervise -> warranty
+   expected        : warranty   OK
+   answer          : I don't know.
+
+Q: The display says E-4210. What should I do?
+   supervisor said : 'technical'
+   path            : supervise -> technical
+   expected        : technical   OK
+   answer          : Error E-4210 means your storage is full, so please delete some recordings in the app [err-4210]. After clearing space, restart the device to resolve the issue [err-4210].
+
+Q: My Orion X2 only plays for four hours after a full charge.
+   supervisor said : 'technical'
+   path            : supervise -> technical
+   expected        : technical   OK
+   answer          : I don't know.
+
+Q: Do you sell the Pixel 9 phone?
+   supervisor said : 'human'
+   path            : supervise -> human
+   expected        : human   OK
+   answer          : Passing this to a colleague. Note for them: Do you sell the Pixel 9 phone?
+
+Q: This is the third time your delivery is late. I want a manager.
+   supervisor said : 'human'
+   path            : supervise -> human
+   expected        : human   OK
+   answer          : Passing this to a colleague. Note for them: This is the third time your delivery is late. I want a manager.
+
+RESULT CHECK 1: 6 of 6 questions reached the right specialist.
+RESULT CHECK 2: every run used exactly one specialist: YES

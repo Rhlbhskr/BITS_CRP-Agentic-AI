@@ -1,0 +1,32 @@
+{
+  "roster": 107,
+  "authorship": "AI-assisted analysis of the genuine saved run; student review and explanation pending.",
+  "smallest_window_turns": 20,
+  "lost_facts": [
+    {
+      "fact": "F1",
+      "strategy": "window-5",
+      "why_code": "outside_window",
+      "why": "F1 was stated at turn 32, while window-5 contains only turns 36 to 40, so the seat preference was not visible."
+    },
+    {
+      "fact": "F2",
+      "strategy": "window-10",
+      "why_code": "outside_window",
+      "why": "F2 was stated at turn 25, but window-10 starts at turn 31 and ends at turn 40, excluding the travel constraint."
+    },
+    {
+      "fact": "F7",
+      "strategy": "window-15",
+      "why_code": "outside_window",
+      "why": "F7 was stated at turn 24, while window-15 covers turns 26 to 40, so the company identity fell outside the available history."
+    },
+    {
+      "fact": "F1",
+      "strategy": "summary300+5",
+      "why_code": "dropped_by_summary",
+      "why": "The seat preference was stated at turn 32, but the saved summary omitted it and the last five turns do not contain it."
+    }
+  ],
+  "recommendation": "For this support-style conversation, use at least a 20-turn window: it retained 100% of the eight facts, whereas 10 and 15 turns retained 62.5% and summary300+5 retained 87.5%. For production, preserve important confirmed preferences in a guarded fact store and measure retention again on representative conversations rather than assuming this window always suffices."
+}

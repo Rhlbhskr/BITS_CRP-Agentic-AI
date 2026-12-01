@@ -1,0 +1,23 @@
+--- failure suite (no tool may crash) ---
+temp blank city   -> error: 'city' must be a non-empty string
+temp non-string   -> error: 'city' must be a non-empty string
+temp nonsense     -> error: could not find a city named 'zzzxqwmadeupcity'
+elev nonsense     -> error: could not find a city named 'zzzxqwmadeupcity'
+workflow blank    -> error: 'event' must be a non-empty string
+--- end suite ---
+
+[step 1] get_current_temperature({'city': 'Dubai'}) -> Dubai: 32.8°C
+[step 1] get_current_temperature({'city': 'London'}) -> London: 13.7°C
+[step 1] get_elevation({'city': 'Dubai'}) -> Dubai: 27.0 m above sea level
+[step 1] get_elevation({'city': 'London'}) -> London: 23.0 m above sea level
+Q1: Yes — Dubai is hotter right now: **32.8°C** vs London's **13.7°C** (about 19°C warmer).
+
+As for elevation, **Dubai sits higher** at **27 m** above sea level, compared to London's **23 m** — a difference of just 4 m.
+
+[step 1] get_current_temperature({'city': 'Dubai'}) -> Dubai: 32.8°C
+[step 1] get_current_temperature({'city': 'London'}) -> London: 13.7°C
+   [mock n8n] trigger received: event='email_summary' payload={'body': 'Current temperatures: Dubai 32.8°C, London 13.7°C. Dubai is hotter than London right now.', 'subject': 'Dubai is hotter than London'}
+[step 2] trigger_workflow({'event': 'email_summary', 'payload': {'body': 'Current temperatures: Dubai 32.8°C, London 13.7°C. Dubai is hotter than London right now.', 'subject': 'Dubai is hotter than London'}}) -> workflow triggered (mock): email_summary
+Q2: Dubai (32.8°C) is hotter than London (13.7°C), so I triggered the email workflow to notify the team.
+
+Note: the workflow ran in **mock/simulated** mode, so no real email was actually sent — it's a simulated trigger only.

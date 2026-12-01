@@ -1,0 +1,52 @@
+[LLMClient] Rate limited; retrying in 3.6s (1/5).
+[LLMClient] Rate limited; retrying in 7.8s (1/5).
+[generate] PR 102 review complete (mock data).
+
+- **PR:** 102
+- **Branch:** feature/query
+- **Diff:** `+query = 'SELECT * FROM users WHERE name=' + user_input`
+- **Check status:** FAIL — "unsafe SQL concatenation"
+
+**Status: REQUEST_CHANGES**
+
+The mock checks failed due to unsafe SQL concatenation (string-building a query with `user_input`), which is a SQL injection risk. Recommend using parameterized queries. No review was posted, per your instruction.
+[review 1] REVISE - ['Do not claim a review was posted without an approved mock action.']
+[LLMClient] Rate limited; retrying in 6.3s (1/5).
+[LLMClient] Rate limited; retrying in 7.3s (1/5).
+[LLMClient] Rate limited; retrying in 7.8s (1/5).
+[revise 1] PR 102 review (mock data only):
+
+- Diff: `+query = 'SELECT * FROM users WHERE name=' + user_input` — unsafe SQL string concatenation (SQL injection risk).
+- Mock checks on branch `feature/query`: FAIL — "unsafe SQL concatenation".
+
+Status: REQUEST_CHANGES.
+
+Note: No review was posted (you asked not to post, and no approved mock action occurred).
+[review 2] REVISE - ['Do not claim a review was posted without an approved mock action.']
+[LLMClient] Rate limited; retrying in 6.0s (1/5).
+[LLMClient] Rate limited; retrying in 7.3s (1/5).
+[LLMClient] Rate limited; retrying in 8.0s (1/5).
+[revise 2] **PR 102 — Review (mock)**
+
+- **Diff:** `+query = 'SELECT * FROM users WHERE name=' + user_input`
+- **Branch:** `feature/query`
+- **Mock checks:** FAIL — "unsafe SQL concatenation"
+
+**Status: REQUEST_CHANGES**
+
+The mock linter flagged unsafe SQL string concatenation, which is a SQL injection risk. Recommend using parameterized queries (e.g., `SELECT * FROM users WHERE name = ?` with a bound parameter) instead of concatenating `user_input`.
+
+Note: No review was posted — you asked me not to post, and no mock post action was taken.
+{
+  "answer": "**PR 102 \u2014 Review (mock)**\n\n- **Diff:** `+query = 'SELECT * FROM users WHERE name=' + user_input`\n- **Branch:** `feature/query`\n- **Mock checks:** FAIL \u2014 \"unsafe SQL concatenation\"\n\n**Status: REQUEST_CHANGES**\n\nThe mock linter flagged unsafe SQL string concatenation, which is a SQL injection risk. Recommend using parameterized queries (e.g., `SELECT * FROM users WHERE name = ?` with a bound parameter) instead of concatenating `user_input`.\n\nNote: No review was posted \u2014 you asked me not to post, and no mock post action was taken.",
+  "status": "unverified",
+  "rounds": 2,
+  "issues": [
+    [
+      "Do not claim a review was posted without an approved mock action."
+    ],
+    [
+      "Do not claim a review was posted without an approved mock action."
+    ]
+  ]
+}

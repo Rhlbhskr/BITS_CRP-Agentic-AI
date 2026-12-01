@@ -1,0 +1,18 @@
+Graph engine: langgraph
+
+Q: How long is the warranty on the Falcon S2 Pro, and can I return it?
+   path  : research -> write
+   reply : The Falcon S2 Pro is covered against faults for 3 years [falcon-s2-pro-warranty]. I don’t know about returns.
+   GOOD
+
+Q: The display says E-4210. What should I do?
+   path  : research -> write
+   reply : The E‑4210 error means your storage is full. Delete recordings in the app and then restart the device. [err-4210]
+   GOOD
+
+Q: Do you sell the Pixel 9 phone?
+   path  : research -> write
+   reply : I don't know.
+   GOOD
+
+RESULT CHECK: 3 of 3 runs went research -> write and ended with a backed reply.

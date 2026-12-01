@@ -1,0 +1,27 @@
+{
+  "recorded_at_utc": "2026-12-01T11:44:13.441160+00:00",
+  "mode": "live",
+  "webhooks": "mock only",
+  "results": [
+    {
+      "lab": "14_mcp_agent",
+      "exit_code": 0,
+      "output": "00_14_mcp_agent.txt"
+    },
+    {
+      "lab": "15_two_servers",
+      "exit_code": 0,
+      "output": "01_15_two_servers.txt"
+    },
+    {
+      "lab": "17_the_desk",
+      "exit_code": 0,
+      "output": "02_17_the_desk.txt"
+    },
+    {
+      "lab": "18_measure",
+      "exit_code": 0,
+      "output": "03_18_measure.txt"
+    }
+  ]
+}

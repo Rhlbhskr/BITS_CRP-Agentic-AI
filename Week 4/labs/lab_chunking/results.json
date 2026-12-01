@@ -1,0 +1,50 @@
+{
+ "results": {
+  "small": {
+   "chunks": 353,
+   "hits": 10,
+   "of": 20,
+   "missed": [
+    "A5",
+    "C4",
+    "C6",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+   ]
+  },
+  "medium": {
+   "chunks": 173,
+   "hits": 8,
+   "of": 20,
+   "missed": [
+    "A1",
+    "A7",
+    "C3",
+    "C4",
+    "C6",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7"
+   ]
+  },
+  "structure": {
+   "chunks": 352,
+   "hits": 19,
+   "of": 20,
+   "missed": [
+    "B6"
+   ]
+  }
+ },
+ "pick": "structure",
+ "reason": "Structure preserves product and section context, preventing ambiguous headings from mixing products; inspect the measured failures, including B6, before deployment."
+}

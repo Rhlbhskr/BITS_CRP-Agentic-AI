@@ -1,0 +1,3 @@
+get_price({'currency': 'AED', 'item': 'gadget'}) -> 146.8 AED
+
+FINAL: A gadget costs **146.8 AED**.

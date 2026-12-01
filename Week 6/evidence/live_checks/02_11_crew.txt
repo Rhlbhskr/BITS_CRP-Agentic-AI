@@ -1,0 +1,23 @@
+Crew engine: plain-Python stand-in (pip install crewai to use the real one)
+
+Q: How long is the warranty on the Falcon S2 Pro, and can I return it?
+   notes : The Falcon S2 Pro is covered against faults for 3 years. [falcon-s2-pro-warranty]
+           Cracked screens and water damage are not covered by the Falcon S2 Pro warranty. [falcon-s2-pro-warranty]
+           The Falcon S2 (not Pro) has a 2-year warranty. [falcon-s2-warranty]
+           The Falcon S2 (not Pro) can be returned within 45 days if unopened. [falcon-s2-returns]
+   reply : The Falcon S2 Pro comes with a 3-year warranty against faults [falcon-s2-pro-warranty]. I don't know.
+   GOOD: the reply stands on the notes
+
+Q: The display says E-4210. What should I do?
+   notes : The error E-4210 indicates that the device storage is full. [err-4210]
+           Delete recordings in the app to free up space. [err-4210]
+           Restart the device after deleting the recordings. [err-4210]
+   reply : The E-4210 error means your device storage is full, so please delete some recordings in the app to free up space [err-4210]. After deleting the recordings, restart the device to resolve the issue [err-4210].
+   GOOD: the reply stands on the notes
+
+Q: Do you sell the Pixel 9 phone?
+   notes : NOTHING FOUND
+   reply : I don't know.
+   GOOD: the reply stands on the notes
+
+RESULT CHECK: 3 of 3 replies are backed by the hand-off.

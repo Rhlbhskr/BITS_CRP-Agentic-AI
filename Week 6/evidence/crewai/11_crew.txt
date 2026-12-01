@@ -1,0 +1,28 @@
+Crew engine: crewai
+
+Using an approximate input token count for model 'qwen/qwen3.8-27b': assuming one token per four characters because a native token count is unavailable.
+The context window of model 'qwen/qwen3.8-27b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'qwen/qwen3.8-27b': assuming one token per four characters because a native token count is unavailable.
+Q: How long is the warranty on the Falcon S2 Pro, and can I return it?
+   notes : The Falcon S2 Pro is covered against faults for 3 years. [falcon-s2-pro-warranty]
+           Cracked screens and water damage are not covered for the Falcon S2 Pro. [falcon-s2-pro-warranty]
+           The Falcon S2 (not Pro) has a two-year warranty from the purchase date. [falcon-s2-warranty]
+           The Falcon S2 (not Pro) can be returned within 45 days if unopened. [falcon-s2-returns]
+   reply : The Falcon S2 Pro comes with a 3-year warranty against faults [falcon-s2-pro-warranty], but I don't know.
+   GOOD: the reply stands on the notes
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'qwen/qwen3.8-27b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'qwen/qwen3.8-27b': assuming one token per four characters because a native token count is unavailable.
+Q: The display says E-4210. What should I do?
+   notes : The storage is full, so delete recordings in the app and then restart the device. [err-4210]
+   reply : The E-4210 error indicates that your storage is full, so please delete some recordings in the app [err-4210]. After clearing space, restart the device to resolve the issue [err-4210].
+   GOOD: the reply stands on the notes
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'qwen/qwen3.8-27b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'qwen/qwen3.8-27b': assuming one token per four characters because a native token count is unavailable.
+Q: Do you sell the Pixel 9 phone?
+   notes : NOTHING FOUND
+   reply : I don't know.
+   GOOD: the reply stands on the notes
+
+RESULT CHECK: 3 of 3 replies are backed by the hand-off.

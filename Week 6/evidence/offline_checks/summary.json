@@ -1,0 +1,17 @@
+{
+  "recorded_at_utc": "2026-12-01T11:42:41.562952+00:00",
+  "mode": "offline",
+  "webhooks": "mock only",
+  "results": [
+    {
+      "lab": "13_mcp_server",
+      "exit_code": 0,
+      "output": "00_13_mcp_server.txt"
+    },
+    {
+      "lab": "16_n8n_tool",
+      "exit_code": 0,
+      "output": "01_16_n8n_tool.txt"
+    }
+  ]
+}

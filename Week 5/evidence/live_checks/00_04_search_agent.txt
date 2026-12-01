@@ -1,0 +1,24 @@
+Q: Hi! What can you help me with?
+   searches (0): []
+   answer: Hello! I’m Lumo Support. I can help you with questions about Lumo products, error codes, parts, and policies. If you have any specific questions, just let me know!
+
+Q: How long is the warranty on the Falcon S2 Pro?
+   searches (1): ['Falcon S2 Pro warranty']
+   answer: The Falcon S2 Pro comes with a 3‑year warranty against faults. [falcon-s2-pro-warranty]
+
+Q: The display says E-4210. What should I do?
+   searches (1): ['E-4210']
+   answer: The error **E‑4210** means the storage is full. Delete recordings in the app, then restart the device. [err-4210]
+
+Q: Do you sell the Pixel 9 phone?
+   searches (1): ['Pixel 9 phone']
+   answer: I don't know.
+
+Q: Which battery lasts longer, the Orion X3 or the Falcon S1?
+   searches (2): ['Orion X3 battery life', 'Falcon S1 battery life']
+   answer: The Orion X3 runs for **40 hours** on a single charge, whereas the Falcon S1 plays for **12 hours** after a 4‑hour charge [orion-x3-battery][falcon-s1-battery]. Therefore, the Orion X3 battery lasts longer.
+
+Q: Who won the football world cup?
+   searches (0): []
+   answer: I can only help with questions about Lumo products and policies.
+

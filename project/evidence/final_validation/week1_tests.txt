@@ -1,0 +1,36 @@
+[step 1] calculator -> error: malformed JSON arguments
+[step 2] calculator -> 4
+[reflection 1] CONFIRM
+[reflection 1] invalid verdict
+[reflection 1] invalid verdict
+[reflection 1] invalid verdict
+[reflection 1] invalid verdict
+[step 1] price_lookup -> 25
+[step 1] price_lookup -> 40
+[step 2] calculator -> 155
+[reflection 1] CONFIRM
+[step 1] calculator -> 180
+[reflection 1] CONFIRM
+[reflection 1] REVISE: should be 4.
+[reflection 2] REVISE: still wrong.
+[step 1] calculator -> 180
+[reflection 1] REVISE: the calculator returned 180.
+[reflection 2] CONFIRM
+[step 1] calculator -> 4
+test_bad_json_is_reported_to_model_and_can_be_corrected (test_advanced_agent.AgentTests.test_bad_json_is_reported_to_model_and_can_be_corrected) ... ok
+test_invalid_goal_budgets_and_provider (test_advanced_agent.AgentTests.test_invalid_goal_budgets_and_provider) ... ok
+test_invalid_or_empty_reflection_does_not_confirm (test_advanced_agent.AgentTests.test_invalid_or_empty_reflection_does_not_confirm) ... ok
+test_multiple_tools_and_chained_calculation (test_advanced_agent.AgentTests.test_multiple_tools_and_chained_calculation) ... ok
+test_native_round_trip_and_confirmation (test_advanced_agent.AgentTests.test_native_round_trip_and_confirmation) ... ok
+test_provider_failure_and_empty_answer_stop_cleanly (test_advanced_agent.AgentTests.test_provider_failure_and_empty_answer_stop_cleanly) ... ok
+test_reflection_budget_stops_revisions (test_advanced_agent.AgentTests.test_reflection_budget_stops_revisions) ... ok
+test_reflection_revises_with_tool_evidence (test_advanced_agent.AgentTests.test_reflection_revises_with_tool_evidence) ... ok
+test_step_budget_stops_repeated_tools (test_advanced_agent.AgentTests.test_step_budget_stops_repeated_tools) ... ok
+test_arithmetic_and_catalogue (test_advanced_agent.ToolsTests.test_arithmetic_and_catalogue) ... ok
+test_invalid_arguments_and_unknown_tools (test_advanced_agent.ToolsTests.test_invalid_arguments_and_unknown_tools) ... ok
+test_unsafe_or_invalid_expressions_become_errors (test_advanced_agent.ToolsTests.test_unsafe_or_invalid_expressions_become_errors) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.004s
+
+OK

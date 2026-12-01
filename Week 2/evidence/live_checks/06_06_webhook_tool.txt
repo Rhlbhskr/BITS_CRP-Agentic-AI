@@ -1,0 +1,8 @@
+blank event -> error: event must be a non-empty string
+   [mock n8n] trigger received: event='email_summary' payload={'to': 'team@example.com', 'text': 'Build is green.'}
+ok event    -> {'status': 'accepted', 'event': 'email_summary', 'ran': ['log', 'notify']}
+
+   [mock n8n] trigger received: event='email_summary' payload={'body': "Hi team,\n\nGood news — tonight's build passed successfully. No action needed on your end.\n\nThanks!", 'recipients': 'team', 'subject': "Tonight's build passed"}
+[step 1] trigger_workflow({'event': 'email_summary', 'payload': {'body': "Hi team,\n\nGood news — tonight's build passed successfully. No action needed on your end.\n\nThanks!", 'recipients': 'team', 'subject': "Tonight's build passed"}}) -> {'status': 'accepted', 'event': 'email_summary', 'ran': ['log', 'notify']}
+
+FINAL: Done — I've sent the team a note that tonight's build passed.

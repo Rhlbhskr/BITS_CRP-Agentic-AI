@@ -1,5 +1,15 @@
 # Core dependencies for the BITS Agentic AI Engineering course
 python-dotenv>=1.0.0
+requests>=2.31.0             # Weeks 2+ HTTP tools
+numpy>=1.24.0               # Week 4 cosine search
+scikit-learn>=1.3.0         # Built-in cosine similarity
+sentence-transformers>=3.0.0 # Week 4 real embedding comparison
+gradio>=5.0.0               # Week 4 search UI
+langgraph>=0.2.0            # Optional Week 3 graph exercise
+faiss-cpu>=1.8             # Week 5 vector index
+chromadb>=0.5              # Week 5 persistent vector collection
+langsmith>=0.3            # Week 6 tracing
+mcp>=1.7,<2              # Week 6 MCP client and servers
 
 # --- Choose ONE LLM provider (install the matching SDK) ---
 openai>=1.0.0                 # OpenAI (default)
@@ -7,4 +17,4 @@ groq>=0.11.0               # Groq — FREE tier, fast (Llama, etc.)
 # anthropic>=0.39.0          # Anthropic — Claude
 # google-generativeai>=0.8.0 # Google — Gemini (FREE tier)
 
-# Weeks 2+ will add more (tools, vector DBs, agent frameworks) as we go.
+# CrewAI is optional for Week 6. The course stand-in uses the configured chat model.

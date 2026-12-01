@@ -1,0 +1,47 @@
+{
+  "recorded_at_utc": "2026-10-31T11:28:54.930115+00:00",
+  "mode": "live",
+  "webhooks": "mock only",
+  "results": [
+    {
+      "lab": "00_tools_setup_check",
+      "exit_code": 0,
+      "output": "00_00_tools_setup_check.txt"
+    },
+    {
+      "lab": "01_first_tool_call",
+      "exit_code": 0,
+      "output": "01_01_first_tool_call.txt"
+    },
+    {
+      "lab": "02_function_schemas",
+      "exit_code": 0,
+      "output": "02_02_function_schemas.txt"
+    },
+    {
+      "lab": "03_tool_calling_agent",
+      "exit_code": 0,
+      "output": "03_03_tool_calling_agent.txt"
+    },
+    {
+      "lab": "04_api_tool",
+      "exit_code": 0,
+      "output": "04_04_api_tool.txt"
+    },
+    {
+      "lab": "05_multi_api_agent",
+      "exit_code": 0,
+      "output": "05_05_multi_api_agent.txt"
+    },
+    {
+      "lab": "06_webhook_tool",
+      "exit_code": 0,
+      "output": "06_06_webhook_tool.txt"
+    },
+    {
+      "lab": "07_milestone_agent",
+      "exit_code": 0,
+      "output": "07_07_milestone_agent.txt"
+    }
+  ]
+}

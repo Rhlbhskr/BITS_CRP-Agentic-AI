@@ -1,0 +1,7 @@
+
+CHECK 1  demo is a gr.Interface                               PASS
+CHECK 2  inputs are a Textbox and a Dropdown, in that order   PASS
+CHECK 3  the output is a Dataframe                            PASS
+CHECK 4  the function is find()                               PASS
+
+ALL CHECKS PASSED.  Run  python app.py  and try 3 questions with different departments.

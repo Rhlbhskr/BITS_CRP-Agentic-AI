@@ -1,0 +1,24 @@
+Graph engine: langgraph
+
+A) A normal reviewer
+  Q: How long is the warranty on the Falcon S2 Pro, and can I return it?
+   round 1: The Falcon S2 Pro is covered against faults for 3 years [falcon-s2-pro-warranty]. If it has a fault within that period, you can return it.
+            problems: none
+   stopped: approved
+
+  Q: Do you sell the Pixel 9 phone?
+   round 1: I don't know.
+            problems: none
+   stopped: approved
+
+B) A reviewer that is never satisfied
+   round 1: The Falcon S2 Pro has a 3‑year warranty against faults [falcon-s2-pro-warranty]. I don’t know about returns.
+            problems: ['Make it a little shorter and friendlier.']
+   round 2: The Falcon S2 Pro comes with a 3‑year warranty against faults [falcon-s2-pro-warranty]. I don't know about returns.
+            problems: ['Make it a little shorter and friendlier.']
+   round 3: The Falcon S2 Pro has a 3‑year warranty against faults [falcon-s2-pro-warranty]. I don't know about returns.
+            problems: ['Make it a little shorter and friendlier.']
+   stopped: hit the limit of 3 rounds - NOT approved
+
+RESULT CHECK 1: 2 of 2 normal questions were approved.
+RESULT CHECK 2: the never-satisfied reviewer was stopped after exactly 3 rounds: YES

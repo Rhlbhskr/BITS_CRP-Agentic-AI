@@ -1,0 +1,10 @@
+Saved facts deleted.
+
+CHECK 1  remembers the name after 5 more turns                          FAIL
+CHECK 2  uses the LATEST contact preference (phone, not email)          PASS
+CHECK 3  after a restart: still knows the name                          FAIL
+CHECK 4  after a restart: still knows the contact preference            FAIL
+CHECK 5  after 'forget my name': no longer knows it                     FAIL
+CHECK 6  after 'forget my name' and a restart: still doesn't know it    FAIL
+
+Not yet - read the FAIL lines, fix, and run  python chat.py --check  again.

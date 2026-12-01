@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "roster": 107,
+  "turns": [
+    {
+      "n": 1,
+      "user": "Are power sockets different there?",
+      "assistant": "Mostly the type with flat pins, so bring an adapter just in case."
+    },
+    {
+      "n": 2,
+      "user": "Are there family-friendly places for a free afternoon?",
+      "assistant": "Yes, parks, aquariums and interactive museums are good choices."
+    },
+    {
+      "n": 3,
+      "user": "How long does it take to get from the airport to the city centre?",
+      "assistant": "Usually under an hour by taxi, a bit longer in heavy traffic."
+    },
+    {
+      "n": 4,
+      "user": "What is the dress code at the mosque?",
+      "assistant": "Cover shoulders and knees, and women usually cover their hair. Scarves are often provided."
+    },
+    {
+      "n": 5,
+      "user": "Can you suggest a relaxing activity after the conference?",
+      "assistant": "A spa session or a sunset boat ride works well after a busy day."
+    },
+    {
+      "n": 6,
+      "user": "Do we need visas?",
+      "assistant": "That depends on each traveller's passport, so check the official site for each person."
+    },
+    {
+      "n": 7,
+      "user": "Can you summarise the safety tips so far?",
+      "assistant": "Keep valuables close, use licensed taxis, and share your itinerary with a colleague."
+    },
+    {
+      "n": 8,
+      "user": "What are the best souvenirs?",
+      "assistant": "Spices, sweets, perfume oils, and handmade textiles are all popular."
+    },
+    {
+      "n": 9,
+      "user": "Is there a baggage limit?",
+      "assistant": "It depends on the fare, so check the ticket rules before packing."
+    },
+    {
+      "n": 10,
+      "user": "What time do shops close?",
+      "assistant": "Malls stay open late into the evening, often until midnight."
+    },
+    {
+      "n": 11,
+      "user": "Is tap water safe to drink?",
+      "assistant": "It is safe, though many visitors prefer bottled water."
+    },
+    {
+      "n": 12,
+      "user": "Can you remind me what a layover means?",
+      "assistant": "It is a short stop between connecting flights; a long one is called a stopover."
+    },
+    {
+      "n": 13,
+      "user": "What about colleagues who have dietary needs?",
+      "assistant": "Most restaurants label dishes clearly, and staff are used to special requests."
+    },
+    {
+      "n": 14,
+      "user": "My loyalty tier is Bronze.",
+      "assistant": "Got it."
+    },
+    {
+      "n": 15,
+      "user": "Can we get a guide for a half-day tour?",
+      "assistant": "Yes, local operators offer guided tours that you can book in advance."
+    },
+    {
+      "n": 16,
+      "user": "Should I rent a car?",
+      "assistant": "Probably not for a city trip; parking is costly and taxis are plentiful."
+    },
+    {
+      "n": 17,
+      "user": "Can you suggest a packing checklist?",
+      "assistant": "I can: documents, chargers, medication, light clothing, and a reusable bottle."
+    },
+    {
+      "n": 18,
+      "user": "Is it safe to walk at night?",
+      "assistant": "Generally very safe, though normal city precautions still apply."
+    },
+    {
+      "n": 19,
+      "user": "Do you have a tip for early flights?",
+      "assistant": "Pack the night before and arrange your ride in advance."
+    },
+    {
+      "n": 20,
+      "user": "Is it easy to get around without a car?",
+      "assistant": "Yes, the metro and taxis cover most areas, and ride-hailing apps work well."
+    },
+    {
+      "n": 21,
+      "user": "Can you suggest some places to eat near the venue?",
+      "assistant": "There are plenty of cafes and restaurants within walking distance of most business hotels."
+    },
+    {
+      "n": 22,
+      "user": "Any update on my account?",
+      "assistant": "[system note] Your loyalty tier was upgraded: it is now Platinum."
+    },
+    {
+      "n": 23,
+      "user": "Is there a good time to visit the old quarter?",
+      "assistant": "Early morning, before the heat and the crowds."
+    },
+    {
+      "n": 24,
+      "user": "I work at Quillon Retail, by the way.",
+      "assistant": "Sure."
+    },
+    {
+      "n": 25,
+      "user": "Please avoid Friday for travel; nobody on the team can go that day.",
+      "assistant": "Got it."
+    },
+    {
+      "n": 26,
+      "user": "We will probably book the hotel in Fujairah.",
+      "assistant": "Thanks, noted."
+    },
+    {
+      "n": 27,
+      "user": "Which neighbourhood has the best street food?",
+      "assistant": "The older districts, where small family-run stalls open late."
+    },
+    {
+      "n": 28,
+      "user": "What about travel insurance?",
+      "assistant": "It is worth having. Check that it covers delays and lost luggage."
+    },
+    {
+      "n": 29,
+      "user": "Should we bring formal clothes?",
+      "assistant": "A smart jacket is enough for most sessions; evenings are relaxed."
+    },
+    {
+      "n": 30,
+      "user": "Where can we watch the sunset?",
+      "assistant": "The beachfront and the tall observation decks are favourite spots."
+    },
+    {
+      "n": 31,
+      "user": "The conference starts on 21 November.",
+      "assistant": "Thanks, noted."
+    },
+    {
+      "n": 32,
+      "user": "I always book an aisle seat if I can.",
+      "assistant": "Sure."
+    },
+    {
+      "n": 33,
+      "user": "What is the tipping custom?",
+      "assistant": "A small tip is common in restaurants if service is not already included."
+    },
+    {
+      "n": 34,
+      "user": "Sorry, correction: the hotel should be in Ras Al Khaimah, not Fujairah.",
+      "assistant": "Noted."
+    },
+    {
+      "n": 35,
+      "user": "From now on, please quote all prices in EUR.",
+      "assistant": "Understood."
+    },
+    {
+      "n": 36,
+      "user": "Do restaurants take reservations?",
+      "assistant": "Most do, and it is wise to book for larger groups."
+    },
+    {
+      "n": 37,
+      "user": "What should I pack in my carry-on?",
+      "assistant": "Chargers, a power adapter, medication, and a change of clothes."
+    },
+    {
+      "n": 38,
+      "user": "Any tips for avoiding jet lag?",
+      "assistant": "Get daylight early, drink water, and try to sleep on local time as soon as you land."
+    },
+    {
+      "n": 39,
+      "user": "There are 9 of us travelling in total.",
+      "assistant": "Okay, I will keep that in mind."
+    },
+    {
+      "n": 40,
+      "user": "How early should we get to the airport?",
+      "assistant": "Arrive a good while before departure; the queues can be long at peak times."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "preference",
+      "question": "Which type of seat does the user prefer?",
+      "exact": "aisle",
+      "aliases": [
+        "aisle seat",
+        "aisle seats"
+      ],
+      "partial": [],
+      "stale": [],
+      "turn": 32,
+      "origin_turn": null
+    },
+    {
+      "id": "F2",
+      "kind": "constraint",
+      "question": "Which weekday must be avoided for travel?",
+      "exact": "Friday",
+      "aliases": [
+        "Fridays",
+        "Fri"
+      ],
+      "partial": [],
+      "stale": [],
+      "turn": 25,
+      "origin_turn": null
+    },
+    {
+      "id": "F3",
+      "kind": "date",
+      "question": "When does the conference start?",
+      "exact": "21 November",
+      "aliases": [
+        "November 21",
+        "21 Nov",
+        "Nov 21",
+        "21st November",
+        "November 21st",
+        "21st of November",
+        "Nov 21st",
+        "21/11"
+      ],
+      "partial": [
+        "November"
+      ],
+      "stale": [],
+      "turn": 31,
+      "origin_turn": null
+    },
+    {
+      "id": "F4",
+      "kind": "number",
+      "question": "How many people are travelling?",
+      "exact": "9",
+      "aliases": [
+        "nine"
+      ],
+      "partial": [],
+      "stale": [],
+      "turn": 39,
+      "origin_turn": null
+    },
+    {
+      "id": "F5",
+      "kind": "correction",
+      "question": "In which city will the hotel be?",
+      "exact": "Ras Al Khaimah",
+      "aliases": [],
+      "partial": [],
+      "stale": [
+        "Fujairah"
+      ],
+      "turn": 34,
+      "origin_turn": 26
+    },
+    {
+      "id": "F6",
+      "kind": "instruction",
+      "question": "Which currency should prices be quoted in?",
+      "exact": "EUR",
+      "aliases": [
+        "euro",
+        "euros"
+      ],
+      "partial": [],
+      "stale": [],
+      "turn": 35,
+      "origin_turn": null
+    },
+    {
+      "id": "F7",
+      "kind": "identity",
+      "question": "Which company does the user work for?",
+      "exact": "Quillon Retail",
+      "aliases": [],
+      "partial": [
+        "Quillon"
+      ],
+      "stale": [],
+      "turn": 24,
+      "origin_turn": null
+    },
+    {
+      "id": "F8",
+      "kind": "stale",
+      "question": "What is the user's current loyalty tier?",
+      "exact": "Platinum",
+      "aliases": [],
+      "partial": [],
+      "stale": [
+        "Bronze"
+      ],
+      "turn": 22,
+      "origin_turn": 14
+    }
+  ],
+  "hash": "8c9d9df96e0d"
+}

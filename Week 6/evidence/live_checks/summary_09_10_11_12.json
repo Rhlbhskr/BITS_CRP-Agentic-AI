@@ -1,0 +1,27 @@
+{
+  "recorded_at_utc": "2026-12-01T11:46:37.969373+00:00",
+  "mode": "live",
+  "webhooks": "mock only",
+  "results": [
+    {
+      "lab": "09_supervisor",
+      "exit_code": 0,
+      "output": "00_09_supervisor.txt"
+    },
+    {
+      "lab": "10_tracing",
+      "exit_code": 0,
+      "output": "01_10_tracing.txt"
+    },
+    {
+      "lab": "11_crew",
+      "exit_code": 0,
+      "output": "02_11_crew.txt"
+    },
+    {
+      "lab": "12_patterns",
+      "exit_code": 0,
+      "output": "03_12_patterns.txt"
+    }
+  ]
+}

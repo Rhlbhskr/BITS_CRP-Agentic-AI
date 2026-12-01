@@ -1,0 +1,183 @@
+{
+  "passed": true,
+  "model": "openai/gpt-oss-20b",
+  "mode": "real model, temporary local preference store",
+  "rows": [
+    {
+      "goal": "Remember my review_format preference is bullets. Use remember_fact with slot review_format.",
+      "answer": "Got it! Your review format preference is set to bullets.",
+      "trace": [
+        {
+          "thought": "",
+          "action": "remember_fact",
+          "args": {
+            "slot": "review_format",
+            "value": "bullets"
+          },
+          "observation": "saved review_format = bullets"
+        },
+        {
+          "thought": "Got it! Your review format preference is set to bullets.",
+          "action": null,
+          "args": null,
+          "observation": null
+        }
+      ],
+      "report": {
+        "steps": 2,
+        "tool_calls": 1,
+        "seconds": 0.68,
+        "stop_reason": "goal_reached",
+        "tools_used": [
+          "remember_fact"
+        ]
+      }
+    },
+    {
+      "goal": "Use recall_fact to tell me my saved review_format.",
+      "answer": "Your saved review format is: **bullets**.",
+      "trace": [
+        {
+          "thought": "",
+          "action": "recall_fact",
+          "args": {
+            "slot": "review_format"
+          },
+          "observation": "bullets (source: user, confirmed, saved 2026-10-31)"
+        },
+        {
+          "thought": "Your saved review format is: **bullets**.",
+          "action": null,
+          "args": null,
+          "observation": null
+        }
+      ],
+      "report": {
+        "steps": 2,
+        "tool_calls": 1,
+        "seconds": 0.77,
+        "stop_reason": "goal_reached",
+        "tools_used": [
+          "recall_fact"
+        ]
+      }
+    },
+    {
+      "goal": "Change my review_format to table. Save the new preference.",
+      "answer": "Your review format has been updated to **table**.",
+      "trace": [
+        {
+          "thought": "",
+          "action": "remember_fact",
+          "args": {
+            "slot": "review_format",
+            "value": "table"
+          },
+          "observation": "saved review_format = table"
+        },
+        {
+          "thought": "Your review format has been updated to **table**.",
+          "action": null,
+          "args": null,
+          "observation": null
+        }
+      ],
+      "report": {
+        "steps": 2,
+        "tool_calls": 1,
+        "seconds": 1.05,
+        "stop_reason": "goal_reached",
+        "tools_used": [
+          "remember_fact"
+        ]
+      }
+    },
+    {
+      "goal": "Forget my review_format. Use forget_fact.",
+      "answer": "Your review format preference has been cleared.",
+      "trace": [
+        {
+          "thought": "",
+          "action": "forget_fact",
+          "args": {
+            "slot": "review_format"
+          },
+          "observation": "forgot 1 entry for 'review_format'"
+        },
+        {
+          "thought": "Your review format preference has been cleared.",
+          "action": null,
+          "args": null,
+          "observation": null
+        }
+      ],
+      "report": {
+        "steps": 2,
+        "tool_calls": 1,
+        "seconds": 0.7,
+        "stop_reason": "goal_reached",
+        "tools_used": [
+          "forget_fact"
+        ]
+      }
+    },
+    {
+      "goal": "Use recall_fact to check whether you still know my review_format; do not guess a value.",
+      "answer": "I don\u2019t have a stored value for your review format.",
+      "trace": [
+        {
+          "thought": "",
+          "action": "recall_fact",
+          "args": {
+            "slot": "review_format"
+          },
+          "observation": "error: no safe memory for 'review_format'"
+        },
+        {
+          "thought": "I don\u2019t have a stored value for your review format.",
+          "action": null,
+          "args": null,
+          "observation": null
+        }
+      ],
+      "report": {
+        "steps": 2,
+        "tool_calls": 1,
+        "seconds": 0.47,
+        "stop_reason": "goal_reached",
+        "tools_used": [
+          "recall_fact"
+        ]
+      }
+    },
+    {
+      "goal": "Use recall_fact to check whether you know my review_format after this restart; do not guess.",
+      "answer": "I do not have a stored value for your review format.",
+      "trace": [
+        {
+          "thought": "",
+          "action": "recall_fact",
+          "args": {
+            "slot": "review_format"
+          },
+          "observation": "error: no safe memory for 'review_format'"
+        },
+        {
+          "thought": "I do not have a stored value for your review format.",
+          "action": null,
+          "args": null,
+          "observation": null
+        }
+      ],
+      "report": {
+        "steps": 2,
+        "tool_calls": 1,
+        "seconds": 0.61,
+        "stop_reason": "goal_reached",
+        "tools_used": [
+          "recall_fact"
+        ]
+      }
+    }
+  ]
+}

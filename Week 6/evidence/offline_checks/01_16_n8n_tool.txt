@@ -1,0 +1,20 @@
+Sending to: a local stand-in (set N8N_WEBHOOK_URL in .env to use real n8n)
+
+Case: My Orion X2 arrived with a cracked case.
+   payload : {"order_id": "LM-1003", "reason": "item arrived damaged", "question": "My Orion X2 arrived with a cracked case."}
+   result  : Escalated as N8N-7001 to human-support. This was a simulation. No human was notified.
+
+Case: Why has my order not shipped?
+   payload : {"order_id": "LM-1004", "reason": "address could not be verified", "question": "Why has my order not shipped?"}
+   result  : Escalated as N8N-7002 to human-support. This was a simulation. No human was notified.
+
+RESULT CHECK 1: 2 of 2 cases were escalated.
+RESULT CHECK 2: the payload carries 3 field(s) (3 is right: order_id, reason, question).
+RESULT CHECK 3: the failure rule is written.
+
+Now the same call to a url that does not exist - this is the case that matters:
+    could not reach n8n: ConnectionError
+RESULT CHECK 4: a broken escalation returns a message, not a crash: YES
+
+NOTE: N8N_WEBHOOK_URL is not set, so a local stand-in answered. Your Python is right, but your
+      WORKFLOW is not proven. Put the production url in .env and run this again.

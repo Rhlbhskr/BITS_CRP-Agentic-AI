@@ -1,0 +1,57 @@
+{
+  "name": "Lumo course escalation",
+  "id": "courseEscalation01",
+  "active": false,
+  "nodes": [
+    {
+      "id": "7e76c300-1d8b-4bab-9802-72a11148deac",
+      "name": "Escalation webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "afe0d818-89fa-4dba-bc2f-01e4a908a0aa",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "escalate",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "984beada-7b2b-421f-9de7-c7a74cfb42c1",
+      "name": "Prepare acknowledgement",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [240, 0],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {"id": "ok", "name": "ok", "type": "boolean", "value": "={{ typeof $json.body.order_id === 'string' && $json.body.order_id.trim().length > 0 }}"},
+            {"id": "order-id", "name": "order_id", "type": "string", "value": "={{ String($json.body.order_id ?? '').trim() }}"},
+            {"id": "ticket", "name": "ticket", "type": "string", "value": "={{ typeof $json.body.order_id === 'string' && $json.body.order_id.trim() ? 'N8N-' + $execution.id : '' }}"},
+            {"id": "queue", "name": "queue", "type": "string", "value": "human-support"},
+            {"id": "message", "name": "message", "type": "string", "value": "Demo acknowledgement. No human was notified."},
+            {"id": "error", "name": "error", "type": "string", "value": "={{ typeof $json.body.order_id === 'string' && $json.body.order_id.trim() ? '' : 'order_id is required' }}"}
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0448d746-b87f-4868-8d54-775f80bbf645",
+      "name": "Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [480, 0],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Escalation webhook": {"main": [[{"node": "Prepare acknowledgement", "type": "main", "index": 0}]]},
+    "Prepare acknowledgement": {"main": [[{"node": "Reply", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"}
+}

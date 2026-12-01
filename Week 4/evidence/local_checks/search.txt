@@ -1,0 +1,6 @@
+
+CHECK 1  similarity() is cosine (a vs 2a = 1, unrelated = 0, zeros = 0) PASS
+CHECK 2  a question the KB cannot answer returns NOTHING            PASS
+CHECK 3  is_hit() works and recall@3 is at least 6 of 10            PASS
+
+ALL CHECKS PASSED.  Part B next:  python compare_models.py   (and: which queries are still wrong?  python search.py --why N)

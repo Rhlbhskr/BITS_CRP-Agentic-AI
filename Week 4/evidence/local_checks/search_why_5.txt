@@ -1,0 +1,6 @@
+Query 5: How do I get my money back?
+  meaning groups it touches : ['RETURN']
+  top result R7            : ['RETURN']
+  right answer R4          : ['MONEYBACK', 'PAY', 'RETURN', 'TIME']
+  right answer text         : Refunds go back to the original payment card within 5 business days of inspection.
+  Ask: what does the query share with the top result - and with the right answer?

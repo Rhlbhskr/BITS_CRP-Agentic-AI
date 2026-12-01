@@ -1,0 +1,27 @@
+{
+  "recorded_at_utc": "2026-10-31T12:10:37.096330+00:00",
+  "mode": "live",
+  "webhooks": "mock only",
+  "results": [
+    {
+      "lab": "run_demo_react",
+      "exit_code": 0,
+      "output": "00_run_demo_react.txt"
+    },
+    {
+      "lab": "run_demo_plan",
+      "exit_code": 0,
+      "output": "01_run_demo_plan.txt"
+    },
+    {
+      "lab": "run_demo_reflect",
+      "exit_code": 1,
+      "output": "02_run_demo_reflect.txt"
+    },
+    {
+      "lab": "run_demo_eval",
+      "exit_code": 0,
+      "output": "03_run_demo_eval.txt"
+    }
+  ]
+}
