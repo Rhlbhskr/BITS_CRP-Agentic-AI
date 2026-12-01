@@ -1,12 +1,4 @@
-"""
-07 - The same workflow as a graph.
-
-In 06 you called the two agents one after the other, in plain Python. A graph says the same thing as a picture:
-boxes (nodes) and arrows (edges). The state is one dictionary that every node reads and adds to.
-Why bother? Because the next step (a review loop, in 08) is just one more arrow.
-
-Run:  python 07_graph.py          (needs OPENAI_API_KEY in your .env; uses langgraph if it is installed)
-"""
+"""Run the research and writing handoff as a LangGraph workflow."""
 import os, sys, json, re
 from typing import TypedDict
 
@@ -22,7 +14,7 @@ kb = KnowledgeBase(chunks)
 client = LLMClient()
 
 
-# ---- The two agents from 06 (ready for you) ----------------------------------------------------
+# Two agents from 06
 def ask_model(rules, message):
     return client.get_completion(message, system_message=rules, temperature=0)
 
@@ -47,7 +39,7 @@ def writer(question, notes):
     return ask_model(WRITER_RULES, "Customer question: %s\n\nResearcher's notes:\n%s" % (question, notes))
 
 
-# ---- The state: one dictionary that every node can read ----------------------------------------
+# State: one dictionary that every node can read
 class State(TypedDict, total=False):
     question: str
     notes: str
@@ -55,30 +47,19 @@ class State(TypedDict, total=False):
     path: list                                      # which nodes ran, in order
 
 
-# ---- TODO 1: one node per agent ----------------------------------------------------------------
-# A node is a function: it gets the state and returns ONLY the keys it changes.
+# One node per agent
 def research_node(state):
     notes = researcher(state["question"])
     return {"notes": notes, "path": state["path"] + ["research"]}
 
 
 def write_node(state):
-    # TODO 1 - the same as research_node, for the Writer: call writer(...) with the question and the notes,
-    #          and return the reply, and the path with "write" added.
-    # HINT:  reply = writer(state["question"], state["notes"])
-    #        return {"reply": reply, "path": state["path"] + ["write"]}
     reply = writer(state["question"], state["notes"])
     return {"reply": reply, "path": state["path"] + ["write"]}
 
 
-# ---- TODO 2: draw the graph --------------------------------------------------------------------
+# Draw the graph
 graph = StateGraph(State)
-# TODO 2 - add the two nodes, say where to start, and join them:  research -> write -> END
-# HINT:  graph.add_node("research", research_node)
-#        graph.add_node("write", write_node)
-#        graph.set_entry_point("research")
-#        graph.add_edge("research", "write")
-#        graph.add_edge("write", END)
 graph.add_node("research", research_node)
 graph.add_node("write", write_node)
 graph.set_entry_point("research")
@@ -87,7 +68,7 @@ graph.add_edge("write", END)
 workflow = graph.compile()
 
 
-# ---- Run it ------------------------------------------------------------------------------------
+# Run it
 def check(final):
     """The graph ran research then write, and the reply cites only ids from the notes (or says I don't know)."""
     if final["path"] != ["research", "write"]:
@@ -119,7 +100,7 @@ for question in TESTS:
 print("RESULT CHECK: %d of %d runs went research -> write and ended with a backed reply." % (good, len(TESTS)))
 
 
-# ---- The app (ready for you: nothing to fill in here) ------------------------------------------
+# App
 import gradio as gr
 
 

@@ -1,15 +1,4 @@
-"""
-11 - The same desk, declared instead of wired.
-
-In LangGraph you drew the arrows yourself: this node, then that node, and here is the state they share.
-CrewAI asks you for something different. You describe WHO is on the team - a role, a goal, a bit of
-character - and WHAT each job is, and the framework arranges the work.
-
-Same two agents as Saturday. Same hand-off. A completely different way of saying it.
-Watch for one thing in particular: where the hand-off went.
-
-Run:  python 11_crew.py          (needs OPENAI_API_KEY in your .env · pip install crewai)
-"""
+"""Use CrewAI tasks to pass research notes to a support writer."""
 import os, sys, json, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,8 +11,7 @@ with open(os.path.join(HERE, "data", "chunks.json"), encoding="utf-8") as source
 kb = KnowledgeBase(chunks)
 
 
-# ---- The Researcher (ready for you) ------------------------------------------------------------
-# An agent is three sentences: who you are, what you are for, and why you are good at it.
+# Researcher
 researcher = agent_for_chat(
     role="Researcher",
     goal="Turn search results into short, honest notes a colleague can write a reply from",
@@ -33,15 +21,7 @@ researcher = agent_for_chat(
 )
 
 
-# ---- TODO 1: the Writer -------------------------------------------------------------------------
-# TODO 1 - give the Writer a goal and a backstory. The backstory is not decoration: it is where you put
-#          the rules. This one must use ONLY the Researcher's notes, cite every fact as [id], and say
-#          "I don't know" when the notes say NOTHING FOUND.
-# HINT:  goal="Write the reply the customer actually receives",
-#        backstory="You write for customers, not for engineers. You cannot search: you only have the "
-#                  "Researcher's notes. You use nothing else. After every fact you put its id in square "
-#                  "brackets, like [err-4210]. If the notes say NOTHING FOUND you reply exactly: I don't know. "
-#                  "Two sentences, friendly and plain."
+# The Writer
 writer = agent_for_chat(
     role="Writer",
     goal="Give the customer a clear answer grounded in the Researcher's notes.",
@@ -50,8 +30,7 @@ writer = agent_for_chat(
 )
 
 
-# ---- The research job (ready for you) ----------------------------------------------------------
-# {question} and {results} are filled in by kickoff(inputs=...).
+# Research job
 research_task = Task(
     description="A customer asked: {question}\n\nThese are the search results:\n{results}",
     expected_output="One fact per line. Every line ends with the [id] it came from. "
@@ -60,16 +39,8 @@ research_task = Task(
 )
 
 
-# ---- TODO 2 and TODO 3: the writing job --------------------------------------------------------
-# TODO 2 - expected_output is not a comment. CrewAI sends it to the model as the definition of done,
-#          and it is what you will argue about when the output is nearly right. Describe the reply you want.
-# HINT:  expected_output="Two friendly sentences to the customer, with the [id] after every fact. "
-#                        "If the notes say NOTHING FOUND: exactly  I don't know."
-#
-# TODO 3 - THE HAND-OFF. On Saturday you wrote the hand-off message by hand. In CrewAI it is one argument:
-#          context says which finished jobs this job may see. With an empty context the Writer gets the
-#          question and NOTHING ELSE - no notes, no search, nothing to stand on.
-# HINT:  context=[research_task]
+# The writing job
+# The writer receives the research notes through the task context.
 write_task = Task(
     description="Write the reply to the customer. Their question was: {question}",
     expected_output="At most two friendly sentences with a source [id] after each fact. "
@@ -79,7 +50,7 @@ write_task = Task(
 )
 
 
-# ---- The crew (ready for you) ------------------------------------------------------------------
+# Crew
 crew = Crew(agents=[researcher, writer], tasks=[research_task, write_task],
             process=Process.sequential, verbose=False)
 
@@ -92,7 +63,7 @@ def ask(question):
     return notes, reply
 
 
-# ---- Run it ------------------------------------------------------------------------------------
+# Run it
 def check(reply, notes):
     """The same check as 06_two_agents.py: the reply may only cite ids that are in the notes."""
     if notes.strip().upper().startswith("NOTHING FOUND"):
@@ -122,10 +93,10 @@ for question in TESTS:
     print()
 print("RESULT CHECK: %d of %d replies are backed by the hand-off." % (good, len(TESTS)))
 if not write_task.context:
-    print("   TODO 3 is not done yet: context is empty, so the Writer never sees the notes.")
+    print("   The writer ran without the research notes.")
 
 
-# ---- The app (ready for you: nothing to fill in here) ------------------------------------------
+# App
 import gradio as gr
 
 

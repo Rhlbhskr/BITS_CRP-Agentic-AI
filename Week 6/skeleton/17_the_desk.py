@@ -1,18 +1,4 @@
-"""
-17 - The whole desk.
-
-Everything from this week, in one file:
-    a supervisor that routes                      (Session 17)
-    specialists with their own rules              (Session 17, 18)
-    search that lives in another process          (Session 19, over MCP)
-    an escalation that leaves Python entirely     (Session 20, over n8n)
-    all of it traced                              (Session 17, LangSmith)
-
-That is the shape of a production desk. Nothing here is new except the assembling - which is the part
-nobody teaches, and the part that is actually hard.
-
-Run:  python 17_the_desk.py          (needs OPENAI_API_KEY, LANGSMITH_API_KEY; N8N_WEBHOOK_URL optional)
-"""
+"""Put supervisor routing, MCP search, and escalation in one workflow."""
 import os, sys, json, time
 from typing import TypedDict
 
@@ -55,14 +41,7 @@ If the results do not answer it, reply exactly: I don't know.
 Two sentences, friendly and plain."""
 
 
-# ---- TODO 1: the route map ---------------------------------------------------------------------
-# Session 17 again, with a third destination. Remember the safe default: anything the supervisor says
-# that is not one of the three is a surprise, and a surprise must not crash a customer's question.
-#
-# TODO 1 - complete the map, and make route() fall back to "escalate" for anything unexpected.
-#          (Why escalate and not warranty? Because when you do not know what this is, a human should see it.)
-# HINT:  ROUTES = {"warranty": "warranty", "technical": "technical", "escalate": "escalate"}
-#        and in route():  return state["destination"] if state["destination"] in DESTINATIONS else "escalate"
+# The route map
 ROUTES = {"warranty": "warranty", "technical": "technical", "escalate": "escalate"}
 
 
@@ -71,19 +50,7 @@ def route(state):
     return destination if destination in ROUTES else "escalate"
 
 
-# ---- TODO 2: the escalation node ---------------------------------------------------------------
-# The other two nodes answer. This one does something OUTSIDE Python and then tells the customer the
-# truth about whether it worked - which is the rule you wrote in 16.
-#
-# TODO 2 - send it to n8n and build the reply from what came back.
-# HINT:  answer = post_to_n8n({"order_id": state.get("order_id") or "unknown",
-#                              "reason": "the desk could not answer this",
-#                              "question": state["question"]})
-#        if answer.get("ok"):
-#            reply = "I have passed this to a colleague (%s). %s" % (answer.get("ticket"), answer.get("message", ""))
-#        else:
-#            reply = "I could not reach our support system just now, so nothing has been logged yet. Please quote %s when you contact us." % (state.get("order_id") or "your order number")
-#        return {"reply": reply, "escalated": bool(answer.get("ok")), "path": state["path"] + ["escalate"]}
+# The escalation node
 def escalate_node(state):
     order_id = state.get("order_id")
     answer = post_to_n8n({"order_id": order_id or "unknown", "reason": "human support required",
@@ -98,7 +65,7 @@ def escalate_node(state):
     return {"reply": reply, "escalated": escalated, "path": state["path"] + ["escalate"]}
 
 
-# ---- The rest of the graph (ready for you) -----------------------------------------------------
+# Rest of the graph
 class State(TypedDict, total=False):
     question: str
     order_id: str
@@ -141,7 +108,7 @@ def ask(question, order_id=None):
                                    "metadata": {"order_id": order_id}})
 
 
-# ---- Run it ------------------------------------------------------------------------------------
+# Run it
 TESTS = [
     ("How long is the warranty on the Falcon S2 Pro?",              None,      "warranty"),
     ("The display says E-4210. What should I do?",                  None,      "technical"),
@@ -167,7 +134,7 @@ for question, order_id, expected in TESTS:
     print()
 
 print("RESULT CHECK 1: %d of %d questions reached the right destination." % (right, len(TESTS)))
-print("RESULT CHECK 2: the desk used %d destinations - a 1 here means TODO 1 is not done."
+print("RESULT CHECK 2: the desk has %d configured destinations."
       % len(set(ROUTES.values())))
 print("RESULT CHECK 3: all three took %.1f seconds in total." % (time.time() - started))
 search_server.stop()

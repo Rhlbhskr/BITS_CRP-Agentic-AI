@@ -1,19 +1,4 @@
-"""
-01 - FAISS: build an index, save it, load it, search it.
-
-FAISS keeps ONLY the vectors. It answers "row 7", and YOUR list says what row 7 is (chunks[7]).
-
-YOUR TASKS (3 TODOs, each has a HINT in the file)
-  TODO 1  make the index and add the vectors
-  TODO 2  save it and load it back
-  TODO 3  search it
-
-Stuck?  trainer/01_faiss.py has the full version.
-
-Then a search app opens in your browser (Gradio): type key terms and see the results.
-
-Run:  python 01_faiss.py          (needs OPENAI_API_KEY in your .env)
-"""
+"""Build a FAISS index for the Lumo help articles and check it after reloading."""
 import os, sys, json
 import numpy as np
 import faiss
@@ -33,36 +18,25 @@ def embed(texts):
     return np.ascontiguousarray(client.embed(texts), dtype="float32")
 
 
-# ---- Step 1: build the index -------------------------------------------------------------------
+# Step 1: build the index
 vectors = embed([c["text"] for c in chunks])
 
-# TODO 1 - make the index and put the vectors in.
-# HINT:  faiss.normalize_L2(vectors)                    # scale every row to length 1 (then inner product = cosine)
-#        index = faiss.IndexFlatIP(vectors.shape[1])    # IP = inner product; Flat = compare with every vector
-#        index.add(vectors)
+# With unit-length vectors, inner product gives cosine similarity.
 faiss.normalize_L2(vectors)
 index = faiss.IndexFlatIP(vectors.shape[1])
 index.add(vectors)
 print("Embeddings:", client.embedding_id)
 print("Step 1: the index holds", index.ntotal, "vectors")
 
-# ---- Step 2: save it, load it back -------------------------------------------------------------
-# TODO 2 - save the index to INDEX_FILE, then load it back into `index`.
-# HINT:  faiss.write_index(index, INDEX_FILE)
-#        index = faiss.read_index(INDEX_FILE)
+# Step 2: save it, load it back
 faiss.write_index(index, INDEX_FILE)
 index = faiss.read_index(INDEX_FILE)
 
 print("Step 2: saved and loaded again:", index.ntotal, "vectors")
 
 
-# ---- Step 3: search ----------------------------------------------------------------------------
+# Step 3: search
 def search(question, k=3):
-    # TODO 3 - embed the question, scale it to length 1, ask the index for the k best rows.
-    # HINT:  q = embed([question])
-    #        faiss.normalize_L2(q)
-    #        scores, rows = index.search(q, k)       # scores FIRST, row numbers SECOND (both have one line per question: use scores[0], rows[0])
-    #        row r means chunks[r]: return [(chunks[r]["id"], float(s)) for s, r in zip(scores[0], rows[0])]
     if not question.strip() or k < 1:
         return []
     query = embed([question])
@@ -78,7 +52,7 @@ for question in ["Can I get my money back?", "How do I reset my password?", "Wha
         print("     %.2f  %s" % (score, chunk_id))
 
 
-# ---- The search app (ready for you: nothing to fill in here) ------------------------------------
+# Search app
 import gradio as gr
 
 TEXT = {c["id"]: c["text"] for c in chunks}

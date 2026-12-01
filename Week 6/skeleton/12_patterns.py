@@ -1,19 +1,4 @@
-"""
-12 - Three shapes of a team, and what each one costs.
-
-So far every team you have built has been a LINE: one agent, then the next. That is one shape out of
-several, and it is not always the right one.
-
-Tonight's shape is FAN-OUT AND PICK. Three specialists answer the SAME question at the same time, and a
-judge reads all three and picks one. You use it when you do not know in advance who is best placed to
-answer - which, on a real desk, is most of the time.
-
-The file runs the same work twice, as a line and as a fan-out, and prints what each shape cost you.
-Then  --manager  runs it a third way: nobody is told who does what, and a manager decides at run time.
-
-Run:  python 12_patterns.py            (needs OPENAI_API_KEY · pip install crewai)
-      python 12_patterns.py --manager  (the third shape)
-"""
+"""Compare sequential, parallel, and manager-led support teams."""
 import os, sys, json, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +12,7 @@ kb = KnowledgeBase(chunks)
 SPECIALISTS = ["Warranty specialist", "Technical specialist", "Delivery specialist"]
 
 
-# ---- The three specialists and the judge (ready for you) ---------------------------------------
+# Three specialists and the judge
 def specialist(role, about):
     return agent_for_chat(role=role, goal="Answer the customer's question from the search results, or admit it is not yours",
                  backstory="You only know about %s. Use ONLY the search results you are given and put the [id] "
@@ -56,13 +41,7 @@ def three_tasks(async_on):
                  agent=a, async_execution=async_on) for a in (warranty, technical, delivery)]
 
 
-# ---- TODO 1 and TODO 2: the fan-out ------------------------------------------------------------
-# TODO 1 - make the three specialists work AT THE SAME TIME instead of one after another.
-#          three_tasks(async_on) already passes it through; you choose what to pass.
-# HINT:  fan = three_tasks(True)
-#
-# TODO 2 - the judge has to see all three answers. context is the list of finished jobs this job may read.
-# HINT:  context=fan
+# The fan-out
 fan = three_tasks(True)
 
 judge_task = Task(
@@ -74,13 +53,9 @@ judge_task = Task(
     agent=judge,
     context=fan,
 )
-# TODO 3 - look at expected_output above. Make the judge name the specialist it chose on the first line,
-#          exactly as  CHOSEN: <role>  , then copy that specialist's answer underneath.
-# HINT:  expected_output="Line 1: CHOSEN: <the exact role of the specialist you picked>\n"
-#                        "Then their answer, copied as it is, with the [id]s left in place."
 
 
-# ---- The two shapes (ready for you) ------------------------------------------------------------
+# Manager-led mode
 MANAGER = "--manager" in sys.argv
 
 manager = agent_for_chat(role="Desk manager", goal="Send each question to the right specialist",
@@ -110,14 +85,14 @@ def chosen(text):
     return None
 
 
-# ---- Run it ------------------------------------------------------------------------------------
+# Run it
 TESTS = [
     ("The display says E-4210. What should I do?", "Technical specialist"),
     ("How long does delivery take for the Orion X2?", "Delivery specialist"),
 ]
 
 print("Crew engine:", USING)
-print("Fan-out is", "ON" if fan[0].async_execution else "OFF  (TODO 1 is not done yet)")
+print("Fan-out is", "ON" if fan[0].async_execution else "OFF")
 print()
 
 if MANAGER:

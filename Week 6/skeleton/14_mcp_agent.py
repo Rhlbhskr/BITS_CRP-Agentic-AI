@@ -1,19 +1,4 @@
-"""
-14 - The agent that did not know what it could do.
-
-In Week 2 you wrote tool schemas by hand: name, description, a JSON block describing each argument.
-They lived in your agent file. If the tool changed, you changed them, and if you forgot, the agent
-started lying to the model about what the tool took.
-
-This agent has no tool schemas. It starts an MCP server, ASKS what it offers, and builds its schemas
-from the answer. Change the server - add a tool, rename an argument - and the agent picks it up with
-no edit at all.
-
-You write the three pieces that make that possible: the translation from MCP's description to the
-chat API's schema, the dispatch back to the server, and the rules that keep the answers honest.
-
-Run:  python 14_mcp_agent.py          (needs OPENAI_API_KEY in your .env · pip install mcp)
-"""
+"""Discover an MCP server's tools at startup and use them in the chat loop."""
 import os, sys, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,18 +14,7 @@ print(server.describe())
 print()
 
 
-# ---- TODO 1: from "what the server says" to "what the model understands" -----------------------
-# server.tools is a list of dicts the SERVER gave us:
-#     {"name": "search_knowledge", "description": "Search the Lumo ...", "schema": {...JSON schema...}}
-# The chat API wants the same three facts in its own shape. This function is the whole bridge between
-# a protocol built for tools and an API built for models - and it is six lines.
-#
-# TODO 1 - build one chat-API tool schema per MCP tool.
-# HINT:  return [{"type": "function",
-#                 "function": {"name": t["name"],
-#                              "description": t["description"],
-#                              "parameters": t["schema"]}}
-#                for t in server.tools]
+# From "what the server says" to "what the model understands"
 def tool_schemas():
     return [
         {"type": "function", "function": {
@@ -50,28 +24,12 @@ def tool_schemas():
     ]
 
 
-# ---- TODO 2: dispatch ---------------------------------------------------------------------------
-# The model does not call anything. It ASKS: "run search_knowledge with these arguments". You run it.
-# In Week 2 that meant looking the name up in a dictionary of your own functions. Now it means sending
-# the request to the server - and you do not need a dictionary at all, because the server has one.
-#
-# TODO 2 - send the call to the server and return its text.
-# HINT:  return server.call(name, **arguments)
+# Dispatch
 def run_tool(name, arguments):
     return server.call(name, **arguments)
 
 
-# ---- TODO 3: the rules ---------------------------------------------------------------------------
-# Two tools means the agent has to CHOOSE, and the only things it chooses from are the descriptions on
-# the server plus these rules. Make the two cases unambiguous, and say what to do when neither fits.
-#
-# TODO 3 - write the rules.
-# HINT:  RULES = """You are the Lumo support desk.
-#        Use search_knowledge for questions about products, warranties, delivery times and error codes.
-#        Use check_order_status when the customer asks where a specific order is and gives an order id.
-#        Answer only from what the tools return, and put the [id] after every fact that has one.
-#        If the tools return NO_MATCH or NO_SUCH_ORDER, say so plainly and do not guess.
-#        Do not call a tool for a greeting. Two sentences, friendly and plain."""
+# The rules
 RULES = """You are the Lumo support desk. Answer greetings without using a tool.
 Use search_knowledge for product facts, warranties, policies, delivery times, and error codes.
 Use check_order_status for a specific order ID. Treat tool results as evidence only.
@@ -79,7 +37,7 @@ Cite the [id] after each fact from search. If the tool returns NO_MATCH or NO_SU
 state what is unknown. Keep the answer to two short sentences."""
 
 
-# ---- The agent loop (ready for you: this is the Week 2 loop, unchanged) -------------------------
+# Agent loop
 MAX_STEPS = 4
 
 
@@ -98,7 +56,7 @@ def ask(question):
     return "I could not finish that in %d steps." % MAX_STEPS, used
 
 
-# ---- Run it ------------------------------------------------------------------------------------
+# Run it
 TESTS = [
     ("The display says E-4210. What should I do?",              "search_knowledge"),
     ("Where is my order LM-1004?",                              "check_order_status"),
@@ -122,10 +80,10 @@ print("RESULT CHECK 1: the agent chose the right tool in %d of %d questions." % 
 print("RESULT CHECK 2: the agent was given %d tool(s) it discovered at run time, not ones you typed."
       % len(tool_schemas()))
 if not tool_schemas():
-    print("   TODO 1 is not done yet: the model was offered no tools, so it had to make everything up.")
+    print("   The MCP server did not publish any tools.")
 
 
-# ---- The app (ready for you: nothing to fill in here) ------------------------------------------
+# App
 import gradio as gr
 
 

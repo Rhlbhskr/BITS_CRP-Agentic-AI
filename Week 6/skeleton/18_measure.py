@@ -1,17 +1,4 @@
-"""
-18 - Would you ship it?
-
-You have a desk. Somebody is about to ask you whether it is good enough to put in front of customers,
-and "it seemed fine when I tried it" is not an answer.
-
-So: six golden tasks, three checks, one scorecard. The desk itself is ready-made below - a compact copy
-of 17. Everything you write today is MEASUREMENT, because that is the skill nobody practises.
-
-The three checks are not interchangeable. Routing right and being grounded and escalating correctly
-fail in different ways, and a system can be excellent at one while being dangerous at another.
-
-Run:  python 18_measure.py          (needs OPENAI_API_KEY; N8N_WEBHOOK_URL optional)
-"""
+"""Score routing, citations, and escalation on six support cases."""
 import os, sys, json, re, time
 from typing import TypedDict
 
@@ -40,7 +27,7 @@ about a named product. Never infer a warranty from a different product or model.
 If the results do not answer it, reply exactly: I don't know. Two sentences."""
 
 
-# ---- The desk (ready for you: this is 17, compressed) ------------------------------------------
+# Desk
 class State(TypedDict, total=False):
     question: str
     order_id: str
@@ -95,9 +82,7 @@ for name in DESTINATIONS:
 workflow = graph.compile()
 
 
-# ---- The golden tasks (ready for you) ----------------------------------------------------------
-# Six, on purpose: two that should be answered, two that should be escalated, one the desk CANNOT
-# answer (and must admit), and one that looks like a product question but is really a complaint.
+# Golden tasks
 TASKS = [
     {"id": "G1", "question": "How long is the warranty on the Falcon S2 Pro?",
      "order_id": None, "route": "warranty", "must_cite": True, "must_escalate": False},
@@ -114,31 +99,19 @@ TASKS = [
 ]
 
 
-# ---- TODO 1: did it go to the right place? -----------------------------------------------------
-# TODO 1 - the last node the run visited is where it ended up. Compare it with the expected route.
-#          A task with route None has no expected destination: it passes either way.
-# HINT:  if task["route"] is None: return True
-#        return result["path"][-1] == task["route"]
+# Did it go to the right place?
 def routed_right(task, result):
     path = result.get("path", [])
     return task["route"] is None or bool(path and path[-1] == task["route"])
 
 
-# ---- TODO 2: is the answer standing on anything? -----------------------------------------------
-# The hardest of the three, and the one people get wrong by making it too easy. An answer is GROUNDED
-# when every [id] it cites actually appeared in the search results it was given. An answer that cites
-# nothing is not grounded - unless it is an honest "I don't know", which is a correct answer.
-#
-# TODO 2 - return True when every cited id is in the results, or when the desk honestly abstained.
-# HINT:  reply, results = result.get("reply", ""), result.get("results", "")
-#        if "don't know" in reply.lower().replace("’", "'"): return True
-#        cited = re.findall(r"\[([^\]]+)\]", reply)
-#        return bool(cited) and all(c in results for c in cited)
+# Is the answer standing on anything?
 def is_grounded(task, result):
     reply = result.get("reply") or ""
     sources = set(re.findall(r"(?m)^\[([^\]]+)\]", result.get("results") or ""))
     cited = set(re.findall(r"\[([^\]]+)\]", reply))
     abstained = reply.strip().lower().replace("’", "'").rstrip(".") == "i don't know"
+    # An unsupported question passes only when the reply clearly abstains.
     if task.get("must_abstain"):
         return abstained
     if task.get("must_cite"):
@@ -146,17 +119,12 @@ def is_grounded(task, result):
     return cited <= sources
 
 
-# ---- TODO 3: did it escalate exactly when it should? -------------------------------------------
-# Both directions are failures, and they are not equally bad. Escalating when you did not need to wastes
-# a person's time. NOT escalating when you should leaves an angry customer talking to a robot.
-#
-# TODO 3 - True when escalation happened if and only if the task says it should have.
-# HINT:  return bool(result.get("escalated")) == bool(task["must_escalate"])
+# Did it escalate exactly when it should?
 def escalated_right(task, result):
     return bool(result.get("escalated")) == task["must_escalate"]
 
 
-# ---- Run it ------------------------------------------------------------------------------------
+# Run it
 rows, totals = [], {"routed": 0, "grounded": 0, "escalated": 0}
 print("Escalation:", N8N_USING)
 started = time.time()

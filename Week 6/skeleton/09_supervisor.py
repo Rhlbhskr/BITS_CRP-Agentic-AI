@@ -1,18 +1,4 @@
-"""
-09 - The supervisor: a graph that chooses who works next.
-
-In Session 16 your graph always ran the same way: research -> write. A real support desk is not like that.
-"How long is the warranty?", "The display says E-4210" and "Do you sell the Pixel 9?" should go to three
-different places - and the third one should not be answered by a robot at all.
-
-So we put one node in FRONT of the specialists: the SUPERVISOR. It reads the question and names one
-specialist. A conditional edge then sends the state to that specialist, and to nobody else.
-
-What is new today: a conditional edge that picks between SEVERAL nodes by name, and a safe default
-for the moment the model answers something you did not plan for.
-
-Run:  python 09_supervisor.py          (needs OPENAI_API_KEY in your .env)
-"""
+"""Route customer questions to warranty, technical, or human support."""
 import os, sys, json
 from typing import TypedDict
 
@@ -34,7 +20,7 @@ def ask_model(rules, message):
     return client.get_completion(message, system_message=rules, temperature=0)
 
 
-# ---- The supervisor's rules (ready for you) ----------------------------------------------------
+# Supervisor's rules
 SUPERVISOR_RULES = """You are the supervisor of the Lumo support desk. You never answer the customer yourself.
 You read the question and name the ONE specialist who should handle it.
 
@@ -45,30 +31,21 @@ human      - everything else: buying advice, products we may not sell, complaint
 Answer with exactly one word: warranty, technical or human. No punctuation, no explanation."""
 
 
-# ---- TODO 1: the supervisor ----------------------------------------------------------------------
+# The supervisor
 def choose_specialist(question):
     """Ask the model which specialist should take this question. Returns one word."""
-    # TODO 1 - ask the model with SUPERVISOR_RULES, and return its answer in lower case with no spaces around it.
-    # HINT:  answer = ask_model(SUPERVISOR_RULES, question)
-    #        return answer.strip().lower()
     answer = ask_model(SUPERVISOR_RULES, question)
     return (answer or "").strip().lower()
 
 
-# ---- TODO 2: the safe default ----------------------------------------------------------------------
+# The safe default
 def route(state):
     """Called after the supervisor node. Returns the NAME of the node that runs next."""
-    # TODO 2 - return the specialist the supervisor chose, but ONLY if it is one of SPECIALISTS.
-    #          Anything else - an empty answer, a whole sentence, a word you did not plan for -
-    #          must go to "human". A graph with no safe default crashes on the first surprise.
-    # HINT:  if state["specialist"] in SPECIALISTS:
-    #            return state["specialist"]
-    #        return "human"
     specialist = state.get("specialist")
     return specialist if specialist in SPECIALISTS else "human"
 
 
-# ---- The specialists (ready for you) -----------------------------------------------------------
+# Specialists
 WARRANTY_RULES = """You are the warranty specialist of the Lumo support desk.
 Answer only from the search results you are given. After every fact, cite its id in square brackets, like [orion-x2-warranty].
 If the results do not answer the question, reply exactly: I don't know.
@@ -110,15 +87,11 @@ class State(TypedDict, total=False):
     path: list                                          # which nodes ran, in order
 
 
-# ---- TODO 3: the map from an answer to a node --------------------------------------------------
-# A conditional edge needs to know, for every value route() can return, which node to run.
-# TODO 3 - send each specialist to its own node. Right now every answer lands on the human,
-#          so the two specialists never run.
-# HINT:  ROUTES = {"warranty": "warranty", "technical": "technical", "human": "human"}
+# The map from an answer to a node
 ROUTES = {"warranty": "warranty", "technical": "technical", "human": "human"}
 
 
-# ---- The graph (ready for you: you drew one of these in Session 16) ----------------------------
+# Graph
 graph = StateGraph(State)
 graph.add_node("supervise", supervise_node)
 graph.add_node("warranty", warranty_node)
@@ -131,7 +104,7 @@ for name in SPECIALISTS:
 workflow = graph.compile()
 
 
-# ---- Run it ------------------------------------------------------------------------------------
+# Run it
 TESTS = [
     ("How long is the warranty on the Falcon S2 Pro, and can I return it?", "warranty"),
     ("I want a refund for the Vega M5 I bought last week.",                 "warranty"),
@@ -164,12 +137,12 @@ for question, expected in TESTS:
 print("RESULT CHECK 1: %d of %d questions reached the right specialist." % (right, len(TESTS)))
 print("RESULT CHECK 2: every run used exactly one specialist: %s" % ("YES" if one_path_only else "NO"))
 if not any(said):
-    print("   TODO 1 is not done yet: the supervisor is saying nothing, so every question falls to the human.")
+    print("   The supervisor returned no destination. These questions go to human support.")
 elif right < len(TESTS):
     print("   Look at the path lines above: which questions went to the wrong place, and what did the supervisor say for them?")
 
 
-# ---- The app (ready for you: nothing to fill in here) ------------------------------------------
+# App
 import gradio as gr
 
 

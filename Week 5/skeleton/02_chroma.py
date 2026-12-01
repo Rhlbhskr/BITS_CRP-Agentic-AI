@@ -1,19 +1,4 @@
-"""
-02 - Chroma: the same search, but Chroma keeps the text and the ids for you.
-
-Chroma gives a DISTANCE (small = close). We turn it back into a score: score = 1 - distance.
-You should get the same chunk ids and the same scores as in 01_faiss.py.
-
-YOUR TASKS (2 TODOs, each has a HINT in the file)
-  TODO 1  make a collection and add the chunks
-  TODO 2  search it (score = 1 - distance)
-
-Stuck?  trainer/02_chroma.py has the full version.
-
-Then a search app opens in your browser (Gradio): type key terms and see the results.
-
-Run:  python 02_chroma.py          (needs OPENAI_API_KEY in your .env)
-"""
+"""Run the Lumo search against a persistent Chroma collection."""
 import hashlib
 import os, sys, json
 import numpy as np
@@ -32,13 +17,9 @@ def embed(texts):
     return np.array(client.embed(texts), dtype="float32")
 
 
-# ---- Step 1: make a collection and put the chunks in --------------------------------------------
-# TODO 1 - open a Chroma database in this folder, make a collection, and put the chunks in.
-# HINT:  db = chromadb.PersistentClient(path=os.path.join(HERE, "chroma_db"))
-#        collection = db.get_or_create_collection("lumo", metadata={"hnsw:space": "cosine"})
-#        collection.upsert(ids=[...ids...], documents=[...texts...], embeddings=embed([...texts...]).tolist())
-#        (upsert = add, but safe to run twice. embeddings= stops Chroma from loading its own model.)
+# Step 1: make a collection and put the chunks in
 db = chromadb.PersistentClient(path=os.path.join(HERE, "chroma_db"))
+# Keep collections separate when either the data or the embedding model changes.
 collection_key = json.dumps([client.embedding_id, chunks], sort_keys=True).encode("utf-8")
 collection_name = "lumo-" + hashlib.sha256(collection_key).hexdigest()[:16]
 collection = db.get_or_create_collection(
@@ -51,12 +32,8 @@ print("Embeddings:", client.embedding_id)
 print("Step 1: the collection holds", collection.count(), "chunks")
 
 
-# ---- Step 2: search ----------------------------------------------------------------------------
+# Step 2: search
 def search(question, k=3):
-    # TODO 2 - ask the collection for the k closest chunks. Chroma gives a DISTANCE (small = close): score = 1 - distance.
-    # HINT:  result = collection.query(query_embeddings=embed([question]).tolist(), n_results=k)
-    #        ids = result["ids"][0]; distances = result["distances"][0]      # [0] = the answer for our one question
-    #        return [(i, 1 - d) for i, d in zip(ids, distances)]
     if not question.strip() or k < 1:
         return []
     result = collection.query(query_embeddings=embed([question]).tolist(),
@@ -72,7 +49,7 @@ for question in ["Can I get my money back?", "How do I reset my password?", "Wha
         print("     %.2f  %s" % (score, chunk_id))
 
 
-# ---- The search app (ready for you: nothing to fill in here) ------------------------------------
+# Search app
 import gradio as gr
 
 TEXT = {c["id"]: c["text"] for c in chunks}

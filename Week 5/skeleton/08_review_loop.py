@@ -1,12 +1,4 @@
-"""
-08 - A review loop with a stop rule.
-
-The Writer drafts a reply, a Reviewer checks it. If the Reviewer finds problems, the Writer tries again with the
-Reviewer's complaints. That is a loop - and a loop with no stop rule can run for ever, and cost real money.
-You write the stop rule, and the message that carries the complaints back to the Writer.
-
-Run:  python 08_review_loop.py          (needs OPENAI_API_KEY in your .env)
-"""
+"""Send reviewer feedback back to the writer for at most three drafts."""
 import os, sys, json, re
 from typing import TypedDict
 
@@ -23,7 +15,7 @@ client = LLMClient()
 MAX_ROUNDS = 3                                       # the most drafts we will ever write for one question
 
 
-# ---- The agents (ready for you) ----------------------------------------------------------------
+# Agents
 def ask_model(rules, message):
     return client.get_completion(message, system_message=rules, temperature=0)
 
@@ -62,12 +54,9 @@ def reviewer(draft, notes, picky):
     return problems
 
 
-# ---- TODO 2: the message for a second try ------------------------------------------------------
+# The message for a second try
 def retry_message(question, notes, draft, problems):
     """What the Writer receives when the Reviewer sent the draft back."""
-    # TODO 2 - start from first_message(...), then add the last draft and the Reviewer's problems, and ask for a new reply.
-    # HINT:  first_message(question, notes) + "\n\nYour last draft:\n" + draft
-    #        + "\n\nThe reviewer found these problems:\n- " + "\n- ".join(problems) + "\n\nWrite the reply again and fix them."
     feedback = "\n".join(f"- {problem}" for problem in problems)
     return (
         f"{first_message(question, notes)}\n\nYour last draft:\n{draft}"
@@ -75,17 +64,14 @@ def retry_message(question, notes, draft, problems):
     )
 
 
-# ---- TODO 1: the stop rule ---------------------------------------------------------------------
+# The stop rule
 def after_review(state):
     """Called after every review. Return "done" to stop, or "write" to send the draft back to the Writer."""
-    # TODO 1 - stop when the Reviewer approved, OR when we have used MAX_ROUNDS rounds. Otherwise try again.
-    # HINT:  if state["approved"] or state["rounds"] >= MAX_ROUNDS:
-    #            return "done"
-    #        return "write"
+    # A picky reviewer can keep asking for changes. The round limit still applies.
     return "done" if state["approved"] or state["rounds"] >= MAX_ROUNDS else "write"
 
 
-# ---- The graph (ready for you) -----------------------------------------------------------------
+# Graph
 class State(TypedDict, total=False):
     question: str
     picky: bool
@@ -136,7 +122,7 @@ def why_stopped(final):
     return "approved" if final["approved"] else "hit the limit of %d rounds - NOT approved" % MAX_ROUNDS
 
 
-# ---- Run it ------------------------------------------------------------------------------------
+# Run it
 print("Graph engine:", USING)
 print()
 print("A) A normal reviewer")
@@ -164,7 +150,7 @@ print("RESULT CHECK 2: the never-satisfied reviewer was stopped after exactly %d
       % (MAX_ROUNDS, "YES" if picky_final["rounds"] == MAX_ROUNDS and not picky_final["approved"] else "NO (rounds = %d)" % picky_final["rounds"]))
 
 
-# ---- The app (ready for you: nothing to fill in here) ------------------------------------------
+# App
 import gradio as gr
 
 

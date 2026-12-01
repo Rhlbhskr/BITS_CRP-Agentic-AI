@@ -1,26 +1,4 @@
-"""
-03 - Re-rank: vector search first, then a keyword score on the top 10.
-
-Vector search is good at MEANING and weak at exact codes (E-4210 looks like E-4021).
-Keywords are the opposite. So we search in two steps:
-    step 1  vector search       -> the 10 best candidates
-    step 2  re-rank the 10      -> mixed = (1 - weight) * vector score + weight * keyword score
-weight = 0 means ignore keywords, 1 means only keywords.
-
-recall@3 = in how many of the 10 test questions is the right chunk in the top 3?
-
-YOUR TASKS (4 TODOs, each has a HINT in the file)
-  TODO 1  recall_at_3: count the questions where the right chunk is in the top 3
-  TODO 2  keyword_score
-  TODO 3  rerank
-  TODO 4  try five weights
-
-Stuck?  trainer/03_rerank.py has the full version.
-
-Then a search app opens in your browser (Gradio): type key terms and see the results.
-
-Run:  python 03_rerank.py          (needs OPENAI_API_KEY in your .env)
-"""
+"""Compare the vector ranking with a keyword rerank on ten sample questions."""
 from functools import lru_cache
 import os, sys, json
 import numpy as np
@@ -41,6 +19,7 @@ TEXT = {c["id"]: c["text"] for c in chunks}
 vectors = np.array(client.embed([c["text"] for c in chunks]))
 vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
 
+# Reuse query scores while comparing weights.
 @lru_cache(maxsize=256)
 def vector_scores(question):
     query = np.array(client.embed(question)[0])
@@ -48,7 +27,7 @@ def vector_scores(question):
 
 
 def vector_search(question, k=10):
-    """Step 1 (ready for you): the k closest chunks as [(chunk id, vector score), ...], best first."""
+    """Return the k closest chunks as (chunk ID, score) pairs."""
     scores = vector_scores(question)
     return [(IDS[i], float(scores[i])) for i in np.argsort(-scores)[:k]]
 
@@ -57,15 +36,9 @@ def vector_only(question):
     return [chunk_id for chunk_id, _ in vector_search(question, len(IDS))]     # all chunks, best first
 
 
-# ---- TODO 1: the measure ---------------------------------------------------------------------
+# The measure
 def recall_at_3(search):
     """search(question) returns chunk ids, best first. Count the questions whose right chunk is in the top 3."""
-    # TODO 1 - count the hits. A question is a HIT when its right chunk (item["answer"]) is in the first 3 ids.
-    # HINT:  hits = 0
-    #        for item in questions:
-    #            if item["answer"] in search(item["question"])[:3]:
-    #                hits += 1
-    #        return hits
     return sum(item["answer"] in search(item["question"])[:3] for item in questions)
 
 
@@ -77,13 +50,9 @@ for item in questions:
         print("   MISS (rank %d): %s" % (ids.index(item["answer"]) + 1, item["question"]))
 
 
-# ---- TODO 2: the keyword score ---------------------------------------------------------------
+# The keyword score
 def keyword_score(question, text):
     """The share of the question's words that are also in the text: 0 to 1."""
-    # TODO 2 - the share of the question's words that are also in the text.
-    # HINT:  q = set(words(question))        # set() removes repeats
-    #        t = set(words(text))
-    #        return len(q & t) / len(q)      # q & t = the words in BOTH. Example: 'falcon s2 warranty', text has falcon and s2 -> 2 of 3 -> 0.67
     question_words = set(words(question))
     if not question_words:
         return 0.0
@@ -95,17 +64,9 @@ print("   Falcon S2 warranty chunk:", round(keyword_score("falcon s2 warranty", 
 print("   Orion X3 battery chunk:  ", round(keyword_score("falcon s2 warranty", TEXT["orion-x3-battery"]), 2))
 
 
-# ---- TODO 3: re-rank -------------------------------------------------------------------------
+# Re-rank
 def rerank(question, weight=0.25, candidates=10):
     """Step 1 + step 2. Return chunk ids, best first."""
-    # TODO 3 - take the candidates from vector_search, give each a mixed score, sort, return the ids.
-    # HINT:  found = vector_search(question, candidates)               # [(chunk id, vector score), ...]
-    #        scored = []
-    #        for chunk_id, vector_score in found:
-    #            mixed = (1 - weight) * vector_score + weight * keyword_score(question, TEXT[chunk_id])
-    #            scored.append((mixed, chunk_id))
-    #        scored.sort(reverse=True)                                  # biggest mixed score first
-    #        return [chunk_id for _, chunk_id in scored]
     scored = []
     for chunk_id, vector_score in vector_search(question, candidates):
         mixed = (1 - weight) * vector_score + weight * keyword_score(question, TEXT[chunk_id])
@@ -122,12 +83,8 @@ for item in questions:
         print("   %s -> %s   %s" % ("hit " if before else "MISS", "hit " if after else "MISS", item["question"]))
 
 
-# ---- TODO 4: which weight is best? -----------------------------------------------------------
+# Which weight is best?
 print("\nStep 4: weight on keywords | hits in top 3")
-# TODO 4 - for each weight, count the hits and print one line.
-# HINT:  for weight in [0, 0.25, 0.5, 0.75, 1.0]:
-#            hits = recall_at_3(lambda question: rerank(question, weight))      # lambda = a tiny function with the weight filled in
-#            print("   %.2f  |  %d of 10" % (weight, hits))
 for weight in (0, 0.25, 0.5, 0.75, 1):
     hits = recall_at_3(lambda question: rerank(question, weight))
     print("   %.2f  |  %d of %d" % (weight, hits, len(questions)))
@@ -136,7 +93,7 @@ for weight in (0, 0.25, 0.5, 0.75, 1):
 #   Which question got WORSE when keywords counted more, and why?
 
 
-# ---- The search app (ready for you: nothing to fill in here) ------------------------------------
+# Search app
 import gradio as gr
 
 

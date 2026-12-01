@@ -1,12 +1,4 @@
-"""
-04 - A search agent: it decides WHEN to search, and answers only from what it finds.
-
-Plain RAG searches for every question. An agent decides: "Hi!" needs no search, "What is the warranty on
-the Falcon S2 Pro?" does, and a two-part question needs two searches. If nothing useful comes back, it
-must say "I don't know" instead of inventing an answer.
-
-Run:  python 04_search_agent.py          (needs OPENAI_API_KEY in your .env)
-"""
+"""Give the support agent a search tool and show when it uses it."""
 import os, sys, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,14 +11,7 @@ with open(os.path.join(HERE, "data", "chunks.json"), encoding="utf-8") as source
 kb = KnowledgeBase(chunks)                          # the Day 14 search: vector top 10, then keyword re-rank
 client = LLMClient()                                # the chat model from your .env (LLM_PROVIDER)
 
-# ---- TODO 1: the tool the model can call -------------------------------------------------------
-# TODO 1 - describe the tool, so the model knows it exists and how to call it.
-# HINT:  SEARCH_TOOL = {"type": "function",
-#                       "function": {"name": "search_knowledge",
-#                                    "description": "...when should the model use it? what does it return?...",
-#                                    "parameters": {"type": "object",
-#                                                   "properties": {"query": {"type": "string", "description": "what to look for"}},
-#                                                   "required": ["query"]}}}
+# The tool the model can call
 SEARCH_TOOL = {
     "type": "function",
     "function": {
@@ -40,14 +25,7 @@ SEARCH_TOOL = {
     },
 }
 
-# ---- TODO 3: the rules the agent must follow ---------------------------------------------------
-# TODO 3 - write the rules. Add five rules to this prompt, in your own words:
-# HINT:  1  use the search tool for facts about products, codes, parts, policies; answer greetings directly
-#        2  if a question has two parts, search for each part
-#        3  answer ONLY from the search results, and cite the id of the source after every fact, like [err-4210]
-#        4  if the results do not contain the answer, say exactly: I don't know
-#        5  SCOPE: you only talk about Lumo. For anything else (general knowledge, other shops, opinions) do not search
-#           and do not answer: say exactly: I can only help with questions about Lumo products and policies
+# The rules the agent must follow
 SYSTEM = """You are the Lumo support assistant.
 When greeted or asked what you can help with, greet the customer and describe your support scope without searching.
 Search the knowledge base for questions about Lumo products, error codes, parts, or policies.
@@ -59,23 +37,11 @@ When the passages do not answer a Lumo question, say exactly: I don't know
 For unrelated general-knowledge questions, do not search. Say exactly: I can only help with questions about Lumo products and policies"""
 
 
-# ---- TODO 2: the agent loop --------------------------------------------------------------------
+# The agent loop
 def ask(question):
     """Returns (answer, list of the searches it made)."""
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
     searches = []
-    # TODO 2 - the loop: ask the model; if it wants the tool, run the search and give it the results; repeat.
-    # HINT:  for step in range(5):                                          # at most 5 rounds
-    #            result = client.chat(messages, tools=[SEARCH_TOOL])
-    #            if not result.wants_tools:                                 # no tool wanted: this is the final answer
-    #                return result.text, searches
-    #            messages.append(result.raw_message)                        # remember what the model asked
-    #            for call in result.tool_calls:
-    #                query = call.arguments["query"]
-    #                searches.append(query)
-    #                found = kb.search(query)                               # [(chunk id, text), ...]
-    #                text = "\n".join("[%s] %s" % (chunk_id, chunk_text) for chunk_id, chunk_text in found)
-    #                messages.append({"role": "tool", "tool_call_id": call.id, "content": text})
     for _ in range(5):
         result = client.chat(messages, tools=[SEARCH_TOOL])
         if not result.wants_tools:
@@ -110,7 +76,7 @@ for question in TESTS:
     print()
 
 
-# ---- The chat app (ready for you: nothing to fill in here) -------------------------------------
+# Chat app
 import gradio as gr
 
 

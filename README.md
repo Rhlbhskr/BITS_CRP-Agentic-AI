@@ -1,25 +1,33 @@
-# BITS Pilani Dubai — Agentic AI Engineering (CRP 2026)
+# BITS Pilani Dubai Agentic AI Coursework
 
-Course code for the **Agentic AI Engineering** track, run by Tecoholic with
-BITS Pilani Dubai Campus. The numbered lab implementations are in each week's
-`skeleton/` folder. Reference material is included in `trainer/` folders where provided.
+This repo has my labs from the 2026 Agentic AI Engineering course. The files I
+worked on are in each week's `skeleton/` folder. The `trainer/` folders hold course
+reference examples where they were provided.
 
-The capstone is the [PR Reviewer & Test Runner](project/README.md).
-See [course progress](COURSE_PROGRESS.md) for lab results and [the validation report](VALIDATION_REPORT.json) for the checks.
+For the capstone, I worked on a small pull request reviewer. It reads a sample
+diff, checks the mock test results, and explains its verdict. Posting a review
+requires approval, and the demo uses a local mock for that step. [Project notes](project/README.md)
 
-## Weeks
+## Labs
 
-| Week | Module | Folder |
-|------|--------|--------|
-| 1 | Foundations of Agentic AI | [Week 1](Week%201/README.md) |
-| 2 | Tool Use & Function Calling | [Week 2](Week%202/LAB_NOTES.md) |
-| 3 | Agent Architectures & Reasoning | [Week 3](Week%203/README.md) |
-| 4 | Memory, State & Retrieval | [Week 4](Week%204/LAB_NOTES.md) |
-| 5 | Vector Search & Grounded Agents | [Week 5](Week%205/README.md) |
-| 6 | Orchestration, MCP & Evaluation | [Week 6](Week%206/README.md) |
+- [Week 1](Week%201/README.md) covers the first agent loop.
+- [Week 2](Week%202/LAB_NOTES.md) adds tool calls, weather APIs, and a mock webhook.
+- [Week 3](Week%203/README.md) covers traces, planning, and evaluation.
+- [Week 4](Week%204/LAB_NOTES.md) adds memory, restart recovery, and document search.
+- [Week 5](Week%205/README.md) compares vector search with reranking and tests whether answers are backed by sources.
+- [Week 6](Week%206/README.md) ties together routing, MCP tools, and escalation.
 
-## Getting started
+## Run it locally
 
-1. Use Python 3.11 and install the dependencies with `python -m pip install -r requirements.txt`.
-2. Use [.env.example](.env.example) to set your provider and key in a local `.env` file.
-3. Run `python "Week 1/skeleton/00_setup_check.py"`, then follow the weekly instructions above.
+Use Python 3.11. Install the dependencies and use the example file to set up
+your model provider and API key in a local `.env`. [.env.example](.env.example)
+
+```powershell
+python -m pip install -r requirements.txt
+python "Week 1/skeleton/00_setup_check.py"
+python project/run_demo.py
+```
+
+The lab results are in the [course notes](COURSE_PROGRESS.md) and the
+[validation report](VALIDATION_REPORT.json). The [reasoning log](project/REASONING_LOG.md)
+records where I used AI help and how the results were checked.
