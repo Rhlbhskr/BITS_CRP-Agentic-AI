@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "project_kit"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "project"))
 from kit_agent import Budget, ProjectAgent
 
 GOAL = "Compare the demo temperatures in Dubai and London and state the difference as a number."

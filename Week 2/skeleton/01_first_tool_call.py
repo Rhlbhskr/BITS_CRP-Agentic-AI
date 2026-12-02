@@ -19,7 +19,6 @@ YOUR TASKS
            (remember the tool_call_id).
 -------------------------------------------------------------------
 Run it:  python skeleton/01_first_tool_call.py
-Stuck?   trainer/01_first_tool_call.py has the full version.
 """
 
 import sys, os

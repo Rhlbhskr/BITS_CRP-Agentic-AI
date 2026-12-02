@@ -10,7 +10,7 @@ Tick these off as you go. Week 3 is where your agent starts to *reason*.
 
 ## Day 8 — ReAct & reasoning traces (Sat 10 Oct)
 - [ ] Sit the End-of-Week-2 test (solo, closed-notes)
-- [ ] Watch the demo + code walkthrough (trainer/01) — you'll fill the same loop next
+- [ ] Watch the ReAct demo and code walkthrough
 
 **Lab 1 — build the ReAct loop (`skeleton/01_react_agent.py`).** Everything else is
 given; you write only the three parts inside `run()`:
@@ -29,16 +29,14 @@ given; you write only the three parts inside `run()`:
 - [ ] *Optional:* try `05_langgraph_react.py` (`pip install langgraph`)
 - [ ] Push your work
 
-**Finished early? Work on YOUR project** — not the demo agent. Follow
-**`EXTENSION_CHALLENGES_D1.md`** (the `PROJECT_GUIDE.md` path: scope → mock-first →
-go real): list your project's tools, write one real ReAct trace by hand, then stand up
-your own agent and get a mocked tool reasoning with a trace. Each step has a *"Done
-when…"* check. This is real capstone progress, not a throwaway exercise. **Already mocked your tools?** Do the **Level 2** challenges (chain it, branch it, break-it-then-guard) — real reasoning on your own agent.
+For the extension, list your project's tools, write a ReAct trace by hand, and
+build a run with mock tools. Try chaining calls, branching on a result, and
+adding a guard after reproducing a failure.
 
 ## Day 9 — Planning agents + your project spec (Mon 12 Oct)
-From today the lab **is your project**. Start from `PROJECT_MENU.md` if you have no idea yet.
-- [ ] **Spec (18 min):** copy `PROJECT_SPEC_TEMPLATE.md` → your project folder as `PROJECT_SPEC.md`; fill the pitch, 3–6 tools, and **5 golden tasks** (easy · chain · branch · safety · edge). *Done when* a neighbour can predict which tools each task calls.
-- [ ] **Copy the kit (3 min):** `Week 3/project_kit/` → `kit_agent.py`, `kit_planner.py`, `utils/` into your project folder
+The Day 9 deliverables are in the [project folder](../project/README.md).
+- [ ] Write the pitch, 3–6 tools, and **5 golden tasks** (easy · chain · branch · safety · edge). [Project spec](../project/PROJECT_SPEC.md)
+- [ ] Include the agent kit, planner, and provider utilities alongside the project code.
 - [ ] **Wire your tools (7 min):** `project.py` with `make_agent()` registering your mocked tools; `risky=True` on anything that writes/spends/sends
 - [ ] Run **G1** with `agent.run(...)`; if the wrong tool is picked, fix the tool **description**
 - [ ] Run a chain/branch golden task with `run_plan(agent, goal)`; read the printed plan aloud

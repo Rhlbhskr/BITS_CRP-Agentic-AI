@@ -20,7 +20,6 @@ YOUR TASKS
            return a friendly "error: ..." string instead of crashing.
 -------------------------------------------------------------------
 Run it:  python skeleton/02_function_schemas.py
-Stuck?   trainer/02_function_schemas.py has the full version.
 """
 
 import sys, os

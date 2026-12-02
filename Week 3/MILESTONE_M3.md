@@ -12,16 +12,16 @@ Using AI is allowed throughout. Part B is how you show that **you** are the one 
 ## Part A - it works (10 points)  ·  folder layout
 ```
 my_project/
-├─ PROJECT_SPEC.md        ← filled in (from PROJECT_SPEC_TEMPLATE.md)
+├─ PROJECT_SPEC.md        ← completed project spec
 ├─ project.py             ← your tools (mocks OK) + make_agent()
 ├─ golden_tasks.json      ← your golden tasks (the 5 + the 3 you wrote in Session 10)
-├─ kit_agent.py  kit_planner.py  kit_reflect.py  kit_eval.py  kit_predict.py   ← from project_kit/
+├─ kit_agent.py  kit_planner.py  kit_reflect.py  kit_eval.py  kit_predict.py
 ├─ utils/llm_client.py
 ├─ run_demo.py            ← runs one task end-to-end and prints the trace
 ├─ eval_report.json       ← produced by kit_eval.run_eval
 ├─ trace.json             ← produced by agent.save_trace()
 ├─ predictions.jsonl      ← produced by run_mechanism.py and kit_predict (timestamped predictions)
-├─ REASONING_LOG.md       ← Part B (template: Week 3/REASONING_LOG.md)
+├─ REASONING_LOG.md       ← Part B
 ├─ walkthrough.mp4 (or link) ← Part B
 └─ README.md              ← one screen (template below)
 ```

@@ -21,7 +21,6 @@ YOUR TASKS  (all inside get_current_temperature)
            after the weather call, if temperature is missing, return an error.
 -------------------------------------------------------------------
 Run it (needs internet):  python skeleton/04_api_tool.py
-Stuck?   trainer/04_api_tool.py has the full version.
 """
 
 import sys, os

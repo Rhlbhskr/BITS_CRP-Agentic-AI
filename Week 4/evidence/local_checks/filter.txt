@@ -1,6 +1,0 @@
-
-CHECK 1  with department='billing' every result is a billing document PASS
-CHECK 2  with NO department, all departments are still searched     PASS
-CHECK 3  the filter lifts recall@3 to 12 of 12                      PASS
-
-ALL CHECKS PASSED.  Now Part B: python app.py

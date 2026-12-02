@@ -56,9 +56,7 @@ python compare_models.py --check
 **What did I learn?** In particular: is your `MIN_SCORE = 0.3` right for every model in the table? Why not?
 
 ## Stretch
-* `python embed_it.py` - embed three sentences with a real model in three lines.
 * `python search.py --real` - the Part A search with a real model.
-* `python which_endpoint.py` (OpenAI key) - ask the embeddings endpoint for a vector from a **chat** model, and write down what happens.
 
 ## Keep it
 Keep `search.py` and `compare_models.py` as they are, with your decision. In the last block you use the model you chose, on your own documents.

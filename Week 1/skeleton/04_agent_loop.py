@@ -21,7 +21,6 @@ YOUR TASKS  (inside run_agent)
 -------------------------------------------------------------------
 Run it:  python skeleton/04_agent_loop.py
 Goal to solve:  "What is (23 * 7) + 19?"   (expected: 180)
-Stuck? The full version is in trainer/04_agent_loop.py — try first!
 """
 
 import sys

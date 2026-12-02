@@ -1,7 +1,0 @@
-
---- REASONING TRACE ---
-[1] THOUGHT: I'll start by fetching the diff for PR 102.
-[1] ACTION: fetch_pr_diff({'pr_number': 102})
-[1] OBSERVATION: {"mock": true, "pr_number": 102, "branch": "feature/query", "diff": "+query = 'SELECT * FROM users WHERE name=' + user_input"}
---- END TRACE ---
-Stopped: model request failed (RateLimitError).

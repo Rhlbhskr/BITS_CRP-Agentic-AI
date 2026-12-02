@@ -20,7 +20,6 @@ YOUR TASKS  (all inside ReActAgent.run())
            {"thought","action","args","observation"}, and append a "tool" message.
 -------------------------------------------------------------------
 Run it:  python skeleton/01_react_agent.py
-Stuck?   trainer/01_react_agent.py has the full version.
 """
 
 import sys, os

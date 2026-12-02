@@ -84,8 +84,9 @@ department results. The Gradio lab has Textbox + Dropdown inputs and a result ta
 all four interface checks pass. The project has a corresponding real semantic policy search.
 
 ## Reproduce
-`evidence/local_checks/` holds supplied-checker outputs; `labs/lab_chunking/results.json`
-and `labs/lab_search/comparison_results.json` hold measured tables. Run
+The [recheck folder](evidence/recheck/) holds checker outputs.
+`labs/lab_chunking/results.json` and `labs/lab_search/comparison_results.json` hold measured tables.
+The query and chunking failure examples are in [local checks](evidence/local_checks/). Run
 `python scripts/compare_embeddings.py` for the real comparison and
 `python project/retrieval.py` for the project-specific experiment.
 

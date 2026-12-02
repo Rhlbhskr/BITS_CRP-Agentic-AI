@@ -2,7 +2,7 @@
 
 All eight numbered scripts ran against the configured real Groq model. Weather and
 elevation came from the public APIs; webhook actions were explicitly simulated.
-`evidence/live_checks/` retains the actual output, including transient API timeouts.
+[Run results](evidence/live_checks/summary.json) list one saved output for each lab.
 
 | File | Completed behaviour | Observed result |
 |---|---|---|

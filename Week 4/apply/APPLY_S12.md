@@ -23,7 +23,7 @@ In the reference: `project/kit_state.py` (the journal, about 40 lines) and three
 ## Recipe 2 - give your agent a memory that can forget (about 12 minutes)
 1. **Facts file:** load, save (a new value for a slot *replaces* the old one), forget - as in `chat.py`. The reference is `Week 4/kit_memory.py` (`FactStore`, `memory_tools`).
 2. **Forgetting must also clear the conversation.** If your agent keeps recent turns in its prompt, deleting the fact is not enough - remove the turns that mention it. In the reference: `ConversationMemory.scrub()` and `memory_tools(store, conversation)`.
-3. Tell the agent in the system prompt **when** to save, recall and forget (see `project/example_support_desk/demo_memory.py`).
+3. Tell the agent in the system prompt **when** to save, recall and forget. [Project memory demo](../../project/demo_memory.py)
 
 ## Verify (about 6 minutes) - run each by hand and tick it
 | Test | Expected |

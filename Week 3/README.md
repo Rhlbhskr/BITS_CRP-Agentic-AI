@@ -22,7 +22,7 @@ Use `LLM_PROVIDER=groq` (free) for every lab — these files use native tool
 calling (`chat()`), spoken by **OpenAI, Groq and Ollama**. Planning and
 reflection make several model calls per run, so the free Groq tier is ideal.
 
-## Files (work in `skeleton/`, check `trainer/` if stuck)
+## Files in `skeleton/`
 
 | File | What it is | Coding? |
 |------|-----------|---------|
@@ -45,14 +45,12 @@ python skeleton/01_react_agent.py
 ```
 
 ## Your project (Days 9–10 → Milestone M3)
-From Day 9 the labs are built on **your own project**. Start with these files:
+The PR Reviewer & Test Runner is the Week 3 milestone project. The
+[submitted project files](../project/README.md) include the spec, agent,
+golden tasks, run traces, and reasoning log.
 
-| File | Use |
-|------|-----|
-| `PROJECT_MENU.md` | six ready-to-build project ideas (or bring your own) |
-| `PROJECT_SPEC_TEMPLATE.md` | the one-page spec: pitch · tools · 5 golden tasks · architecture · safety |
-| `project_kit/` | reusable `ProjectAgent`, planner, reflection, eval harness + a worked Support Desk example |
-| `MILESTONE_M3.md` | the 10-point checklist, folder layout, README template, demo script |
+The [milestone rubric](MILESTONE_M3.md) lists the grading criteria. The
+[prompt comparison](evidence/prompt_comparison.json) records the two ReAct runs.
 
 ## Deliverables (the Module-3 milestone — due Session 10 / Wed)
 **Primary:** your project's reasoning agent — see `MILESTONE_M3.md`. The older demo-agent
@@ -65,4 +63,3 @@ deliverables below remain as the reference skeleton path.
 4. All files pushed to your course **GitHub repo**.
 
 See **STUDENT_ACTION_ITEMS.md** for the full checklist.
-Fast finishers: **EXTENSION_CHALLENGES_D1.md** (Day 8 extension challenges).

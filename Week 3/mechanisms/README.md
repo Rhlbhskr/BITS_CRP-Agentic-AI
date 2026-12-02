@@ -2,7 +2,7 @@
 
 Short scripts that run with **no API key and no network**. Each isolates ONE concept in ~20 lines of logic.
 Output is **deterministic**: everybody gets the same result. The "models" and "critics" are small labelled
-stand-ins; the real agents in `project_kit/` use a real model.
+stand-ins. The [milestone project](../../project/README.md) uses a real model.
 
 ## How you use them (Session 10): explain -> watch -> try
 Run everything through the companion from the `Week 3` folder:
@@ -23,7 +23,7 @@ Run everything through the companion from the `Week 3` folder:
 | `m4_eval_table.py` | Reading an eval table | calls/pass of a new variant, which task one layer fixed, a ship decision |
 | `bughunt/bug_A..E.py` | Debugging from symptoms | each file has ONE planted bug |
 
-`project_kit/kit_predict.py` applies the same habit to YOUR agent: `predict_then_run(agent, goal)` saves your
+[The project's prediction tool](../../project/kit_predict.py) saves your
 prediction (timestamped) before the run, then prints a scorecard.
 
 Rule of the day: AI is allowed. When the terminal asks you a question, answer it yourself first.

@@ -17,7 +17,6 @@ YOUR TASKS  (all inside ToolAgent.run())
            with the tool_call_id and the string result.
 -------------------------------------------------------------------
 Run it:  python skeleton/03_tool_calling_agent.py
-Stuck?   trainer/03_tool_calling_agent.py has the full version.
 """
 
 import sys, os

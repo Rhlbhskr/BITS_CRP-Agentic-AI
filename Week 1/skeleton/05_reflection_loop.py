@@ -22,7 +22,6 @@ YOUR TASKS  (the base loop is given — you add the reflection)
            history and let the loop run again instead of returning.
 -------------------------------------------------------------------
 Run it:  python skeleton/05_reflection_loop.py     (goal solves to 180)
-Stuck?   trainer/05_reflection_loop.py has the full version.
 """
 
 import sys, os, re

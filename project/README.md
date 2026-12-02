@@ -20,7 +20,8 @@ Normal demos deny posting. The G2 evaluation approves only the local mock.
 Live Groq evaluation: **5/5 original tasks; 7/8 overall; average 2.4 steps**.
 G8 intentionally cannot obtain passing checks from unavailable dependencies. Its
 desired PASS outcome fails honestly; quoting a refusal cannot make it pass.
-See `eval_report.json`, `trace.json`, `trace_G*.json` and `plan_G3.json`.
+[Evaluation report](eval_report.json) · [Main trace](trace.json) ·
+[Approval denial](trace_G4.json) · [Expected failure trace](trace_G8.json) · [G3 plan](plan_G3.json)
 
 ## Failure found and fixed
 The provided critic treated `{}` as `CONFIRM`. The project validates the verdict

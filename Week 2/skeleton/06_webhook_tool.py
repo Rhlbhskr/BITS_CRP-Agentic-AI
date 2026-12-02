@@ -15,7 +15,6 @@ YOUR TASKS  (inside trigger_workflow)
 -------------------------------------------------------------------
 Runs with NO network and NO live n8n (uses the mock) when WEBHOOK_URL is unset.
 Run it:  python skeleton/06_webhook_tool.py
-Stuck?   trainer/06_webhook_tool.py has the full version.
 """
 
 import sys, os, json

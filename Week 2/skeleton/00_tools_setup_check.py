@@ -9,7 +9,7 @@ Confirms two things before the labs:
 If this prints a final answer that mentions 21, you're ready for Lab 1.
 
 Run it:
-    python trainer/00_tools_setup_check.py
+    python skeleton/00_tools_setup_check.py
 """
 
 import sys, os

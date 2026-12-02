@@ -1,6 +1,0 @@
-Paying 5 suppliers...
-  skipped Acme (already paid)
-  paid Beta    250 AED
-  network error before paying Core - the program stopped
-Bank: 350 AED has left the account (the invoices add up to 790 AED).
-Run it again.

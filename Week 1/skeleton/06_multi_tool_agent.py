@@ -28,7 +28,6 @@ YOUR TASKS
   TODO 3 · in the loop, parse  tool[arg]  generically and call dispatch().
 -------------------------------------------------------------------
 Run it:  python skeleton/06_multi_tool_agent.py
-Stuck?   trainer/06_multi_tool_agent.py has the full version.
 """
 
 import sys, os, re, ast, operator

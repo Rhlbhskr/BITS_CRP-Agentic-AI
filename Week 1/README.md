@@ -13,7 +13,7 @@ By the end of the week you can:
 - Trace the **agent loop**: observe → reason → act → evaluate.
 - Run a working agent loop and design a blueprint of your own.
 
-## Files (work in `skeleton/`, check `trainer/` if stuck)
+## Files in `skeleton/`
 
 | File | What it is | Coding? |
 |------|-----------|---------|

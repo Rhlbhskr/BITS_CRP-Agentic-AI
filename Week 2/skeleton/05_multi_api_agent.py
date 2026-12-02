@@ -14,7 +14,6 @@ YOUR TASKS
 -------------------------------------------------------------------
 Needs internet (free, no key).
 Run it:  python skeleton/05_multi_api_agent.py
-Stuck?   trainer/05_multi_api_agent.py has the full version.
 """
 
 import sys, os

@@ -25,7 +25,6 @@ YOUR TASKS  (tiered — do as many as you can)
   AST-safe execution, malformed-argument handling, and an MCP write-up.
 -------------------------------------------------------------------
 Run it:  python skeleton/07_advanced_agent.py
-Reference: trainer/07_advanced_agent.py
 """
 
 import sys, os, json, ast, operator, math

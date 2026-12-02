@@ -1,8 +1,7 @@
 # BITS Pilani Dubai Agentic AI Coursework
 
 This repo has my labs from the 2026 Agentic AI Engineering course. The files I
-worked on are in each week's `skeleton/` folder. The `trainer/` folders hold course
-reference examples where they were provided.
+worked on are in each week's `skeleton/` or `labs/` folder.
 
 For the capstone, I worked on a small pull request reviewer. It reads a sample
 diff, checks the mock test results, and explains its verdict. Posting a review
@@ -28,6 +27,9 @@ python "Week 1/skeleton/00_setup_check.py"
 python project/run_demo.py
 ```
 
-The lab results are in the [course notes](COURSE_PROGRESS.md) and the
-[validation report](VALIDATION_REPORT.json). The [reasoning log](project/REASONING_LOG.md)
-records where I used AI help and how the results were checked.
+## Evidence to review
+
+- [Week 3 project evaluation](project/eval_report.json) and [reasoning log](project/REASONING_LOG.md)
+- [Week 4 memory experiments](Week%204/evidence/s11/) and [lab results](Week%204/evidence/recheck/summary.json)
+- [Week 5 search and agent results](Week%205/README.md#recorded-results)
+- [Week 6 orchestration results](Week%206/README.md#assessment) and [Day 21 standards cards](evidence/s21/standards_cards.md)

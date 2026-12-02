@@ -20,7 +20,6 @@ YOUR TASKS
 -------------------------------------------------------------------
 Needs internet for the APIs; the webhook uses a mock. Run it:
     python skeleton/07_milestone_agent.py
-Stuck?   trainer/07_milestone_agent.py has the full version.
 """
 
 import sys, os

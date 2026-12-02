@@ -1,8 +1,0 @@
-Paying 5 suppliers...
-  skipped Acme (already paid)
-  skipped Beta (already paid)
-  paid Core     80 AED
-  paid Delta   300 AED
-  network error AFTER paying Echo - the program never heard back - the program stopped
-Bank: 790 AED has left the account (the invoices add up to 790 AED).
-Run it again.

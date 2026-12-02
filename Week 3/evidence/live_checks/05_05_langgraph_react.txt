@@ -1,6 +1,0 @@
-FINAL: Dubai is hotter right now.
-
-- **Dubai:** 38°C
-- **London:** 14°C
-
-Dubai is 24°C warmer than London at the moment.
