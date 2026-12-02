@@ -1,5 +1,5 @@
 """
-kit_memory.py - memory for YOUR agent (Session 11).   Copy this file next to kit_agent.py in your project.
+kit_memory.py - reusable memory helpers for Session 11.
 
 Two kinds of memory, two classes:
 

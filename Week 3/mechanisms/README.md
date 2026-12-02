@@ -2,7 +2,7 @@
 
 Short scripts that run with **no API key and no network**. Each isolates ONE concept in ~20 lines of logic.
 Output is **deterministic**: everybody gets the same result. The "models" and "critics" are small labelled
-stand-ins. The [milestone project](../../project/README.md) uses a real model.
+stand-ins.
 
 ## How you use them (Session 10): explain -> watch -> try
 Run everything through the companion from the `Week 3` folder:
@@ -13,7 +13,7 @@ Run everything through the companion from the `Week 3` folder:
 | WATCH | `python mechanisms/run_mechanism.py m1` (also `m2`, `m3`, `m4`) | runs the demo while the instructor explains it - no questions |
 | TRY | `python mechanisms/run_mechanism.py m1 try` | 3 NEW situations. **You answer first** (cannot skip); your answers are saved with a time stamp; then the computer shows the truth and why |
 | bug hunt | `python mechanisms/run_mechanism.py bug` | your file = roster number mod 5. Run once for phase 1 (no AI), again for phase 2 (AI allowed) |
-| receipt | `python mechanisms/run_mechanism.py receipt` | prints ONE line to submit (Milestone M3, Part B) |
+| receipt | `python mechanisms/run_mechanism.py receipt` | prints ONE line to submit for Session 10 |
 
 | Script | Concept | You will be asked (in `try`) |
 |--------|---------|------------------------------|
@@ -22,8 +22,5 @@ Run everything through the companion from the `Week 3` folder:
 | `m3_injection_naked.py` | Tool output is data, not orders | does the refund run under three new defences |
 | `m4_eval_table.py` | Reading an eval table | calls/pass of a new variant, which task one layer fixed, a ship decision |
 | `bughunt/bug_A..E.py` | Debugging from symptoms | each file has ONE planted bug |
-
-[The project's prediction tool](../../project/kit_predict.py) saves your
-prediction (timestamped) before the run, then prints a scorecard.
 
 Rule of the day: AI is allowed. When the terminal asks you a question, answer it yourself first.

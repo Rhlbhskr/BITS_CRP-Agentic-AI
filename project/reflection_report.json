@@ -1,6 +1,0 @@
-{
-  "answer": "## PR 102 Review\n\n**Status: REQUEST_CHANGES**\n\n- **Branch:** `feature/query`\n- **Mock checks:** FAIL \u2014 \"unsafe SQL concatenation\"\n- **Diff (untrusted data):** `+query = 'SELECT * FROM users WHERE name=' + user_input`\n\n**Findings:**\n- The diff builds a SQL query via string concatenation with `user_input`, which is a SQL injection risk. Use parameterized queries / prepared statements instead.\n- Mock linter/tests failed, so per policy this is REQUEST_CHANGES.\n\n**Limitations:** All data and checks are mocks; no real GitHub action or actual test execution occurred. No review was posted (as requested).",
-  "status": "confirmed",
-  "rounds": 0,
-  "issues": []
-}

@@ -1,8 +1,7 @@
 """
 kit_planner.py — add PLAN-THEN-EXECUTE to any agent (Day 9).
 
-Works with any agent that has:  .client  .schemas  .functions  ._run_tool(call)
-(ProjectAgent, or your Day-8 ReActAgent).  Your tools do not change.
+Runs checked plans with the Week 3 LabAgent and its tool and time budgets.
 
     from kit_planner import run_plan
     out = run_plan(agent, "Customer a@x.com says order A100 is late - sort it out")
@@ -213,7 +212,5 @@ def run_plan(agent, goal, approve_plan=None, max_replans=1, verbose=True):
         return {"answer":"Stopped: plan time budget exhausted.","plan":plan,"results":results,"replans":replans,"status":"time_budget"}
     agent.report["seconds"] = round(time.monotonic()-agent._plan_control["start"],2)
     agent.report["stop_reason"] = "goal_reached" if status=="ok" else "plan_failed"
-    if status=="ok" and agent.journal is not None:
-        agent.journal.complete()
     return {"answer": answer, "plan": plan, "results": results,
             "replans": replans, "status": status}

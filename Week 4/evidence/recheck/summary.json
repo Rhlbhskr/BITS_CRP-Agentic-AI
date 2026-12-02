@@ -17,7 +17,6 @@
     "filter": true,
     "gradio": true,
     "s11_memory_pressure": true,
-    "s11_poisoned_store": true,
-    "project_search": true
+    "s11_poisoned_store": true
   }
 }

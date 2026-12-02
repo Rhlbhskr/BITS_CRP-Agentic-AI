@@ -7,7 +7,7 @@ Goal: bring the two ideas from tonight's labs into **your own agent**, and prove
 | Lab 1 - the job that paid twice | write down what is **done**; skip it after a restart | a **journal** of tool calls that already ran |
 | Lab 2 - the chatbot that forgets | save facts to a **file**; replace on update; **really** forget | a fact store, and forgetting that also clears the conversation |
 
-> These are **patterns to adapt**, not code to paste. Your agent's loop is not the same as the lab's, so you will need to adjust the surrounding code. A working reference is in the repo: `project/` (the Support Desk agent with both applied).
+> These are **patterns to adapt**, not code to paste. Your agent's loop is not the same as the lab's, so you will need to adjust the surrounding code. The two class labs provide working references.
 
 ## Recipe 1 - make your agent restart-safe (about 12 minutes)
 The four moves are the same as `job.py`:
@@ -18,12 +18,12 @@ The four moves are the same as `job.py`:
 
 When the whole goal is finished, clear the journal - the next run is a new job.
 
-In the reference: `project/kit_state.py` (the journal, about 40 lines) and three small changes in `project/kit_agent.py` (`register(..., once=True)`, `add_journal()`, and a check inside `_run_tool`). Compare them with what you wrote in `job.py`.
+Compare these steps with how [the state lab](../labs/lab_state/job.py) writes the payment journal and skips completed actions.
 
 ## Recipe 2 - give your agent a memory that can forget (about 12 minutes)
 1. **Facts file:** load, save (a new value for a slot *replaces* the old one), forget - as in `chat.py`. The reference is `Week 4/kit_memory.py` (`FactStore`, `memory_tools`).
 2. **Forgetting must also clear the conversation.** If your agent keeps recent turns in its prompt, deleting the fact is not enough - remove the turns that mention it. In the reference: `ConversationMemory.scrub()` and `memory_tools(store, conversation)`.
-3. Tell the agent in the system prompt **when** to save, recall and forget. [Project memory demo](../../project/demo_memory.py)
+3. Tell the agent in the system prompt **when** to save, recall and forget. [Class memory lab](../labs/lab_memory/chat.py)
 
 ## Verify (about 6 minutes) - run each by hand and tick it
 | Test | Expected |

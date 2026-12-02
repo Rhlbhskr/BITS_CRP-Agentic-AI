@@ -36,10 +36,6 @@ and forgetting before and after restart. A larger recent window alone cannot sur
 a process exit; the facts file supplies persistence. Forgetting must remove both the
 saved fact and conversation references that could reveal it again.
 
-The PR-reviewer project applies the same ideas. Its journal caches successful exact
-calls, and its fact store scopes and expires preferences. A forgotten preference also
-clears recent turns and the final acknowledgement is not saved back into history.
-
 ## Session 13 — search and embeddings
 Cosine similarity replaces the dot product, so vector magnitude no longer dominates
 ranking. The stand-in's 0.3 floor rejects the out-of-scope question; `is_hit` measures
@@ -56,9 +52,8 @@ Real comparison on the same ten questions:
 | BGE-small | 384 | 9/10 |
 | Multilingual MiniLM | 384 | 10/10 |
 
-The multilingual model was selected for the local project: no per-query API charge,
-local document processing, and language coverage. These ten queries are a development
-set, not proof of general quality. BGE's out-of-scope score was **0.43**, above the
+The multilingual model runs locally, with no per-query API charge. These ten queries
+form a development set. BGE's out-of-scope score was **0.43**, above the
 current 0.3 floor, whereas MiniLM and multilingual scored **0.09** and **0.13**.
 The threshold therefore needs calibration per model and domain.
 
@@ -73,24 +68,19 @@ B6 remains wrong even with structure: the stand-in retrieves Premium support pas
 for other products instead of Umbra E7, so preserving boundaries cannot repair its
 remaining product-disambiguation failure. The returned chunks are saved under evidence.
 
-On the project's own policy documents, real multilingual embeddings scored **8/8**
-for small and structure-aware chunks and **7/8** for medium. Structure uses nine chunks,
-retains useful section metadata, and is the default for `project/search_app.py`.
-
 ## Filtering and the UI
 Applying department filtering before ranking improved the lab from **3/12 → 12/12**.
 Filtering only after choosing the top three can discard them and leave no relevant
 department results. The Gradio lab has Textbox + Dropdown inputs and a result table;
-all four interface checks pass. The project has a corresponding real semantic policy search.
+all four interface checks pass.
 
 ## Reproduce
 The [recheck folder](evidence/recheck/) holds checker outputs.
 `labs/lab_chunking/results.json` and `labs/lab_search/comparison_results.json` hold measured tables.
 The query and chunking failure examples are in [local checks](evidence/local_checks/). Run
-`python scripts/compare_embeddings.py` for the real comparison and
-`python project/retrieval.py` for the project-specific experiment.
+`python scripts/compare_embeddings.py` for the embedding comparison.
 
-The 1 December recheck passed all 16 checks, including both payment-recovery
-modes, the chat memory checker, both sealed Session 11 analyses, and the
-project's local semantic search. The Session 11 checkers used the roster
+The 1 December recheck passed all 15 class lab checks, including both
+payment-recovery modes, the chat memory checker, and both sealed Session 11
+analyses. The Session 11 checkers used the roster
 embedded in the existing runs. [Recheck results](evidence/recheck/summary.json)

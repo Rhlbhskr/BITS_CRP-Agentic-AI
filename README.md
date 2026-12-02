@@ -3,8 +3,6 @@
 This repo has my labs from the 2026 Agentic AI Engineering course. The files I
 worked on are in each week's `skeleton/` or `labs/` folder.
 
-
-
 ## Labs
 
 - [Week 1](Week%201/README.md) covers the first agent loop.
@@ -22,12 +20,12 @@ your model provider and API key in a local `.env`. [.env.example](.env.example)
 ```powershell
 python -m pip install -r requirements.txt
 python "Week 1/skeleton/00_setup_check.py"
-python project/run_demo.py
+python "Week 3/skeleton/01_react_agent.py"
 ```
 
 ## Evidence to review
 
-- [Week 3 project evaluation](project/eval_report.json) and [reasoning log](project/REASONING_LOG.md)
+- [Week 3 ReAct prompt comparison](Week%203/evidence/prompt_comparison.json) and [Session 10 exercises](Week%203/mechanisms/README.md)
 - [Week 4 memory experiments](Week%204/evidence/s11/) and [lab results](Week%204/evidence/recheck/summary.json)
 - [Week 5 search and agent results](Week%205/README.md#recorded-results)
 - [Week 6 orchestration results](Week%206/README.md#assessment) and [Day 21 standards cards](evidence/s21/standards_cards.md)

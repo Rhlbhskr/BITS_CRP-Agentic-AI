@@ -16,7 +16,6 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--week", type=int, choices=[2, 3, 5, 6], required=True)
     parser.add_argument("--live", action="store_true")
-    parser.add_argument("--project-only", action="store_true")
     parser.add_argument("--labs", help="Comma-separated lab prefixes, for example 06,07")
     args = parser.parse_args()
     folder = ROOT / f"Week {args.week}"
@@ -27,12 +26,9 @@ def main():
         commands = ([[sys.executable, str(p)] for p in sorted((folder / "skeleton").glob("[0-9]*.py"))]
                     if args.live else [[sys.executable, "-m", "unittest", "discover", "-s", str(folder / "tests"), "-v"]])
     elif args.week == 3:
-        if args.live:
-            commands = [] if args.project_only else [[sys.executable, str(p)] for p in sorted((folder / "skeleton").glob("[0-9]*.py"))]
-            commands += [[sys.executable, str(ROOT / "project" / "run_demo.py"), "--mode", mode]
-                         for mode in ("react", "plan", "reflect", "eval")]
-        else:
-            commands = [[sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "project" / "tests"), "-v"]]
+        labs = folder / ("skeleton" if args.live else "mechanisms")
+        pattern = "[0-9]*.py" if args.live else "m[1-4]_*.py"
+        commands = [[sys.executable, str(path)] for path in sorted(labs.glob(pattern))]
     else:
         scripts = sorted((folder / "skeleton").glob("[0-9]*.py"))
         offline = ("01", "02", "03", "05") if args.week == 5 else ("13", "16")
@@ -50,9 +46,7 @@ def main():
         if not commands:
             parser.error("No labs matched --labs")
     for index, command in enumerate(commands):
-        label = Path(command[1]).stem if args.live or args.week >= 5 else "offline_tests"
-        if "--mode" in command:
-            label += "_" + command[-1]
+        label = "offline_tests" if args.week == 2 and not args.live else Path(command[1]).stem
         command_env = env.copy()
         if args.week == 6 and label.startswith(("13", "14", "15", "17", "18")):
             cache_name = f"course-mcp-py{sys.version_info.major}{sys.version_info.minor}"
@@ -76,7 +70,7 @@ def main():
         (evidence / f"{index:02}_{label}.txt").write_text(output, encoding="utf-8")
         rows.append({"lab": label, "exit_code": code, "output": f"{index:02}_{label}.txt"})
         print(f"  exit={code}\n{output[-1800:]}", flush=True)
-    summary_name="summary_project.json" if args.project_only else ("summary_selected.json" if args.labs else "summary.json")
+    summary_name = "summary_selected.json" if args.labs else "summary.json"
     if args.week >= 5 and args.labs:
         lab_numbers = [Path(command[1]).name.split("_", 1)[0] for command in commands]
         summary_name = "summary_" + "_".join(lab_numbers) + ".json"

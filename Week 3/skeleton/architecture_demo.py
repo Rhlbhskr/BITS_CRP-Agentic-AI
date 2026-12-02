@@ -1,9 +1,5 @@
 """Shared deterministic weather tools for the reference architecture exercises."""
-from pathlib import Path
-import sys
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "project"))
-from kit_agent import Budget, ProjectAgent
+from kit_agent import Budget, LabAgent
 
 GOAL = "Compare the demo temperatures in Dubai and London and state the difference as a number."
 
@@ -21,7 +17,7 @@ SCHEMA = {"type":"function", "function": {"name":"get_temperature",
 
 
 def make_agent(**kwargs):
-    agent = ProjectAgent(**kwargs)
+    agent = LabAgent(**kwargs)
     agent.client.client = agent.client.client.with_options(timeout=25.0, max_retries=0)
     agent.register(get_temperature, SCHEMA)
     return agent

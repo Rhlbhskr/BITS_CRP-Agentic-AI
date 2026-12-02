@@ -33,8 +33,8 @@ reflection make several model calls per run, so the free Groq tier is ideal.
 | `04_controllable_agent.py` | **Control & compare** — stop conditions + variant comparison | 3 TODOs |
 | `05_langgraph_react.py` | *Optional* — the same ReAct loop as a LangGraph graph | 2 TODOs |
 
-All demo tools are **deterministic and offline** (no API key, no network), so
-labs run anywhere. `05` is optional and needs `pip install langgraph`.
+The weather tools return fixed local readings. The numbered labs use the configured
+chat provider. The Session 10 exercises run without a model or API key.
 
 ## How to run
 ```bash
@@ -44,17 +44,11 @@ python skeleton/01_react_agent.py
 # ...and so on
 ```
 
-## Your project (Days 9–10 → Milestone M3)
-The PR Reviewer & Test Runner is the Week 3 milestone project. The
-[submitted project files](../project/README.md) include the spec, agent,
-golden tasks, run traces, and reasoning log.
+## Class activities and results
 
-The [milestone rubric](MILESTONE_M3.md) lists the grading criteria. The
-[prompt comparison](evidence/prompt_comparison.json) records the two ReAct runs.
-
-## Deliverables (the Module-3 milestone — due Session 10 / Wed)
-**Primary:** your project's reasoning agent — see `MILESTONE_M3.md`. The older demo-agent
-deliverables below remain as the reference skeleton path.
+The [prompt comparison](evidence/prompt_comparison.json) records two ReAct runs.
+The [Session 10 exercises](mechanisms/README.md) cover reflection, stop guards,
+prompt injection, and how to read evaluation results.
 
 1. **ReAct agent** — `01_react_agent.py` runs and prints a reasoning trace.
 2. **Planner agent** — `02_planner_agent.py` prints a plan and a final answer.

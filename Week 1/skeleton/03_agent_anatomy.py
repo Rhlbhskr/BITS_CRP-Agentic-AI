@@ -79,29 +79,25 @@ example = AgentBlueprint(
 
 
 # ---------------------------------------------------------------------------
-# YOUR BLUEPRINT — Automated PR Reviewer & Test Runner Agent
+# LAB BLUEPRINT ? City Weather Comparison Agent
 # ---------------------------------------------------------------------------
 my_agent = AgentBlueprint(
-    name="Automated PR Reviewer & Test Runner",
-    goal="Review open pull requests in a repository, execute linting and tests, analyze diffs for security and quality issues, and post a structured review.",
-    done_when="A detailed review comment with pass/fail status and code suggestions is posted to the PR, or author is alerted if tests could not be run.",
+    name="City Weather Comparison Agent",
+    goal="Compare current temperatures in two cities using readings in Celsius.",
+    done_when="The answer gives both readings and their difference, or identifies which reading is unavailable.",
     tools=[
-        "fetch_pr_diff(repo, pr_number) -> diff_text",
-        "run_linter_and_tests(branch) -> test_results_dict",
-        "post_pr_review_comment(repo, pr_number, comment_body) -> bool",
+        "resolve_city(name) -> location or error",
+        "get_temperature(location) -> temperature_c and observed_at",
     ],
     memory=[
-        "PR metadata (PR number, author, target branch, files modified)",
-        "Linter and test execution logs",
-        "Identified bugs, security risks, or style deviations",
-        "Final review decision (Approve / Request Changes)",
+        "The two city names and resolved locations for this request",
+        "Each reading, its observation time, or the error returned for that city",
     ],
     actions=[
-        "Fetch the PR diff and list of modified files using fetch_pr_diff",
-        "Execute automated test suite and linter on the PR branch using run_linter_and_tests",
-        "Analyze modified lines against project style guidelines and security patterns",
-        "Synthesize test logs and static analysis into a markdown review summary",
-        "Post the review comment to GitHub using post_pr_review_comment",
+        "Resolve both city names and clarify ambiguous matches with the user",
+        "Fetch the current reading for each resolved location",
+        "If both readings are available, calculate the difference and report which city is warmer",
+        "If a reading is unavailable, say which one is missing and report any reading that did come back",
     ],
 )
 
