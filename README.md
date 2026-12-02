@@ -3,9 +3,7 @@
 This repo has my labs from the 2026 Agentic AI Engineering course. The files I
 worked on are in each week's `skeleton/` or `labs/` folder.
 
-For the capstone, I worked on a small pull request reviewer. It reads a sample
-diff, checks the mock test results, and explains its verdict. Posting a review
-requires approval, and the demo uses a local mock for that step. [Project notes](project/README.md)
+
 
 ## Labs
 
