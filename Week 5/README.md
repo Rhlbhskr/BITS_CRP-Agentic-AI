@@ -1,5 +1,7 @@
 # Week 5 — Vector search and grounded agents
 
+**Rahul Bhaskar (2023A7PS0107U)**
+
 | Lab | Exercise |
 |---|---|
 | 01 | Build, save, reload, and query a FAISS cosine index. |

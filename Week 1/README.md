@@ -1,5 +1,7 @@
 # Week 1 — Foundations of Agentic AI
 
+**Rahul Bhaskar (2023A7PS0107U)**
+
 Module 1. Three sessions (Mon 2h · Wed 2h · Sat 4h lab). This week is about
 **building the mental model** — it is deliberately light on coding. You'll run a
 few short demos, design an agent on paper, and finish by building one small,

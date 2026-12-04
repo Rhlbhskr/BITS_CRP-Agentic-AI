@@ -1,5 +1,7 @@
 # BITS Pilani Dubai Agentic AI Coursework
 
+**Rahul Bhaskar (2023A7PS0107U)**
+
 This repo has my labs from the 2026 Agentic AI Engineering course. The files I
 worked on are in each week's `skeleton/` or `labs/` folder.
 

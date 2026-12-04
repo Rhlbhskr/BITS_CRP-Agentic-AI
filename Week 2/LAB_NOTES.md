@@ -1,5 +1,7 @@
 # Week 2 — completed exercises
 
+**Rahul Bhaskar (2023A7PS0107U)**
+
 All eight numbered scripts ran against the configured real Groq model. Weather and
 elevation came from the public APIs; webhook actions were explicitly simulated.
 [Run results](evidence/live_checks/summary.json) list one saved output for each lab.

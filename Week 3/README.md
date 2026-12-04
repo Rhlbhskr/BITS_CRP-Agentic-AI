@@ -1,5 +1,7 @@
 # Week 3 — Agent Architectures & Reasoning
 
+**Rahul Bhaskar (2023A7PS0107U)**
+
 Module 3. Three sessions (Sat 4h · Mon 2h · Wed 2h). This week the agent stops
 just *looping* and starts *reasoning*. You'll build three architectures on top
 of the Week 2 tool-calling engine — **ReAct**, **planning**, and **reflection**

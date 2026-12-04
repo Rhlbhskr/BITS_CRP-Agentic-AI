@@ -1,5 +1,7 @@
 # Week 4 — implementation and measured observations
 
+**Rahul Bhaskar (2023A7PS0107U)**
+
 These are AI-assisted technical notes grounded in saved outputs, not a claim that
 the student has already written or explained personal reflections.
 
