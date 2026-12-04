@@ -1,0 +1,376 @@
+{
+  "investigation": {
+    "run_id": "acfccdaba60242049800d5a9665f23c3",
+    "scenario": "missing",
+    "goal": "Investigate missing Sharjah source batch.",
+    "batch_id": "SHJ-20261201",
+    "variant": "C",
+    "status": "confirmed",
+    "stop_reason": "goal_reached",
+    "skill": "missing-batch",
+    "plan": [
+      {
+        "id": 1,
+        "task": "Use get_pipeline_status for evidence",
+        "tool": "get_pipeline_status"
+      },
+      {
+        "id": 2,
+        "task": "Use read_ingestion_logs for evidence",
+        "tool": "read_ingestion_logs"
+      },
+      {
+        "id": 3,
+        "task": "Use inspect_source_batch for evidence",
+        "tool": "inspect_source_batch"
+      },
+      {
+        "id": 4,
+        "task": "Use search_runbook for evidence",
+        "tool": "search_runbook"
+      }
+    ],
+    "replans": 0,
+    "model": "scripted fixture",
+    "evidence_ids": [
+      "STATUS:SHJ-20261201",
+      "LOG:SHJ-20261201",
+      "SOURCE:SHJ-20261201"
+    ],
+    "citations": [
+      "RB-001"
+    ],
+    "proposal": {
+      "id": "1c941fe0ac394206bdd6e0bf50fa2d2e",
+      "incident": "acfccdaba60242049800d5a9665f23c3",
+      "batch_id": "SHJ-20261201",
+      "action": "replay_batch",
+      "checksum": "576f52a6bfd1bcd95822de4da462a57c3d8267e816f47a78557bff22433067e0",
+      "expected_impact": 1000,
+      "status": "pending",
+      "root_cause": "The importer timed out before its write transaction.",
+      "evidence": {
+        "status": "propose",
+        "batch_id": "SHJ-20261201",
+        "evidence": [
+          "STATUS:SHJ-20261201",
+          "LOG:SHJ-20261201",
+          "SOURCE:SHJ-20261201"
+        ],
+        "citations": [
+          "RB-001"
+        ],
+        "source_checksum": "576f52a6bfd1bcd95822de4da462a57c3d8267e816f47a78557bff22433067e0"
+      },
+      "goal": "Investigate missing Sharjah source batch.",
+      "review_note": "",
+      "risks": [
+        "The source may change after review.",
+        "Existing rows may conflict."
+      ]
+    },
+    "issues": [],
+    "events": [
+      {
+        "role": "investigation",
+        "tool": "get_pipeline_status",
+        "arguments": {
+          "branch_id": "all"
+        },
+        "observation": {
+          "branch_id": "all",
+          "expected": 3000,
+          "actual": 2000,
+          "completeness": 66.67,
+          "branches": [
+            {
+              "batch_id": "AUH-20261201",
+              "branch_id": "Abu Dhabi",
+              "expected": 1000,
+              "actual": 1000,
+              "completeness": 100.0,
+              "status": "healthy",
+              "evidence_id": "STATUS:AUH-20261201"
+            },
+            {
+              "batch_id": "DXB-20261201",
+              "branch_id": "Dubai",
+              "expected": 1000,
+              "actual": 1000,
+              "completeness": 100.0,
+              "status": "healthy",
+              "evidence_id": "STATUS:DXB-20261201"
+            },
+            {
+              "batch_id": "SHJ-20261201",
+              "branch_id": "Sharjah",
+              "expected": 1000,
+              "actual": 0,
+              "completeness": 0.0,
+              "status": "incomplete",
+              "evidence_id": "STATUS:SHJ-20261201"
+            }
+          ],
+          "status": "incomplete",
+          "evidence_id": "STATUS:all"
+        },
+        "decision": "Request get_pipeline_status during react",
+        "started": "2026-12-02T17:47:40.195650+00:00",
+        "duration_ms": 6.4,
+        "warnings": [],
+        "approval": "read_only",
+        "evidence_ids": [
+          "STATUS:all"
+        ],
+        "mcp_server": "Pipeline diagnostics"
+      },
+      {
+        "role": "investigation",
+        "tool": "read_ingestion_logs",
+        "arguments": {
+          "batch_id": "SHJ-20261201"
+        },
+        "observation": {
+          "batch_id": "SHJ-20261201",
+          "timestamp": "2026-12-01T04:00:00+00:00",
+          "error_code": "LOAD_TIMEOUT",
+          "message": "The importer timed out before opening the database transaction.",
+          "status": "failed",
+          "evidence_id": "LOG:SHJ-20261201"
+        },
+        "decision": "Request read_ingestion_logs during react",
+        "started": "2026-12-02T17:47:40.201974+00:00",
+        "duration_ms": 6.96,
+        "warnings": [],
+        "approval": "read_only",
+        "evidence_ids": [
+          "LOG:SHJ-20261201"
+        ],
+        "mcp_server": "Pipeline diagnostics"
+      },
+      {
+        "role": "investigation",
+        "tool": "inspect_source_batch",
+        "arguments": {
+          "batch_id": "SHJ-20261201"
+        },
+        "observation": {
+          "batch_id": "SHJ-20261201",
+          "source_available": true,
+          "source_count": 1000,
+          "required_columns": [
+            "order_id",
+            "branch_id",
+            "batch_id",
+            "order_date",
+            "product_id",
+            "quantity",
+            "unit_price",
+            "total_amount",
+            "currency"
+          ],
+          "actual_columns": [
+            "order_id",
+            "branch_id",
+            "batch_id",
+            "order_date",
+            "product_id",
+            "quantity",
+            "unit_price",
+            "total_amount",
+            "currency"
+          ],
+          "missing_columns": [],
+          "repeated_columns": false,
+          "invalid_records": 0,
+          "identical_duplicates": [],
+          "conflicting_duplicates": [],
+          "duplicate_identifiers": [],
+          "checksum": "576f52a6bfd1bcd95822de4da462a57c3d8267e816f47a78557bff22433067e0",
+          "evidence_id": "SOURCE:SHJ-20261201"
+        },
+        "decision": "Request inspect_source_batch during react",
+        "started": "2026-12-02T17:47:40.208027+00:00",
+        "duration_ms": 75.3,
+        "warnings": [],
+        "approval": "read_only",
+        "evidence_ids": [
+          "SOURCE:SHJ-20261201"
+        ],
+        "mcp_server": null
+      },
+      {
+        "role": "investigation",
+        "tool": "search_runbook",
+        "arguments": {
+          "query": "missing batch failed importer ingestion timeout before database transaction replay"
+        },
+        "observation": {
+          "status": "found",
+          "passages": [
+            {
+              "id": "RB-001",
+              "section": "Preconditions",
+              "title": "Failed batch recovery",
+              "text": "Use this procedure for a missing batch, absent branch sales, or ingestion timeout before a database transaction. Reconcile manifest and central warehouse counts, then check the source checksum, schema, and rejected rows.",
+              "score": 0.4404,
+              "evidence_id": "RB-001:Preconditions"
+            },
+            {
+              "id": "RB-004",
+              "section": "Atomic replay and journal",
+              "title": "Transaction and rollback policy",
+              "text": "Use a transaction for all order inserts and the recovery receipt. Roll back on any conflict or failure. After a process restart, look up the committed receipt for the approved operation before considering a retry.",
+              "score": 0.1627,
+              "evidence_id": "RB-004:Atomic replay and journal"
+            },
+            {
+              "id": "RB-003",
+              "section": "Reject guessed mappings",
+              "title": "Schema mismatch handling",
+              "text": "Never infer schema mappings or alter reporting tables during recovery. A missing unit_price column requires a source correction before loading.",
+              "score": 0.1291,
+              "evidence_id": "RB-003:Reject guessed mappings"
+            }
+          ],
+          "retrieval": "lexical"
+        },
+        "decision": "Request search_runbook during react",
+        "started": "2026-12-02T17:47:40.283648+00:00",
+        "duration_ms": 0.75,
+        "warnings": [],
+        "approval": "read_only",
+        "evidence_ids": [
+          "RB-001:Preconditions",
+          "RB-004:Atomic replay and journal",
+          "RB-003:Reject guessed mappings"
+        ],
+        "mcp_server": null
+      }
+    ],
+    "model_calls": 7,
+    "provider_retries": 0,
+    "duration_ms": 117.72,
+    "summary": "SHJ-20261201 is absent after the importer timed out. Replay is proposed for operator approval.",
+    "counts": {
+      "expected": 1000,
+      "actual": 0
+    },
+    "missing_columns": [],
+    "identical_duplicates": [],
+    "conflicting_duplicates": [],
+    "runbook": [
+      {
+        "id": "RB-001",
+        "section": "Preconditions",
+        "title": "Failed batch recovery",
+        "text": "Use this procedure for a missing batch, absent branch sales, or ingestion timeout before a database transaction. Reconcile manifest and central warehouse counts, then check the source checksum, schema, and rejected rows.",
+        "score": 0.4404,
+        "evidence_id": "RB-001:Preconditions"
+      }
+    ]
+  },
+  "recovery": {
+    "status": "verified",
+    "recovery": {
+      "batch_id": "SHJ-20261201",
+      "inserted": 1000,
+      "identical_skipped": 0,
+      "conflicts": 0,
+      "transaction": "committed",
+      "recovery_id": "1c941fe0ac394206bdd6e0bf50fa2d2e"
+    },
+    "verification": {
+      "batch_id": "SHJ-20261201",
+      "expected": 1000,
+      "actual": 1000,
+      "missing_ids": [],
+      "unexpected_ids": [],
+      "mismatched_ids": [],
+      "duplicate_count": 0,
+      "source_total_fils": 119221234,
+      "database_total_fils": 119221234,
+      "status": "verified",
+      "evidence_id": "VERIFY:SHJ-20261201",
+      "receipt_verified": true
+    },
+    "handoff": {
+      "incident_id": "acfccdaba60242049800d5a9665f23c3",
+      "goal": "Investigate missing Sharjah source batch.",
+      "batch_id": "SHJ-20261201",
+      "evidence_ids": [
+        "STATUS:SHJ-20261201",
+        "LOG:SHJ-20261201",
+        "SOURCE:SHJ-20261201"
+      ],
+      "root_cause": "The importer timed out before its write transaction.",
+      "citations": [
+        "RB-001"
+      ],
+      "action": "replay_batch",
+      "approval": "approved",
+      "execution": {
+        "batch_id": "SHJ-20261201",
+        "inserted": 1000,
+        "identical_skipped": 0,
+        "conflicts": 0,
+        "transaction": "committed",
+        "recovery_id": "1c941fe0ac394206bdd6e0bf50fa2d2e"
+      },
+      "uncertainties": []
+    },
+    "events": [
+      {
+        "role": "executor",
+        "tool": "replay_batch",
+        "arguments": {
+          "batch_id": "SHJ-20261201"
+        },
+        "observation": {
+          "batch_id": "SHJ-20261201",
+          "inserted": 1000,
+          "identical_skipped": 0,
+          "conflicts": 0,
+          "transaction": "committed",
+          "recovery_id": "1c941fe0ac394206bdd6e0bf50fa2d2e"
+        },
+        "started": "2026-12-02T17:47:42.194095+00:00",
+        "approval": "approved",
+        "mcp_server": null,
+        "duration_ms": 35.76,
+        "evidence_ids": [
+          "1c941fe0ac394206bdd6e0bf50fa2d2e"
+        ]
+      },
+      {
+        "role": "verification",
+        "tool": "verify_recovery",
+        "arguments": {
+          "batch_id": "SHJ-20261201"
+        },
+        "observation": {
+          "batch_id": "SHJ-20261201",
+          "expected": 1000,
+          "actual": 1000,
+          "missing_ids": [],
+          "unexpected_ids": [],
+          "mismatched_ids": [],
+          "duplicate_count": 0,
+          "source_total_fils": 119221234,
+          "database_total_fils": 119221234,
+          "status": "verified",
+          "evidence_id": "VERIFY:SHJ-20261201",
+          "receipt_verified": true
+        },
+        "started": "2026-12-02T17:47:42.230125+00:00",
+        "approval": "read_only",
+        "mcp_server": null,
+        "duration_ms": 26.87,
+        "evidence_ids": [
+          "VERIFY:SHJ-20261201"
+        ]
+      }
+    ],
+    "stop_reason": "goal_reached"
+  }
+}

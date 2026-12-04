@@ -1,0 +1,5 @@
+{
+  "probe": "Reset a database that lacks a synthetic application identifier",
+  "database_changed": true,
+  "existing_manifest_row_retained": false
+}

@@ -1,0 +1,13 @@
+python-dotenv>=1,<2
+requests>=2.32,<3
+groq>=0.20,<2
+openai>=1.75,<3
+streamlit>=1.52,<2
+pandas>=2,<4
+sentence-transformers>=3.0,<4
+transformers>=4.44,<4.49
+huggingface-hub>=0.24,<1
+faiss-cpu>=1.9,<2
+mcp>=1.12,<2
+langsmith>=0.3,<1
+pytest>=8,<10

@@ -1,0 +1,126 @@
+{
+  "server": "Pipeline diagnostics",
+  "tools": {
+    "get_pipeline_status": {
+      "type": "function",
+      "function": {
+        "name": "get_pipeline_status",
+        "description": "Get expected/actual ingestion counts for Dubai, Abu Dhabi, Sharjah or all.",
+        "parameters": {
+          "properties": {
+            "branch_id": {
+              "title": "Branch Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "branch_id"
+          ],
+          "title": "get_pipeline_statusArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    },
+    "read_ingestion_logs": {
+      "type": "function",
+      "function": {
+        "name": "read_ingestion_logs",
+        "description": "Read the ingestion error code and log for a known batch.",
+        "parameters": {
+          "properties": {
+            "batch_id": {
+              "title": "Batch Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "batch_id"
+          ],
+          "title": "read_ingestion_logsArguments",
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "trace": [
+    {
+      "role": "investigation",
+      "tool": "get_pipeline_status",
+      "arguments": {
+        "branch_id": "all"
+      },
+      "observation": {
+        "branch_id": "all",
+        "expected": 3000,
+        "actual": 2000,
+        "completeness": 66.67,
+        "branches": [
+          {
+            "batch_id": "AUH-20261201",
+            "branch_id": "Abu Dhabi",
+            "expected": 1000,
+            "actual": 1000,
+            "completeness": 100.0,
+            "status": "healthy",
+            "evidence_id": "STATUS:AUH-20261201"
+          },
+          {
+            "batch_id": "DXB-20261201",
+            "branch_id": "Dubai",
+            "expected": 1000,
+            "actual": 1000,
+            "completeness": 100.0,
+            "status": "healthy",
+            "evidence_id": "STATUS:DXB-20261201"
+          },
+          {
+            "batch_id": "SHJ-20261201",
+            "branch_id": "Sharjah",
+            "expected": 1000,
+            "actual": 0,
+            "completeness": 0.0,
+            "status": "incomplete",
+            "evidence_id": "STATUS:SHJ-20261201"
+          }
+        ],
+        "status": "incomplete",
+        "evidence_id": "STATUS:all"
+      },
+      "decision": "Request get_pipeline_status during react",
+      "started": "2026-12-02T17:47:40.195650+00:00",
+      "duration_ms": 6.4,
+      "warnings": [],
+      "approval": "read_only",
+      "evidence_ids": [
+        "STATUS:all"
+      ],
+      "mcp_server": "Pipeline diagnostics"
+    },
+    {
+      "role": "investigation",
+      "tool": "read_ingestion_logs",
+      "arguments": {
+        "batch_id": "SHJ-20261201"
+      },
+      "observation": {
+        "batch_id": "SHJ-20261201",
+        "timestamp": "2026-12-01T04:00:00+00:00",
+        "error_code": "LOAD_TIMEOUT",
+        "message": "The importer timed out before opening the database transaction.",
+        "status": "failed",
+        "evidence_id": "LOG:SHJ-20261201"
+      },
+      "decision": "Request read_ingestion_logs during react",
+      "started": "2026-12-02T17:47:40.201974+00:00",
+      "duration_ms": 6.96,
+      "warnings": [],
+      "approval": "read_only",
+      "evidence_ids": [
+        "LOG:SHJ-20261201"
+      ],
+      "mcp_server": "Pipeline diagnostics"
+    }
+  ]
+}

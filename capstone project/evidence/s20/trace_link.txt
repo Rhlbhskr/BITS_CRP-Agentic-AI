@@ -1,0 +1,7 @@
+https://smith.langchain.com/o/682730de-0833-45c9-9ad8-e1a7ba87183d/projects/p/373ff894-fdd4-4c84-9825-cce170455b7b/r/01a24185-ec9b-7e11-aa52-edcfe5e84576?poll=true
+
+Verified on 4 December 2026
+LangSmith project: pipeline-recovery
+Run ID: 01a24185-ec9b-7e11-aa52-edcfe5e84576
+Model: openai/gpt-oss-20b
+Live investigation of the missing Sharjah batch using synthetic data.

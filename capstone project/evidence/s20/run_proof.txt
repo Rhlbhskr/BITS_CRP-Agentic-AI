@@ -1,0 +1,49 @@
+{
+  "mode": "scripted model with real infrastructure",
+  "before": 2000,
+  "after": 3000,
+  "approval": {
+    "status": "approved",
+    "proposal_id": "1c941fe0ac394206bdd6e0bf50fa2d2e",
+    "operator": "demo-operator"
+  },
+  "summary": "SHJ-20261201 is absent after the importer timed out. Replay is proposed for operator approval.",
+  "evidence_ids": [
+    "STATUS:SHJ-20261201",
+    "LOG:SHJ-20261201",
+    "SOURCE:SHJ-20261201"
+  ],
+  "citations": [
+    "RB-001"
+  ],
+  "execution": {
+    "batch_id": "SHJ-20261201",
+    "inserted": 1000,
+    "identical_skipped": 0,
+    "conflicts": 0,
+    "transaction": "committed",
+    "recovery_id": "1c941fe0ac394206bdd6e0bf50fa2d2e"
+  },
+  "verification": {
+    "batch_id": "SHJ-20261201",
+    "expected": 1000,
+    "actual": 1000,
+    "missing_ids": [],
+    "unexpected_ids": [],
+    "mismatched_ids": [],
+    "duplicate_count": 0,
+    "source_total_fils": 119221234,
+    "database_total_fils": 119221234,
+    "status": "verified",
+    "evidence_id": "VERIFY:SHJ-20261201",
+    "receipt_verified": true
+  },
+  "retry": {
+    "batch_id": "SHJ-20261201",
+    "inserted": 0,
+    "identical_skipped": 1000,
+    "conflicts": 0,
+    "transaction": "already_committed",
+    "recovery_id": "1c941fe0ac394206bdd6e0bf50fa2d2e"
+  }
+}

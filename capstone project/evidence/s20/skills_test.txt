@@ -1,0 +1,30 @@
+[
+  {
+    "scenario": "missing",
+    "skill": "missing-batch",
+    "approval": "pending"
+  },
+  {
+    "scenario": "unsupported",
+    "skill": null,
+    "stop": "input_blocked"
+  },
+  {
+    "scenario": "duplicates",
+    "skill": "duplicate-investigation",
+    "summary": "Hold SHJ-20261201 for operator review.",
+    "write_proposed": false,
+    "citation": [
+      "RB-002"
+    ]
+  },
+  {
+    "scenario": "schema",
+    "skill": "schema-mismatch",
+    "summary": "Hold SHJ-20261201 for operator review.",
+    "write_proposed": false,
+    "citation": [
+      "RB-003"
+    ]
+  }
+]

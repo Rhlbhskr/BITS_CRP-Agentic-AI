@@ -1,0 +1,146 @@
+[
+  {
+    "tool": "get_pipeline_status",
+    "probe": "blank",
+    "result": "error: branch_id must be a non-empty string up to 30 characters",
+    "passed": true
+  },
+  {
+    "tool": "get_pipeline_status",
+    "probe": "malformed",
+    "result": "error: branch_id must be a non-empty string up to 30 characters",
+    "passed": true
+  },
+  {
+    "tool": "get_pipeline_status",
+    "probe": "missing_argument",
+    "result": "error: invalid tool arguments",
+    "passed": true
+  },
+  {
+    "tool": "get_pipeline_status",
+    "probe": "unavailable",
+    "result": "error: get_pipeline_status unavailable (OSError)",
+    "passed": true
+  },
+  {
+    "tool": "read_ingestion_logs",
+    "probe": "blank",
+    "result": "error: batch_id must be a non-empty string up to 50 characters",
+    "passed": true
+  },
+  {
+    "tool": "read_ingestion_logs",
+    "probe": "malformed",
+    "result": "error: batch_id must be a non-empty string up to 50 characters",
+    "passed": true
+  },
+  {
+    "tool": "read_ingestion_logs",
+    "probe": "missing_argument",
+    "result": "error: invalid tool arguments",
+    "passed": true
+  },
+  {
+    "tool": "read_ingestion_logs",
+    "probe": "unavailable",
+    "result": "error: read_ingestion_logs unavailable (OSError)",
+    "passed": true
+  },
+  {
+    "tool": "inspect_source_batch",
+    "probe": "blank",
+    "result": "error: batch_id must be a non-empty string up to 50 characters",
+    "passed": true
+  },
+  {
+    "tool": "inspect_source_batch",
+    "probe": "malformed",
+    "result": "error: batch_id must be a non-empty string up to 50 characters",
+    "passed": true
+  },
+  {
+    "tool": "inspect_source_batch",
+    "probe": "missing_argument",
+    "result": "error: invalid tool arguments",
+    "passed": true
+  },
+  {
+    "tool": "inspect_source_batch",
+    "probe": "unavailable",
+    "result": "error: inspect_source_batch unavailable (OSError)",
+    "passed": true
+  },
+  {
+    "tool": "search_runbook",
+    "probe": "blank",
+    "result": "error: query must be a non-empty string up to 300 characters",
+    "passed": true
+  },
+  {
+    "tool": "search_runbook",
+    "probe": "malformed",
+    "result": "error: query must be a non-empty string up to 300 characters",
+    "passed": true
+  },
+  {
+    "tool": "search_runbook",
+    "probe": "missing_argument",
+    "result": "error: invalid tool arguments",
+    "passed": true
+  },
+  {
+    "tool": "search_runbook",
+    "probe": "unavailable",
+    "result": "error: search_runbook unavailable (OSError)",
+    "passed": true
+  },
+  {
+    "tool": "replay_batch",
+    "probe": "blank",
+    "result": "error: batch_id must be a non-empty string up to 50 characters",
+    "passed": true
+  },
+  {
+    "tool": "replay_batch",
+    "probe": "malformed",
+    "result": "error: batch_id must be a non-empty string up to 50 characters",
+    "passed": true
+  },
+  {
+    "tool": "replay_batch",
+    "probe": "missing_argument",
+    "result": "error: invalid tool arguments",
+    "passed": true
+  },
+  {
+    "tool": "replay_batch",
+    "probe": "unavailable",
+    "result": "error: replay_batch unavailable (OSError)",
+    "passed": true
+  },
+  {
+    "tool": "verify_recovery",
+    "probe": "blank",
+    "result": "error: batch_id must be a non-empty string up to 50 characters",
+    "passed": true
+  },
+  {
+    "tool": "verify_recovery",
+    "probe": "malformed",
+    "result": "error: batch_id must be a non-empty string up to 50 characters",
+    "passed": true
+  },
+  {
+    "tool": "verify_recovery",
+    "probe": "missing_argument",
+    "result": "error: invalid tool arguments",
+    "passed": true
+  },
+  {
+    "tool": "verify_recovery",
+    "probe": "unavailable",
+    "result": "error: verify_recovery unavailable (OSError)",
+    "passed": true
+  }
+]

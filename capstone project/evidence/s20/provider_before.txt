@@ -1,0 +1,12 @@
+{
+  "mode": "live model",
+  "model": "qwen/qwen3.8-27b",
+  "before": 2000,
+  "after": 2000,
+  "tool_calls": [
+    "get_pipeline_status"
+  ],
+  "stop": "dependency_error",
+  "observed_provider_error": "HTTP 400 tool_use_failed. inspect_source_batch request omitted batch_id.",
+  "verified_recovery": false
+}

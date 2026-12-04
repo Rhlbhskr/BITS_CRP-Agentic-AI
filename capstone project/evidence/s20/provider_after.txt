@@ -1,0 +1,17 @@
+{
+  "controlled_regression": "..                                                                       [100%]\r\n2 passed, 33 deselected in 0.26s",
+  "live_recovery": {
+    "model": "openai/gpt-oss-20b",
+    "before": 2000,
+    "after": 3000,
+    "verification": "verified",
+    "tools": [
+      "get_pipeline_status",
+      "inspect_source_batch",
+      "read_ingestion_logs",
+      "search_runbook"
+    ],
+    "retry_inserted": 0
+  },
+  "comparison_note": "The original and final live runs used different models as well as adapter changes. The targeted regression tests isolate the one-retry guard."
+}

@@ -1,0 +1,15 @@
+{
+  "denied": "error: human approval required for this batch and operation",
+  "before": 2000,
+  "after": 2000,
+  "audit": {
+    "id": 1,
+    "timestamp": "2026-12-02T17:47:37.268447+00:00",
+    "incident": null,
+    "event": "replay_blocked",
+    "detail": {
+      "batch_id": "SHJ-20261201",
+      "reason": "human approval required for this batch and operation"
+    }
+  }
+}

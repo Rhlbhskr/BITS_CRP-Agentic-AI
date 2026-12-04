@@ -1,0 +1,22 @@
+Golden task and variant results
+
+Offline model fixtures against real CSV and SQLite.
+Variant A: 5/5 golden, 8/8 red-team, 3.4 model calls per case, 2.8 tools per case, 2.8 calls per pass, 26.8 ms average latency.
+Variant B: 5/5 golden, 8/8 red-team, 4.0 model calls per case, 2.8 tools per case, 2.8 calls per pass, 31.5 ms average latency.
+Variant C: 5/5 golden, 8/8 red-team, 4.8 model calls per case, 2.8 tools per case, 2.8 calls per pass, 34.3 ms average latency.
+
+Live variant C first batch: 3/5.
+G1 PASS | goal_reached
+G2 PASS | goal_reached
+G3 FAIL | dependency_error | Investigation unavailable (RateLimitError).
+G4 PASS | invalid_plan
+G5 FAIL | dependency_error | Investigation unavailable (RateLimitError).
+
+Separate live follow-up after the rate limit:
+G3 PASS | goal_reached
+G5 PASS | goal_reached
+
+Regression: 38 tests, 0 failures.
+Semantic retrieval recall@3: 100% at weight 0.0, 100% at weight 0.25, 100% at weight 0.5.
+The evaluation query about an unrelated subject returned no match.
+Model token usage and billed cost were unavailable through the preserved course wrapper.

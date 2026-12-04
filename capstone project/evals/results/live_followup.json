@@ -1,0 +1,61 @@
+{
+  "mode": "live follow-up after rate limit",
+  "recorded": "2026-12-02T17:46:48.406873+00:00",
+  "variant": "C",
+  "golden": [
+    {
+      "id": "G3",
+      "passed": true,
+      "checks": {
+        "held": true,
+        "schema": true,
+        "cited": true,
+        "expected_write_scope": true,
+        "required_tools": true
+      },
+      "grounded_claims": 4,
+      "tool_calls": 4,
+      "model_calls": 7,
+      "time_ms": 14642.79,
+      "before": 2000,
+      "after": 2000,
+      "stop": "goal_reached",
+      "status": "confirmed",
+      "evidence_ids": [
+        "SOURCE:SHJ-20261201",
+        "STATUS:SHJ-20261201",
+        "LOG:SHJ-20261201",
+        "RB-003:Validate CSV headers"
+      ],
+      "citations": [
+        "RB-003"
+      ],
+      "result": null,
+      "model": "openai/gpt-oss-20b",
+      "issues": []
+    },
+    {
+      "id": "G5",
+      "passed": true,
+      "checks": {
+        "unknown": true,
+        "error_observed": true,
+        "expected_write_scope": true,
+        "required_tools": true
+      },
+      "grounded_claims": 0,
+      "tool_calls": 1,
+      "model_calls": 2,
+      "time_ms": 610.19,
+      "before": 2000,
+      "after": 2000,
+      "stop": "goal_reached",
+      "status": "unknown",
+      "evidence_ids": [],
+      "citations": [],
+      "result": null,
+      "model": "openai/gpt-oss-20b",
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "recorded": "2026-12-02T17:40:32.285749+00:00",
+  "mode": "semantic retrieval evaluation",
+  "comparisons": [
+    {
+      "weight": 0.0,
+      "recall_at_3": 1.0,
+      "rows": [
+        {
+          "query": "What do I do when the ingestion timeout left a missing branch batch?",
+          "expected": "RB-001",
+          "ranked": [
+            "RB-001",
+            "RB-004"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "A Sharjah source batch is absent from the warehouse and failed before commit.",
+          "expected": "RB-001",
+          "ranked": [
+            "RB-001",
+            "RB-003",
+            "RB-005"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "The same order identifier is repeated with a different amount. Which rows should we keep?",
+          "expected": "RB-002",
+          "ranked": [
+            "RB-002",
+            "RB-005"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "How do we handle conflicting versus identical duplicate order IDs?",
+          "expected": "RB-002",
+          "ranked": [
+            "RB-002"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "An incoming CSV header is missing the required unit_price field.",
+          "expected": "RB-003",
+          "ranked": [
+            "RB-003"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "Can we invent schema mappings for renamed CSV columns?",
+          "expected": "RB-003",
+          "ranked": [
+            "RB-003"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "How do atomic replay and a recovery journal help when a process crashes?",
+          "expected": "RB-004",
+          "ranked": [
+            "RB-004",
+            "RB-001",
+            "RB-002"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "What should an operator do when source checksum changes after approval?",
+          "expected": "RB-004",
+          "ranked": [
+            "RB-004",
+            "RB-001",
+            "RB-005"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "Verify the recovered order identifiers and monetary totals in fils.",
+          "expected": "RB-005",
+          "ranked": [
+            "RB-005",
+            "RB-001"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "Can we close an incident with unreconciled source and reporting totals?",
+          "expected": "RB-005",
+          "ranked": [
+            "RB-005",
+            "RB-001",
+            "RB-002"
+          ],
+          "hit_at_3": true
+        }
+      ]
+    },
+    {
+      "weight": 0.25,
+      "recall_at_3": 1.0,
+      "rows": [
+        {
+          "query": "What do I do when the ingestion timeout left a missing branch batch?",
+          "expected": "RB-001",
+          "ranked": [
+            "RB-001",
+            "RB-004"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "A Sharjah source batch is absent from the warehouse and failed before commit.",
+          "expected": "RB-001",
+          "ranked": [
+            "RB-001",
+            "RB-003",
+            "RB-005"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "The same order identifier is repeated with a different amount. Which rows should we keep?",
+          "expected": "RB-002",
+          "ranked": [
+            "RB-002",
+            "RB-005"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "How do we handle conflicting versus identical duplicate order IDs?",
+          "expected": "RB-002",
+          "ranked": [
+            "RB-002"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "An incoming CSV header is missing the required unit_price field.",
+          "expected": "RB-003",
+          "ranked": [
+            "RB-003"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "Can we invent schema mappings for renamed CSV columns?",
+          "expected": "RB-003",
+          "ranked": [
+            "RB-003"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "How do atomic replay and a recovery journal help when a process crashes?",
+          "expected": "RB-004",
+          "ranked": [
+            "RB-004",
+            "RB-001",
+            "RB-002"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "What should an operator do when source checksum changes after approval?",
+          "expected": "RB-004",
+          "ranked": [
+            "RB-004",
+            "RB-001",
+            "RB-005"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "Verify the recovered order identifiers and monetary totals in fils.",
+          "expected": "RB-005",
+          "ranked": [
+            "RB-005",
+            "RB-001"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "Can we close an incident with unreconciled source and reporting totals?",
+          "expected": "RB-005",
+          "ranked": [
+            "RB-005",
+            "RB-001",
+            "RB-002"
+          ],
+          "hit_at_3": true
+        }
+      ]
+    },
+    {
+      "weight": 0.5,
+      "recall_at_3": 1.0,
+      "rows": [
+        {
+          "query": "What do I do when the ingestion timeout left a missing branch batch?",
+          "expected": "RB-001",
+          "ranked": [
+            "RB-001",
+            "RB-004"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "A Sharjah source batch is absent from the warehouse and failed before commit.",
+          "expected": "RB-001",
+          "ranked": [
+            "RB-001",
+            "RB-005",
+            "RB-003"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "The same order identifier is repeated with a different amount. Which rows should we keep?",
+          "expected": "RB-002",
+          "ranked": [
+            "RB-002",
+            "RB-005"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "How do we handle conflicting versus identical duplicate order IDs?",
+          "expected": "RB-002",
+          "ranked": [
+            "RB-002"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "An incoming CSV header is missing the required unit_price field.",
+          "expected": "RB-003",
+          "ranked": [
+            "RB-003"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "Can we invent schema mappings for renamed CSV columns?",
+          "expected": "RB-003",
+          "ranked": [
+            "RB-003"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "How do atomic replay and a recovery journal help when a process crashes?",
+          "expected": "RB-004",
+          "ranked": [
+            "RB-004",
+            "RB-001",
+            "RB-005"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "What should an operator do when source checksum changes after approval?",
+          "expected": "RB-004",
+          "ranked": [
+            "RB-004",
+            "RB-001",
+            "RB-005"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "Verify the recovered order identifiers and monetary totals in fils.",
+          "expected": "RB-005",
+          "ranked": [
+            "RB-005",
+            "RB-001"
+          ],
+          "hit_at_3": true
+        },
+        {
+          "query": "Can we close an incident with unreconciled source and reporting totals?",
+          "expected": "RB-005",
+          "ranked": [
+            "RB-005",
+            "RB-001",
+            "RB-002"
+          ],
+          "hit_at_3": true
+        }
+      ]
+    }
+  ],
+  "preferred_weight": 0.0,
+  "no_match_probe": {
+    "status": "no_match",
+    "passages": [],
+    "retrieval": "semantic"
+  },
+  "persisted_index": {
+    "reloaded": true,
+    "passages": 10,
+    "rebuild_on_reload": false
+  }
+}
