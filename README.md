@@ -20,7 +20,6 @@ counts and sales totals, and retrying the same operation inserts **zero** rows.
 
 [Architecture and tool calls](capstone%20project/README.md#architecture) ·
 [Project specification](capstone%20project/PROJECT_SPEC.md) ·
-[Presentation guide](capstone%20project/PRESENTATION.md) ·
 [Live recovery evidence](capstone%20project/evidence/s20/live_demo.json) ·
 [LangSmith trace](capstone%20project/evidence/s20/trace_link.txt)
 
